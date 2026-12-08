@@ -276,17 +276,9 @@ class GradeTest extends TestCase
 
   <!-- ===================================================== -->
   <h2 id="quiz">แบบทดสอบท้ายหน่วยที่ 6</h2>
-  <div class="quiz">
-    <div class="q" data-a="2"><p>ข้อใดไม่ใช่องค์ประกอบของแผนการทดสอบ (Test Plan)</p><ol class="opts"><li>ขอบเขตการทดสอบ</li><li>สีประจำเว็บไซต์</li><li>ช่วงเวลาและบุคคลที่รับผิดชอบ</li><li>เกณฑ์การยอมรับ</li></ol><div class="explain">แผนการทดสอบระบุอะไร อย่างไร เมื่อไร ใคร ใช้อะไร และเกณฑ์ผ่าน</div></div>
-    <div class="q" data-a="4"><p>เหตุใดต้องวิเคราะห์จำนวนฟังก์ชันทั้งหมดของระบบก่อนออกแบบกรณีทดสอบ</p><ol class="opts"><li>เพื่อให้เขียนโค้ดเร็วขึ้น</li><li>เพื่อลดจำนวนผู้ทดสอบ</li><li>เพื่อเลือกสีของปุ่ม</li><li>เพื่อให้ทดสอบครอบคลุมทุกฟังก์ชันและประมาณจำนวนกรณีทดสอบได้</li></ol><div class="explain">ตามสมรรถนะ EoC 10302.01</div></div>
-    <div class="q" data-a="3"><p>ช่องคะแนนรับค่า 0–100 ข้อใดเป็นค่าขอบเขต (Boundary Value) ที่ควรทดสอบ</p><ol class="opts"><li>50</li><li>35, 65</li><li>-1, 0, 100, 101</li><li>"abc"</li></ol><div class="explain">ทดสอบที่ขอบและค่าติดขอบทั้งด้านล่างและด้านบน</div></div>
-    <div class="q" data-a="1"><p>การทดสอบฟังก์ชันแต่ละตัวแยกกันด้วยข้อมูลหลายกรณี เรียกว่าอะไร</p><ol class="opts"><li>Unit Test</li><li>UAT</li><li>Load Test</li><li>Go Live</li></ol><div class="explain">Unit Test ทดสอบหน่วยย่อยที่สุดของโปรแกรม</div></div>
-    <div class="q" data-a="2"><p>ใน Bug Report ข้อมูลใดสำคัญที่สุดที่ช่วยให้นักพัฒนาแก้ไขได้</p><ol class="opts"><li>ความรู้สึกของผู้ทดสอบ</li><li>ขั้นตอนการทำซ้ำ ผลที่คาดหวัง และผลจริง</li><li>ชื่อเล่นของนักพัฒนา</li><li>จำนวนบรรทัดของโค้ด</li></ol><div class="explain">นักพัฒนาต้องทำให้เกิดปัญหาซ้ำได้จึงจะแก้ได้</div></div>
-    <div class="q" data-a="4"><p>นักเรียนเข้าหน้าจัดการของครูและลบข้อมูลได้ ควรจัดความรุนแรงระดับใด</p><ol class="opts"><li>Low</li><li>Medium</li><li>ไม่ใช่บั๊ก</li><li>Critical</li></ol><div class="explain">การข้ามสิทธิ์และทำให้ข้อมูลเสียหายเป็นปัญหาร้ายแรงที่สุด</div></div>
-    <div class="q" data-a="3"><p>ควรกำหนดเกณฑ์การยอมรับ (Acceptance Criteria) เมื่อใด</p><ol class="opts"><li>หลังเห็นผลการทดสอบ</li><li>หลังเปิดระบบจริงแล้ว</li><li>ตั้งแต่ตอนวางแผนการทดสอบ</li><li>ไม่จำเป็นต้องกำหนด</li></ol><div class="explain">ต้องกำหนดไว้ล่วงหน้าเพื่อความยุติธรรมและเป็นกลาง</div></div>
-    <div class="q" data-a="1"><p>ผลทดสอบผ่าน 98% แต่ยังมีบั๊ก Critical ค้าง 1 รายการ ควรตัดสินใจอย่างไร</p><ol class="opts"><li>No Go Live จนกว่าจะแก้บั๊ก Critical</li><li>Go Live ทันทีเพราะผ่านเกือบหมด</li><li>Go Live แล้วค่อยแก้</li><li>ยกเลิกโครงการ</li></ol><div class="explain">บั๊ก Critical เป็นเงื่อนไขที่ยอมรับไม่ได้ แม้อัตราผ่านจะสูง</div></div>
-    <div class="q" data-a="2"><p>การทดสอบซ้ำเพื่อตรวจว่าการแก้บั๊กไม่ทำให้ส่วนอื่นของระบบเสียหาย เรียกว่าอะไร</p><ol class="opts"><li>Unit Test</li><li>Regression Test</li><li>Boundary Test</li><li>Smoke Test</li></ol><div class="explain">Regression Test ป้องกันบั๊กใหม่ที่เกิดจากการแก้ไข</div></div>
-    <div class="q" data-a="3"><p>ข้อใดควรทำก่อนเปิดระบบให้บริการจริง</p><ol class="opts"><li>เปิด display_errors เพื่อหาบั๊ก</li><li>ใช้รหัสผ่านฐานข้อมูลว่างไว้ก่อน</li><li>สำรองข้อมูลและลบไฟล์ทดสอบ เช่น info.php</li><li>อัปโหลด config.php ขึ้น GitHub</li></ol><div class="explain">ต้องสำรองข้อมูล ปิดการแสดงข้อผิดพลาด และลบไฟล์ที่เปิดเผยข้อมูลระบบ</div></div>
+  <div class="quiz-cta">
+    <div><b>📝 พร้อมทดสอบความรู้แล้วหรือยัง?</b><p>แบบทดสอบ 10 ข้อ อยู่ในหน้าแยก ทำได้ครั้งเดียว และผลคะแนนจะส่งถึงอาจารย์อัตโนมัติ — ทบทวนเนื้อหาให้เข้าใจก่อนเริ่มทำ</p><p class="print-only">ทำแบบทดสอบออนไลน์ที่เว็บไซต์ IT Tech Class หน้าหน่วยที่ 6 → ปุ่ม "เริ่มทำแบบทดสอบ"</p></div>
+    <a class="btn primary no-print" href="quiz-6.html">เริ่มทำแบบทดสอบ →</a>
   </div>
 
   <nav class="pager">

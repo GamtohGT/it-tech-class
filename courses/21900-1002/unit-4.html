@@ -355,27 +355,9 @@ git merge feature-queue           # รวมงาน → อาจเกิด
 
   <!-- ===================================================== -->
   <h2 id="quiz">แบบทดสอบท้ายหน่วยที่ 4</h2>
-  <div class="quiz">
-    <div class="q" data-a="2"><p>"ระบบต้องค้นหาสินค้าได้ภายใน 1 วินาที" เป็นความต้องการประเภทใด</p><ol class="opts"><li>Functional Requirement</li><li>Non-Functional Requirement</li><li>User Manual</li><li>Test Case</li></ol>
-      <div class="explain">เป็นข้อกำหนดด้านคุณภาพ (ความเร็ว) จึงเป็น Non-Functional</div></div>
-    <div class="q" data-a="3"><p>สัญลักษณ์รูปสี่เหลี่ยมขนมเปียกปูนในผังงานหมายถึงอะไร</p><ol class="opts"><li>เริ่มต้น/สิ้นสุด</li><li>รับข้อมูล</li><li>การตัดสินใจ</li><li>การประมวลผล</li></ol>
-      <div class="explain">Decision ใช้ตรวจเงื่อนไข มีทางออก 2 ทาง จริง/เท็จ</div></div>
-    <div class="q" data-a="1"><p>ข้อใดคือข้อดีหลักของ Pseudocode</p><ol class="opts"><li>สื่อสารขั้นตอนวิธีได้โดยไม่ยึดไวยากรณ์ภาษาใดภาษาหนึ่ง</li><li>คอมพิวเตอร์รันได้ทันที</li><li>ทำให้โปรแกรมเร็วขึ้น</li><li>ใช้แทนการทดสอบระบบ</li></ol>
-      <div class="explain">Pseudocode เป็นภาษากลางให้ทีมเข้าใจตรงกัน แล้วแปลงเป็นโค้ดภาษาใดก็ได้</div></div>
-    <div class="q" data-a="4"><p>การแยกโค้ดโครงสร้างข้อมูลออกจากโค้ดหน้าจอ UI มีประโยชน์อย่างไร</p><ol class="opts"><li>ทำให้ไฟล์มีขนาดใหญ่ขึ้น</li><li>ไม่ต้องทดสอบโปรแกรม</li><li>ไม่ต้องใช้ Git</li><li>เปลี่ยน UI ได้โดยไม่ต้องแก้โค้ดส่วนข้อมูล และแบ่งงานกันทำได้</li></ol>
-      <div class="explain">Modular Programming ทำให้แต่ละส่วนเป็นอิสระต่อกัน</div></div>
-    <div class="q" data-a="2"><p>ระบบ Undo/Redo ควรใช้โครงสร้างข้อมูลใด</p><ol class="opts"><li>Queue 2 ตัว</li><li>Stack 2 ตัว</li><li>Graph</li><li>Hash Table</li></ol>
-      <div class="explain">การกระทำล่าสุดต้องถูกย้อนก่อน (LIFO) จึงใช้ Stack สำหรับ Undo และ Redo</div></div>
-    <div class="q" data-a="3"><p>การทดสอบว่าโมดูลของสมาชิกแต่ละคนทำงานร่วมกันได้ถูกต้องเรียกว่าอะไร</p><ol class="opts"><li>Unit Testing</li><li>Debugging</li><li>Integration Testing</li><li>Requirement Analysis</li></ol>
-      <div class="explain">Integration Testing ทดสอบเมื่อนำโมดูลมารวมกัน</div></div>
-    <div class="q" data-a="1"><p>Merge Conflict เกิดขึ้นเมื่อใด</p><ol class="opts"><li>สมาชิก 2 คนแก้ไขบรรทัดเดียวกันในไฟล์เดียวกัน แล้วนำมารวมกัน</li><li>commit บ่อยเกินไป</li><li>ใช้ branch ชื่อเดียวกับ main</li><li>ไฟล์มีขนาดใหญ่</li></ol>
-      <div class="explain">Git ไม่รู้ว่าควรเลือกการแก้ไขของใคร จึงให้ผู้พัฒนาตัดสินใจเอง</div></div>
-    <div class="q" data-a="4"><p>หลังแก้ไขไฟล์ที่เกิด Merge Conflict เรียบร้อยแล้ว ขั้นตอนถัดไปคืออะไร</p><ol class="opts"><li>ลบ Repository แล้วสร้างใหม่</li><li>ปล่อยเครื่องหมาย &lt;&lt;&lt; ไว้ในไฟล์</li><li>ใช้ git init อีกครั้ง</li><li>ทดสอบโปรแกรม แล้ว git add และ git commit</li></ol>
-      <div class="explain">ต้องลบเครื่องหมาย ทดสอบ แล้ว add และ commit เพื่อบันทึกผลการรวม</div></div>
-    <div class="q" data-a="2"><p>ข้อใดควรอยู่ในคู่มือผู้พัฒนา (Developer Manual) มากกว่าคู่มือผู้ใช้</p><ol class="opts"><li>วิธีกดปุ่มรับบัตรคิว</li><li>คำอธิบายฟังก์ชันและโครงสร้างข้อมูลที่ใช้</li><li>ภาพหน้าจอเมนูหลัก</li><li>คำถามที่พบบ่อยของลูกค้า</li></ol>
-      <div class="explain">คู่มือผู้พัฒนาอธิบายโครงสร้างภายในสำหรับผู้ที่จะดูแลโค้ดต่อ</div></div>
-    <div class="q" data-a="3"><p>เมื่อถูกถามคำถามที่ไม่ทราบคำตอบระหว่างนำเสนอ ควรทำอย่างไร</p><ol class="opts"><li>เดาคำตอบให้ฟังดูน่าเชื่อถือ</li><li>เปลี่ยนเรื่องทันที</li><li>ยอมรับอย่างสุภาพ และบอกว่าจะไปศึกษาเพิ่มเติม</li><li>ให้ผู้ถามตอบเอง</li></ol>
-      <div class="explain">ความซื่อสัตย์และความรับผิดชอบเป็นคุณลักษณะของนักพัฒนามืออาชีพ</div></div>
+  <div class="quiz-cta">
+    <div><b>📝 พร้อมทดสอบความรู้แล้วหรือยัง?</b><p>แบบทดสอบ 10 ข้อ อยู่ในหน้าแยก ทำได้ครั้งเดียว และผลคะแนนจะส่งถึงอาจารย์อัตโนมัติ — ทบทวนเนื้อหาให้เข้าใจก่อนเริ่มทำ</p><p class="print-only">ทำแบบทดสอบออนไลน์ที่เว็บไซต์ IT Tech Class หน้าหน่วยที่ 4 → ปุ่ม "เริ่มทำแบบทดสอบ"</p></div>
+    <a class="btn primary no-print" href="quiz-4.html">เริ่มทำแบบทดสอบ →</a>
   </div>
 
   <nav class="pager">

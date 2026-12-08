@@ -126,11 +126,13 @@ def prepare_viz(page, viz, kind):
 
 ADD_EXTRAS_JS = r"""
 (unit) => {
+  // แบบทดสอบอยู่หน้าแยก (quiz-N.html) จึงไม่ใส่เฉลยแบบทดสอบในเอกสาร
+  const hasKey = document.querySelectorAll('details.sol, .quiz .q').length > 0;
   // สารบัญบนหน้าปก
   const heads = [...document.querySelectorAll('.content > h2')].filter(h => !h.closest('.answer-key'));
   const toc = document.createElement('div');
   toc.className = 'cover-toc print-only';
-  toc.innerHTML = '<h4>📑 สารบัญ</h4><ol>' + heads.map(h => `<li>${h.textContent.replace(/^\d+\.\s*/, '')}</li>`).join('') + '<li>เฉลย</li></ol>'
+  toc.innerHTML = '<h4>📑 สารบัญ</h4><ol>' + heads.map(h => `<li>${h.textContent.replace(/^\d+\.\s*/, '')}</li>`).join('') + (hasKey ? '<li>เฉลย</li>' : '') + '</ol>'
     + '<p class="tip-line">💡 ภาพประกอบในเอกสารนี้มาจากแอนิเมชันในเว็บไซต์ แนะนำให้อ่านเอกสารคู่กับการเปิดเว็บไซต์ เพื่อกดดูการทำงานทีละขั้น</p>';
   document.querySelector('.unit-box').append(toc);
   // คำอธิบายใต้ภาพแอนิเมชัน
@@ -147,6 +149,7 @@ ADD_EXTRAS_JS = r"""
     pre.textContent = t.value;
     t.replaceWith(pre);
   });
+  if (!hasKey) return;
   // หน้าเฉลยท้ายเล่ม
   const key = document.createElement('section');
   key.className = 'answer-key print-only';

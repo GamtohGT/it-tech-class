@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>แบบทดสอบท้ายหน่วยที่ 2</title>
+<meta name="description" content="แบบทดสอบท้ายหน่วยที่ 2 เขียนโปรแกรมจัดการโครงสร้างข้อมูลแบบไม่เชิงเส้น รายวิชา 21900-1002 โครงสร้างข้อมูลและอัลกอริทึมเบื้องต้น">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../index.html"><span class="brand-logo">IT</span><span>IT Tech Class</span></a>
+  <nav class="crumbs">› <a href="index.html">21900-1002</a> › <a href="unit-2.html">หน่วยที่ 2</a> › <span>แบบทดสอบ</span></nav>
+  <div class="top-actions">
+    <button class="icon-btn" id="btn-font" title="ปรับขนาดตัวอักษร">A±</button>
+    <button class="icon-btn" id="btn-theme" title="สลับธีมมืด/สว่าง">🌙</button>
+  </div>
+</header>
+<main class="wrap quiz-page">
+  <section class="hero">
+    <div class="kicker">📝 แบบทดสอบท้ายหน่วยที่ 2 · 21900-1002 โครงสร้างข้อมูลและอัลกอริทึมเบื้องต้น</div>
+    <h1>เขียนโปรแกรมจัดการโครงสร้างข้อมูลแบบไม่เชิงเส้น</h1>
+    <p>ทดสอบความรู้และความเข้าใจหลังเรียน · 10 ข้อ · ทำได้ครั้งเดียว · ผลคะแนนส่งถึงอาจารย์อัตโนมัติ</p>
+  </section>
+  <div class="callout tip"><div class="ct">📌 ก่อนเริ่มทำ</div><ul style="margin:0">
+    <li>ทบทวนเนื้อหาใน <a href="unit-2.html">หน่วยที่ 2</a> ให้เข้าใจก่อน</li>
+    <li>กรอกชื่อ-นามสกุล เลขที่ และชั้นเรียนให้ถูกต้อง เพราะอาจารย์ใช้ข้อมูลนี้บันทึกคะแนน</li>
+    <li>ตอบให้ครบทุกข้อแล้วกด <b>ส่งคำตอบ</b> — ส่งแล้วแก้ไขหรือทำใหม่ไม่ได้</li>
+  </ul></div>
+  <div class="quiz">
+    <div class="q" data-a="3"><p>โหนดที่ไม่มีโหนดลูกเลยเรียกว่าอะไร</p><ol class="opts"><li>Root</li><li>Parent</li><li>Leaf</li><li>Sibling</li></ol>
+      <div class="explain">Leaf Node (ใบ) คือโหนดที่ไม่มีลูก</div></div>
+    <div class="q" data-a="2"><p>ต้นไม้ที่มีรากอยู่ระดับ 0 และใบที่ลึกที่สุดอยู่ระดับ 4 มีความสูง (Height) เท่าใด</p><ol class="opts"><li>3</li><li>4</li><li>5</li><li>6</li></ol>
+      <div class="explain">ความสูง = จำนวนเส้นเชื่อมจากรากถึงใบที่ลึกที่สุด = 4</div></div>
+    <div class="q" data-a="1"><p>เพิ่มค่า 50, 30, 70, 40 ลงใน BST ตามลำดับ ค่า 40 จะอยู่ตำแหน่งใด</p><ol class="opts"><li>ลูกขวาของ 30</li><li>ลูกซ้ายของ 70</li><li>ลูกซ้ายของ 30</li><li>ลูกขวาของ 70</li></ol>
+      <div class="explain">40 &lt; 50 ไปซ้ายเจอ 30 → 40 &gt; 30 ไปขวา จึงเป็นลูกขวาของ 30</div></div>
+    <div class="q" data-a="4"><p>การท่อง BST แบบใดได้ข้อมูลเรียงจากน้อยไปมาก</p><ol class="opts"><li>Preorder</li><li>Postorder</li><li>Level-order</li><li>Inorder</li></ol>
+      <div class="explain">Inorder (Left → Root → Right) ของ BST ให้ผลเรียงจากน้อยไปมากเสมอ</div></div>
+    <div class="q" data-a="2"><p>ต้นไม้ที่รากคือ A มีลูกซ้าย B และลูกขวา C ผลการท่องแบบ Postorder คือข้อใด</p><ol class="opts"><li>A B C</li><li>B C A</li><li>B A C</li><li>C B A</li></ol>
+      <div class="explain">Postorder = Left → Right → Root จึงได้ B, C, A</div></div>
+    <div class="q" data-a="3"><p>ส่วนใดของฟังก์ชันเรียกตัวเองที่ช่วยไม่ให้โปรแกรมทำงานไม่สิ้นสุด</p><ol class="opts"><li>Parameter</li><li>Return type</li><li>Base case</li><li>Global variable</li></ol>
+      <div class="explain">Base case คือเงื่อนไขหยุดการเรียกตัวเอง</div></div>
+    <div class="q" data-a="1"><p>การกด Follow บน Instagram ควรแทนด้วยกราฟแบบใด</p><ol class="opts"><li>กราฟมีทิศทาง</li><li>กราฟไม่มีทิศทาง</li><li>ต้นไม้</li><li>ลิงก์ลิสต์</li></ol>
+      <div class="explain">A ติดตาม B ไม่ได้แปลว่า B ติดตาม A จึงต้องมีทิศทาง</div></div>
+    <div class="q" data-a="4"><p>กราฟไม่มีทิศทางที่มีจุดยอด 6 จุด Adjacency Matrix จะมีกี่ช่อง</p><ol class="opts"><li>6</li><li>12</li><li>30</li><li>36</li></ol>
+      <div class="explain">ขนาด V × V = 6 × 6 = 36 ช่อง</div></div>
+    <div class="q" data-a="2"><p>BFS ใช้โครงสร้างข้อมูลใดในการเก็บจุดที่รอเยี่ยม</p><ol class="opts"><li>Stack</li><li>Queue</li><li>Tree</li><li>Hash Table</li></ol>
+      <div class="explain">BFS ใช้ Queue (FIFO) ทำให้เยี่ยมทีละชั้น ส่วน DFS ใช้ Stack</div></div>
+    <div class="q" data-a="3"><p>ถ้าต้องการหาเส้นทางที่ต่อรถน้อยที่สุดในแผนที่รถไฟฟ้า (ไม่คิดระยะทาง) ควรใช้อัลกอริทึมใด</p><ol class="opts"><li>DFS</li><li>Inorder</li><li>BFS</li><li>Postorder</li></ol>
+      <div class="explain">BFS หาเส้นทางที่ผ่านจุดน้อยที่สุดในกราฟไม่มีน้ำหนักได้เสมอ</div></div>
+  </div>
+  <nav class="pager"><a href="unit-2.html"><small>← กลับ</small>เนื้อหาหน่วยที่ 2</a><a class="next" href="unit-3.html"><small>ถัดไป →</small>เนื้อหาหน่วยที่ 3</a></nav>
+</main>
+<footer class="foot">IT Tech Class · 21900-1002 โครงสร้างข้อมูลและอัลกอริทึมเบื้องต้น</footer>
+<script src="../../assets/js/site.js"></script>
+</body>
+</html>

@@ -435,17 +435,9 @@ $activities = [
 
   <!-- ===================================================== -->
   <h2 id="quiz">แบบทดสอบท้ายหน่วยที่ 1</h2>
-  <div class="quiz">
-    <div class="q" data-a="2"><p>ในระบบไคลเอนต์–เซิร์ฟเวอร์ ฝั่งใดทำหน้าที่ประมวลผลโค้ด PHP</p><ol class="opts"><li>เบราว์เซอร์ของผู้ใช้</li><li>เว็บเซิร์ฟเวอร์</li><li>เราเตอร์</li><li>ทั้งสองฝั่งพร้อมกัน</li></ol><div class="explain">PHP ประมวลผลบนเซิร์ฟเวอร์ แล้วส่งผลลัพธ์เป็น HTML ให้เบราว์เซอร์</div></div>
-    <div class="q" data-a="4"><p>เมื่อผู้ใช้กด "ดูซอร์สโค้ด" (View Source) หน้า .php จะเห็นอะไร</p><ol class="opts"><li>โค้ด PHP ทั้งหมด</li><li>รหัสผ่านฐานข้อมูล</li><li>ไม่เห็นอะไรเลย</li><li>เฉพาะ HTML ที่ PHP สร้างขึ้น</li></ol><div class="explain">โค้ด PHP ถูกประมวลผลที่เซิร์ฟเวอร์แล้ว ผู้ใช้เห็นเฉพาะผลลัพธ์</div></div>
-    <div class="q" data-a="1"><p>ข้อใดเป็นลักษณะของเว็บแอปพลิเคชันแบบพลวัต (Dynamic)</p><ol class="opts"><li>เนื้อหาสร้างใหม่จากฐานข้อมูลทุกครั้ง</li><li>เนื้อหาเหมือนกันทุกคน</li><li>มีแต่ไฟล์ .html</li><li>แก้เนื้อหาต้องแก้ไฟล์โดยตรง</li></ol><div class="explain">เว็บแบบพลวัตสร้างเนื้อหาตามข้อมูลและผู้ใช้</div></div>
-    <div class="q" data-a="3"><p>ชื่อไฟล์ใดถูกต้องตามมาตรฐานที่สุด</p><ol class="opts"><li>Activity List.php</li><li>รายการกิจกรรม.php</li><li>activity-list.php</li><li>ACTIVITY@LIST.PHP</li></ol><div class="explain">ใช้ตัวพิมพ์เล็ก ไม่เว้นวรรค ไม่ใช้ภาษาไทยหรืออักขระพิเศษ</div></div>
-    <div class="q" data-a="2"><p>ไฟล์เว็บของ XAMPP ต้องเก็บไว้ในโฟลเดอร์ใด</p><ol class="opts"><li>C:\xampp\php</li><li>C:\xampp\htdocs</li><li>C:\xampp\mysql</li><li>Desktop</li></ol><div class="explain">Apache ให้บริการไฟล์จากโฟลเดอร์ htdocs</div></div>
-    <div class="q" data-a="4"><p><code>$name = "ก้อง";</code> แล้ว <code>echo 'สวัสดี $name';</code> จะแสดงผลอย่างไร</p><ol class="opts"><li>สวัสดี ก้อง</li><li>เกิดข้อผิดพลาด</li><li>สวัสดี</li><li>สวัสดี $name</li></ol><div class="explain">เครื่องหมายคำพูดเดี่ยวไม่แทนค่าตัวแปร ต้องใช้ " " หรือต่อด้วยจุด</div></div>
-    <div class="q" data-a="1"><p><code>&lt;?= $title ?&gt;</code> มีความหมายเหมือนข้อใด</p><ol class="opts"><li>&lt;?php echo $title; ?&gt;</li><li>&lt;?php $title = ""; ?&gt;</li><li>&lt;?php return $title; ?&gt;</li><li>&lt;?php include $title; ?&gt;</li></ol><div class="explain">&lt;?= คือรูปแบบย่อของ echo</div></div>
-    <div class="q" data-a="3"><p>ใน Bootstrap class <code>col-md-6</code> หมายความว่าอย่างไร</p><ol class="opts"><li>กว้าง 6 พิกเซล</li><li>กว้างครึ่งแถวทุกขนาดจอ</li><li>จอตั้งแต่ขนาดกลางขึ้นไปกว้าง 6 ใน 12 คอลัมน์</li><li>มี 6 คอลัมน์ในแถว</li></ol><div class="explain">md = ≥ 768px และ 6/12 = ครึ่งแถว</div></div>
-    <div class="q" data-a="2"><p>แท็กใดจำเป็นต้องมีเพื่อให้ Media Query ทำงานถูกต้องบนมือถือ</p><ol class="opts"><li>&lt;meta charset="UTF-8"&gt;</li><li>&lt;meta name="viewport" ...&gt;</li><li>&lt;link rel="icon"&gt;</li><li>&lt;title&gt;</li></ol><div class="explain">viewport บอกให้มือถือใช้ความกว้างจริงของจอ</div></div>
-    <div class="q" data-a="4"><p>ไฟล์ใดไม่ควรอัปโหลดขึ้น GitHub</p><ol class="opts"><li>index.php</li><li>README.md</li><li>assets/css/style.css</li><li>config/config.php ที่มีรหัสผ่านฐานข้อมูล</li></ol><div class="explain">ไฟล์ที่มีความลับต้องใส่ใน .gitignore</div></div>
+  <div class="quiz-cta">
+    <div><b>📝 พร้อมทดสอบความรู้แล้วหรือยัง?</b><p>แบบทดสอบ 10 ข้อ อยู่ในหน้าแยก ทำได้ครั้งเดียว และผลคะแนนจะส่งถึงอาจารย์อัตโนมัติ — ทบทวนเนื้อหาให้เข้าใจก่อนเริ่มทำ</p><p class="print-only">ทำแบบทดสอบออนไลน์ที่เว็บไซต์ IT Tech Class หน้าหน่วยที่ 1 → ปุ่ม "เริ่มทำแบบทดสอบ"</p></div>
+    <a class="btn primary no-print" href="quiz-1.html">เริ่มทำแบบทดสอบ →</a>
   </div>
 
   <nav class="pager">

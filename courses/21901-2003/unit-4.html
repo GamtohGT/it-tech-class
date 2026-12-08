@@ -355,17 +355,9 @@ exit;
 
   <!-- ===================================================== -->
   <h2 id="quiz">แบบทดสอบท้ายหน่วยที่ 4</h2>
-  <div class="quiz">
-    <div class="q" data-a="2"><p>คอลัมน์ที่มีค่าไม่ซ้ำและไม่ว่าง ใช้ระบุแต่ละแถวในตาราง เรียกว่าอะไร</p><ol class="opts"><li>คีย์นอก</li><li>คีย์หลัก</li><li>ดัชนี</li><li>ฟิลด์ข้อความ</li></ol><div class="explain">Primary Key ระบุแถวแต่ละแถวได้ไม่ซ้ำกัน</div></div>
-    <div class="q" data-a="3"><p>คอลัมน์ <code>dept_id</code> ในตาราง students ที่อ้างอิง <code>departments.id</code> เรียกว่าอะไร</p><ol class="opts"><li>คีย์หลัก</li><li>คีย์ผสม</li><li>คีย์นอก</li><li>คอลัมน์อัตโนมัติ</li></ol><div class="explain">Foreign Key เชื่อมโยงไปยังคีย์หลักของตารางอื่น</div></div>
-    <div class="q" data-a="1"><p>นักเรียน 1 คนลงได้หลายกิจกรรม และกิจกรรมหนึ่งมีนักเรียนหลายคน ควรออกแบบอย่างไร</p><ol class="opts"><li>สร้างตารางเชื่อม (เช่น registrations)</li><li>เก็บชื่อกิจกรรมหลายชื่อในช่องเดียว</li><li>รวมทุกอย่างเป็นตารางเดียว</li><li>สร้างคอลัมน์ activity1, activity2, ...</li></ol><div class="explain">ความสัมพันธ์แบบกลุ่มต่อกลุ่มต้องใช้ตารางกลางที่มี FK สองตัว</div></div>
-    <div class="q" data-a="4"><p>วัตถุประสงค์หลักของ Normalization คืออะไร</p><ol class="opts"><li>ทำให้ตารางมีคอลัมน์มากขึ้น</li><li>เพิ่มความเร็วอินเทอร์เน็ต</li><li>ทำให้รหัสผ่านปลอดภัย</li><li>ลดข้อมูลซ้ำซ้อนและความขัดแย้งของข้อมูล</li></ol><div class="explain">ข้อมูลเก็บที่เดียว แก้ไขที่เดียว ไม่เกิดความขัดแย้ง</div></div>
-    <div class="q" data-a="2"><p>ชุดอักขระใดควรใช้เพื่อเก็บภาษาไทยและอีโมจิได้ถูกต้อง</p><ol class="opts"><li>latin1</li><li>utf8mb4</li><li>ascii</li><li>tis620 เท่านั้น</li></ol><div class="explain">utf8mb4 รองรับอักขระ Unicode ทั้งหมด</div></div>
-    <div class="q" data-a="3"><p>คำสั่ง SQL ใดใช้ดึงข้อมูล</p><ol class="opts"><li>INSERT</li><li>UPDATE</li><li>SELECT</li><li>CREATE</li></ol><div class="explain">SELECT = Read ใน CRUD</div></div>
-    <div class="q" data-a="1"><p>ผลของคำสั่ง <code>DELETE FROM students;</code> (ไม่มี WHERE) คืออะไร</p><ol class="opts"><li>ลบข้อมูลทุกแถวในตาราง</li><li>ลบเฉพาะแถวแรก</li><li>เกิดข้อผิดพลาด ไม่มีอะไรถูกลบ</li><li>ลบตารางทิ้งทั้งตาราง</li></ol><div class="explain">ไม่มี WHERE = ทุกแถว (แต่โครงสร้างตารางยังอยู่)</div></div>
-    <div class="q" data-a="4"><p>วิธีใดป้องกัน SQL Injection ได้ถูกต้องที่สุด</p><ol class="opts"><li>ซ่อนช่องกรอกด้วย CSS</li><li>ใช้ method="get"</li><li>ตรวจด้วย JavaScript อย่างเดียว</li><li>ใช้ Prepared Statement</li></ol><div class="explain">Prepared Statement แยกคำสั่งกับข้อมูลออกจากกัน</div></div>
-    <div class="q" data-a="2"><p>ทำไมไม่ควรแสดงข้อความ error ของฐานข้อมูลให้ผู้ใช้ทั่วไปเห็นบนเซิร์ฟเวอร์จริง</p><ol class="opts"><li>เพราะทำให้เว็บช้า</li><li>เพราะเปิดเผยข้อมูลระบบให้ผู้โจมตีใช้ได้</li><li>เพราะ PHP ไม่อนุญาต</li><li>เพราะผู้ใช้อ่านภาษาอังกฤษไม่ได้</li></ol><div class="explain">ข้อความ error บอกชื่อผู้ใช้ฐานข้อมูล path และโครงสร้างระบบ</div></div>
-    <div class="q" data-a="3"><p>ตัวเลือก <code>PDO::ERRMODE_EXCEPTION</code> มีผลอย่างไร</p><ol class="opts"><li>ซ่อนข้อผิดพลาดทั้งหมด</li><li>ทำให้คำสั่ง SQL เร็วขึ้น</li><li>เมื่อเกิดข้อผิดพลาดจะโยน Exception ให้ดักจับด้วย try/catch</li><li>แปลงภาษาไทยให้ถูกต้อง</li></ol><div class="explain">ทำให้จัดการข้อผิดพลาดได้อย่างเป็นระบบ</div></div>
+  <div class="quiz-cta">
+    <div><b>📝 พร้อมทดสอบความรู้แล้วหรือยัง?</b><p>แบบทดสอบ 10 ข้อ อยู่ในหน้าแยก ทำได้ครั้งเดียว และผลคะแนนจะส่งถึงอาจารย์อัตโนมัติ — ทบทวนเนื้อหาให้เข้าใจก่อนเริ่มทำ</p><p class="print-only">ทำแบบทดสอบออนไลน์ที่เว็บไซต์ IT Tech Class หน้าหน่วยที่ 4 → ปุ่ม "เริ่มทำแบบทดสอบ"</p></div>
+    <a class="btn primary no-print" href="quiz-4.html">เริ่มทำแบบทดสอบ →</a>
   </div>
 
   <nav class="pager">

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>แบบทดสอบท้ายหน่วยที่ 5</title>
+<meta name="description" content="แบบทดสอบท้ายหน่วยที่ 5 พัฒนาระบบจัดการสถานะการใช้งานด้วย Cookies, Session และ JWT รายวิชา 21901-2003 การพัฒนาเว็บแอปพลิเคชัน">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../index.html"><span class="brand-logo">IT</span><span>IT Tech Class</span></a>
+  <nav class="crumbs">› <a href="index.html">21901-2003</a> › <a href="unit-5.html">หน่วยที่ 5</a> › <span>แบบทดสอบ</span></nav>
+  <div class="top-actions">
+    <button class="icon-btn" id="btn-font" title="ปรับขนาดตัวอักษร">A±</button>
+    <button class="icon-btn" id="btn-theme" title="สลับธีมมืด/สว่าง">🌙</button>
+  </div>
+</header>
+<main class="wrap quiz-page">
+  <section class="hero" style="background:linear-gradient(135deg,#0f766e 0%,#2a62d6 100%)">
+    <div class="kicker">📝 แบบทดสอบท้ายหน่วยที่ 5 · 21901-2003 การพัฒนาเว็บแอปพลิเคชัน</div>
+    <h1>พัฒนาระบบจัดการสถานะการใช้งานด้วย Cookies, Session และ JWT</h1>
+    <p>ทดสอบความรู้และความเข้าใจหลังเรียน · 10 ข้อ · ทำได้ครั้งเดียว · ผลคะแนนส่งถึงอาจารย์อัตโนมัติ</p>
+  </section>
+  <div class="callout tip"><div class="ct">📌 ก่อนเริ่มทำ</div><ul style="margin:0">
+    <li>ทบทวนเนื้อหาใน <a href="unit-5.html">หน่วยที่ 5</a> ให้เข้าใจก่อน</li>
+    <li>กรอกชื่อ-นามสกุล เลขที่ และชั้นเรียนให้ถูกต้อง เพราะอาจารย์ใช้ข้อมูลนี้บันทึกคะแนน</li>
+    <li>ตอบให้ครบทุกข้อแล้วกด <b>ส่งคำตอบ</b> — ส่งแล้วแก้ไขหรือทำใหม่ไม่ได้</li>
+  </ul></div>
+  <div class="quiz">
+    <div class="q" data-a="3"><p>เหตุใดเว็บแอปพลิเคชันจึงต้องใช้คุกกี้หรือเซสชัน</p><ol class="opts"><li>เพื่อให้เว็บโหลดเร็วขึ้น</li><li>เพื่อเข้ารหัสฐานข้อมูล</li><li>เพราะ HTTP จำสถานะผู้ใช้ระหว่างคำขอไม่ได้</li><li>เพราะ HTML ต้องการ</li></ol><div class="explain">HTTP เป็นแบบไร้สถานะ (Stateless)</div></div>
+    <div class="q" data-a="1"><p>เซิร์ฟเวอร์สั่งให้เบราว์เซอร์เก็บคุกกี้ผ่านส่วนหัว HTTP ใด</p><ol class="opts"><li>Set-Cookie</li><li>Cookie</li><li>Location</li><li>Authorization</li></ol><div class="explain">เซิร์ฟเวอร์ส่ง Set-Cookie ส่วนเบราว์เซอร์ส่ง Cookie กลับมา</div></div>
+    <div class="q" data-a="4"><p>คำสั่งใดใช้ลบคุกกี้ชื่อ theme</p><ol class="opts"><li>unset("theme")</li><li>delete_cookie("theme")</li><li>setcookie("theme", "dark")</li><li>setcookie("theme", "", time() - 3600)</li></ol><div class="explain">ตั้งเวลาหมดอายุเป็นอดีต เบราว์เซอร์จะลบคุกกี้ทิ้ง</div></div>
+    <div class="q" data-a="2"><p>พารามิเตอร์ HttpOnly ของคุกกี้ช่วยป้องกันอะไร</p><ol class="opts"><li>ป้องกันคุกกี้หมดอายุ</li><li>ป้องกัน JavaScript อ่านคุกกี้ (ลดความเสียหายจาก XSS)</li><li>ทำให้คุกกี้ใหญ่ขึ้น</li><li>ทำให้คุกกี้ใช้ได้ทุกเว็บไซต์</li></ol><div class="explain">สคริปต์ที่ถูกฝังจะใช้ document.cookie ขโมยไม่ได้</div></div>
+    <div class="q" data-a="3"><p>ข้อมูลใน $_SESSION ถูกเก็บไว้ที่ใด</p><ol class="opts"><li>ในคุกกี้ของเบราว์เซอร์ทั้งหมด</li><li>ใน URL</li><li>บนเซิร์ฟเวอร์ (เบราว์เซอร์ถือแค่รหัสเซสชัน)</li><li>ในไฟล์ HTML</li></ol><div class="explain">ผู้ใช้จึงแก้ไขข้อมูลเซสชันเองไม่ได้</div></div>
+    <div class="q" data-a="1"><p>ฟังก์ชันใดเหมาะสำหรับเก็บรหัสผ่านลงฐานข้อมูล</p><ol class="opts"><li>password_hash()</li><li>md5()</li><li>base64_encode()</li><li>htmlspecialchars()</li></ol><div class="explain">password_hash เข้ารหัสแบบทางเดียวที่ปลอดภัยและมี salt ในตัว</div></div>
+    <div class="q" data-a="4"><p>ในฟังก์ชัน requireLogin() เหตุใดต้องมีคำสั่ง exit หลัง header("Location: ...")</p><ol class="opts"><li>เพื่อให้หน้าเว็บโหลดเร็ว</li><li>เพราะ header ต้องการ</li><li>เพื่อลบเซสชัน</li><li>เพื่อหยุดไม่ให้โค้ดส่วนที่เหลือ (ข้อมูลสงวนสิทธิ์) ทำงานต่อ</li></ol><div class="explain">header เพียงบอกให้เบราว์เซอร์ย้ายหน้า แต่สคริปต์ยังทำงานต่อถ้าไม่ exit</div></div>
+    <div class="q" data-a="2"><p>JWT ประกอบด้วย 3 ส่วนใด</p><ol class="opts"><li>Username.Password.Role</li><li>Header.Payload.Signature</li><li>Cookie.Session.Token</li><li>Request.Response.Body</li></ol><div class="explain">ส่วนหัว ข้อมูล และลายเซ็นดิจิทัล</div></div>
+    <div class="q" data-a="3"><p>ข้อใดถูกต้องเกี่ยวกับ Payload ของ JWT</p><ol class="opts"><li>เข้ารหัสลับ ไม่มีใครอ่านได้</li><li>ควรเก็บรหัสผ่านไว้</li><li>ใครก็ถอดอ่านได้ ห้ามใส่ข้อมูลลับ</li><li>แก้ไขได้โดยลายเซ็นยังถูกต้อง</li></ol><div class="explain">Payload เป็นเพียง Base64URL ส่วนลายเซ็นป้องกันการแก้ไข ไม่ได้ป้องกันการอ่าน</div></div>
+    <div class="q" data-a="1"><p>เมื่อตรวจสอบ JWT แล้วพบว่าหมดอายุ API ควรตอบกลับด้วยรหัสสถานะใด</p><ol class="opts"><li>401 Unauthorized</li><li>200 OK</li><li>404 Not Found</li><li>302 Found</li></ol><div class="explain">401 หมายถึงยังไม่ได้ยืนยันตัวตนหรือข้อมูลยืนยันตัวตนไม่ถูกต้อง</div></div>
+  </div>
+  <nav class="pager"><a href="unit-5.html"><small>← กลับ</small>เนื้อหาหน่วยที่ 5</a><a class="next" href="unit-6.html"><small>ถัดไป →</small>เนื้อหาหน่วยที่ 6</a></nav>
+</main>
+<footer class="foot">IT Tech Class · 21901-2003 การพัฒนาเว็บแอปพลิเคชัน</footer>
+<script src="../../assets/js/site.js"></script>
+</body>
+</html>

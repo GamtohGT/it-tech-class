@@ -33,9 +33,10 @@
 
   function initQuiz(quiz) {
     const qs = [...quiz.querySelectorAll('.q')];
-    const m = location.pathname.match(/courses\/([^/]+)\/(unit-[^/.]+)/);
+    // ใช้รหัส unit-N ทั้งหน้าเนื้อหาและหน้าแบบทดสอบ (quiz-N.html) ให้ตรงกับผลที่เคยส่งไว้
+    const m = location.pathname.match(/courses\/([^/]+)\/(?:unit|quiz)-([^/.]+)/);
     const course = m ? decodeURIComponent(m[1]) : '';
-    const unitId = m ? m[2] : location.pathname.split('/').pop().replace('.html', '');
+    const unitId = m ? 'unit-' + m[2] : location.pathname.split('/').pop().replace('.html', '');
     const unitTitle = ((document.querySelector('.hero h1') || document.querySelector('h1') || {}).textContent || document.title).trim();
     const KEY = 'itc-quiz:' + course + '/' + unitId;
     let saved = null;

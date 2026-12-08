@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>แบบทดสอบท้ายหน่วยที่ 2</title>
+<meta name="description" content="แบบทดสอบท้ายหน่วยที่ 2 พัฒนาโมดูลฟังก์ชันและประมวลผลข้อมูลเว็บแอปพลิเคชัน รายวิชา 21901-2003 การพัฒนาเว็บแอปพลิเคชัน">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../index.html"><span class="brand-logo">IT</span><span>IT Tech Class</span></a>
+  <nav class="crumbs">› <a href="index.html">21901-2003</a> › <a href="unit-2.html">หน่วยที่ 2</a> › <span>แบบทดสอบ</span></nav>
+  <div class="top-actions">
+    <button class="icon-btn" id="btn-font" title="ปรับขนาดตัวอักษร">A±</button>
+    <button class="icon-btn" id="btn-theme" title="สลับธีมมืด/สว่าง">🌙</button>
+  </div>
+</header>
+<main class="wrap quiz-page">
+  <section class="hero" style="background:linear-gradient(135deg,#0f766e 0%,#2a62d6 100%)">
+    <div class="kicker">📝 แบบทดสอบท้ายหน่วยที่ 2 · 21901-2003 การพัฒนาเว็บแอปพลิเคชัน</div>
+    <h1>พัฒนาโมดูลฟังก์ชันและประมวลผลข้อมูลเว็บแอปพลิเคชัน</h1>
+    <p>ทดสอบความรู้และความเข้าใจหลังเรียน · 10 ข้อ · ทำได้ครั้งเดียว · ผลคะแนนส่งถึงอาจารย์อัตโนมัติ</p>
+  </section>
+  <div class="callout tip"><div class="ct">📌 ก่อนเริ่มทำ</div><ul style="margin:0">
+    <li>ทบทวนเนื้อหาใน <a href="unit-2.html">หน่วยที่ 2</a> ให้เข้าใจก่อน</li>
+    <li>กรอกชื่อ-นามสกุล เลขที่ และชั้นเรียนให้ถูกต้อง เพราะอาจารย์ใช้ข้อมูลนี้บันทึกคะแนน</li>
+    <li>ตอบให้ครบทุกข้อแล้วกด <b>ส่งคำตอบ</b> — ส่งแล้วแก้ไขหรือทำใหม่ไม่ได้</li>
+  </ul></div>
+  <div class="quiz">
+    <div class="q" data-a="3"><p>หลักการ "Single Responsibility" ของฟังก์ชันหมายถึงอะไร</p><ol class="opts"><li>ฟังก์ชันต้องมีพารามิเตอร์ตัวเดียว</li><li>ทั้งระบบมีฟังก์ชันเดียว</li><li>ฟังก์ชันหนึ่งทำหน้าที่เดียว</li><li>เรียกใช้ฟังก์ชันได้ครั้งเดียว</li></ol><div class="explain">ฟังก์ชันที่ทำหน้าที่เดียวเข้าใจง่าย ทดสอบง่าย และใช้ซ้ำได้</div></div>
+    <div class="q" data-a="2"><p>ชื่อฟังก์ชันใดเหมาะสมที่สุดสำหรับ "ตรวจสอบว่ากิจกรรมยังมีที่ว่าง"</p><ol class="opts"><li>seat()</li><li>hasSeat()</li><li>function1()</li><li>Activity_Check_Seat_Now()</li></ol><div class="explain">ขึ้นต้นด้วยคำกริยา/คำถาม บอกหน้าที่ชัด และใช้รูปแบบ camelCase</div></div>
+    <div class="q" data-a="4"><p><code>function f(int $a): ?string</code> หมายความว่าฟังก์ชันส่งค่าอะไรกลับ</p><ol class="opts"><li>int</li><li>string เท่านั้น</li><li>ไม่ส่งค่ากลับ</li><li>string หรือ null</li></ol><div class="explain">เครื่องหมาย ? หน้าชนิดข้อมูลหมายถึงอาจเป็น null ได้</div></div>
+    <div class="q" data-a="1"><p>ตัวแปรที่สร้างภายในฟังก์ชันจะเป็นอย่างไรเมื่อฟังก์ชันทำงานเสร็จ</p><ol class="opts"><li>หายไป (local scope)</li><li>กลายเป็นตัวแปร global</li><li>ถูกบันทึกลงฐานข้อมูล</li><li>ยังใช้ได้ทุกหน้า</li></ol><div class="explain">ตัวแปรภายในฟังก์ชันมีขอบเขตเฉพาะที่</div></div>
+    <div class="q" data-a="3"><p><code>$x = 5;</code> เรียก <code>add(&amp;$n)</code> ซึ่งทำ <code>$n += 1</code> ด้วย <code>add($x)</code> ค่า $x หลังเรียกคือเท่าใด</p><ol class="opts"><li>5</li><li>เกิดข้อผิดพลาด</li><li>6</li><li>1</li></ol><div class="explain">ส่งแบบอ้างอิง (&amp;) การแก้ไขในฟังก์ชันจึงเปลี่ยนตัวแปรต้นฉบับ</div></div>
+    <div class="q" data-a="2"><p>ควรใช้คำสั่งใดนำเข้าไฟล์ฟังก์ชันเพื่อป้องกันการประกาศฟังก์ชันซ้ำ</p><ol class="opts"><li>include</li><li>require_once</li><li>require</li><li>echo</li></ol><div class="explain">require_once นำเข้าครั้งเดียว และหยุดทำงานถ้าไม่พบไฟล์</div></div>
+    <div class="q" data-a="4"><p>ข้อผิดพลาดประเภทใดหายากที่สุด เพราะไม่มีข้อความแจ้งเตือน</p><ol class="opts"><li>Syntax Error</li><li>Fatal Error</li><li>Warning</li><li>Logic Error</li></ol><div class="explain">Logic Error ทำงานได้แต่ผลลัพธ์ผิด ต้องตรวจด้วยกรณีทดสอบ</div></div>
+    <div class="q" data-a="1"><p>คำสั่งใดแสดงทั้งชนิดข้อมูลและค่าของตัวแปรอย่างละเอียด</p><ol class="opts"><li>var_dump()</li><li>echo</li><li>print</li><li>return</li></ol><div class="explain">var_dump() เหมาะสำหรับการตรวจสอบหาบั๊ก</div></div>
+    <div class="q" data-a="3"><p>ข้อความ <code>Parse error: syntax error, unexpected token "}"</code> มักเกิดจากสาเหตุใด</p><ol class="opts"><li>เชื่อมต่อฐานข้อมูลไม่ได้</li><li>ตัวแปรไม่มีค่า</li><li>ลืมเครื่องหมาย ; หรือวงเล็บไม่ครบ</li><li>ไฟล์ใหญ่เกินไป</li></ol><div class="explain">Parse error คือข้อผิดพลาดทางไวยากรณ์</div></div>
+    <div class="q" data-a="2"><p>การเขียนคำอธิบายฟังก์ชันแบบ <code>/** @param ... @return ... */</code> เรียกว่าอะไร</p><ol class="opts"><li>SQL</li><li>PHPDoc</li><li>JSON</li><li>README</li></ol><div class="explain">PHPDoc เป็นมาตรฐานการเขียนคำอธิบายโค้ด PHP</div></div>
+  </div>
+  <nav class="pager"><a href="unit-2.html"><small>← กลับ</small>เนื้อหาหน่วยที่ 2</a><a class="next" href="unit-3.html"><small>ถัดไป →</small>เนื้อหาหน่วยที่ 3</a></nav>
+</main>
+<footer class="foot">IT Tech Class · 21901-2003 การพัฒนาเว็บแอปพลิเคชัน</footer>
+<script src="../../assets/js/site.js"></script>
+</body>
+</html>

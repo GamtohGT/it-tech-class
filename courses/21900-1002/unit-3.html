@@ -323,27 +323,9 @@ plt.show()</code></pre>
 
   <!-- ===================================================== -->
   <h2 id="quiz">แบบทดสอบท้ายหน่วยที่ 3</h2>
-  <div class="quiz">
-    <div class="q" data-a="2"><p>อัลกอริทึมใดเปรียบเทียบและสลับข้อมูลที่อยู่ติดกันทีละคู่</p><ol class="opts"><li>Selection Sort</li><li>Bubble Sort</li><li>Merge Sort</li><li>Binary Search</li></ol>
-      <div class="explain">Bubble Sort เปรียบเทียบคู่ที่อยู่ติดกัน ถ้าลำดับผิดก็สลับ</div></div>
-    <div class="q" data-a="3"><p>ข้อมูล [5, 2, 4, 1] หลังจาก Selection Sort ทำงาน 1 รอบ ได้ผลลัพธ์อย่างไร</p><ol class="opts"><li>[2, 5, 4, 1]</li><li>[2, 4, 1, 5]</li><li>[1, 2, 4, 5]</li><li>[1, 5, 4, 2]</li></ol>
-      <div class="explain">รอบแรกหาค่าน้อยสุด (1) แล้วสลับกับตัวแรก (5) ได้ [1, 2, 4, 5] — บังเอิญเรียงครบพอดี</div></div>
-    <div class="q" data-a="1"><p>อัลกอริทึมใดเหมาะที่สุดกับข้อมูลที่ "เกือบเรียงแล้ว"</p><ol class="opts"><li>Insertion Sort</li><li>Selection Sort</li><li>Bubble Sort แบบไม่หยุดก่อน</li><li>Sequential Search</li></ol>
-      <div class="explain">Insertion Sort ทำงานใกล้ O(n) เมื่อข้อมูลเกือบเรียง เพราะแทบไม่ต้องเลื่อนข้อมูล</div></div>
-    <div class="q" data-a="4"><p>Quick Sort และ Merge Sort ใช้แนวคิดใดในการแก้ปัญหา</p><ol class="opts"><li>Brute Force</li><li>Greedy</li><li>Hashing</li><li>Divide and Conquer</li></ol>
-      <div class="explain">ทั้งสองแบ่งปัญหาเป็นส่วนย่อย แก้ แล้วรวมผล (Divide and Conquer)</div></div>
-    <div class="q" data-a="2"><p>โค้ดที่มีลูป for ซ้อนกัน 2 ชั้น โดยแต่ละชั้นวน n รอบ มี Big-O เท่าใด</p><ol class="opts"><li>O(n)</li><li>O(n²)</li><li>O(log n)</li><li>O(2n)</li></ol>
-      <div class="explain">n × n = n² ครั้ง</div></div>
-    <div class="q" data-a="3"><p>Binary Search ค้นหาในข้อมูล 1,024 ตัว ใช้การเปรียบเทียบมากที่สุดประมาณกี่ครั้ง</p><ol class="opts"><li>1,024</li><li>512</li><li>11</li><li>100</li></ol>
-      <div class="explain">log₂(1024) = 10 จึงใช้ประมาณ 10–11 ครั้ง เพราะตัดข้อมูลทิ้งครึ่งหนึ่งทุกครั้ง</div></div>
-    <div class="q" data-a="1"><p>เงื่อนไขสำคัญที่สุดของ Binary Search คือข้อใด</p><ol class="opts"><li>ข้อมูลต้องเรียงลำดับแล้ว</li><li>ข้อมูลต้องเป็นจำนวนคู่</li><li>ต้องเก็บในลิงก์ลิสต์</li><li>ข้อมูลต้องไม่เกิน 100 ตัว</li></ol>
-      <div class="explain">ถ้าข้อมูลไม่เรียง การตัดครึ่งจะผิดพลาด</div></div>
-    <div class="q" data-a="4"><p>Hash Table ขนาด 7 ใช้ h(key) = key % 7 คีย์ใดชนกับคีย์ 10</p><ol class="opts"><li>11</li><li>14</li><li>20</li><li>24</li></ol>
-      <div class="explain">10 % 7 = 3 และ 24 % 7 = 3 จึงชนกัน</div></div>
-    <div class="q" data-a="2"><p>วิธี Linear Probing แก้ปัญหาการชนกันอย่างไร</p><ol class="opts"><li>ต่อคีย์ไว้ในลิสต์ของช่องเดิม</li><li>ขยับไปหาช่องถัดไปที่ว่าง</li><li>ลบคีย์เดิมทิ้ง</li><li>เพิ่มขนาดตารางทุกครั้ง</li></ol>
-      <div class="explain">Linear Probing ตรวจ (idx + 1) % SIZE ไปเรื่อย ๆ จนเจอช่องว่าง ส่วนการต่อลิสต์คือ Chaining</div></div>
-    <div class="q" data-a="3"><p>กราฟชนิดใดเหมาะที่สุดสำหรับแสดงแนวโน้มเวลาทำงานเมื่อขนาดข้อมูลเพิ่มขึ้น</p><ol class="opts"><li>กราฟวงกลม</li><li>แผนภาพต้นไม้</li><li>กราฟเส้น</li><li>ตารางคะแนน</li></ol>
-      <div class="explain">กราฟเส้นแสดงการเปลี่ยนแปลงต่อเนื่องตามขนาดข้อมูล (แกน X) ได้ชัดเจน</div></div>
+  <div class="quiz-cta">
+    <div><b>📝 พร้อมทดสอบความรู้แล้วหรือยัง?</b><p>แบบทดสอบ 10 ข้อ อยู่ในหน้าแยก ทำได้ครั้งเดียว และผลคะแนนจะส่งถึงอาจารย์อัตโนมัติ — ทบทวนเนื้อหาให้เข้าใจก่อนเริ่มทำ</p><p class="print-only">ทำแบบทดสอบออนไลน์ที่เว็บไซต์ IT Tech Class หน้าหน่วยที่ 3 → ปุ่ม "เริ่มทำแบบทดสอบ"</p></div>
+    <a class="btn primary no-print" href="quiz-3.html">เริ่มทำแบบทดสอบ →</a>
   </div>
 
   <nav class="pager">

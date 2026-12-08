@@ -518,43 +518,9 @@ main()</code></pre>
 
   <!-- ===================================================== -->
   <h2 id="quiz">แบบทดสอบท้ายหน่วยที่ 1</h2>
-  <div class="quiz">
-    <div class="q" data-a="2"><p>ข้อใดอธิบายความหมายของ ADT ได้ถูกต้องที่สุด</p><ol class="opts">
-      <li>ชนิดข้อมูลที่เก็บได้เฉพาะตัวเลข</li>
-      <li>การนิยามข้อมูลและการดำเนินการ โดยซ่อนรายละเอียดการสร้างภายใน</li>
-      <li>ภาษาโปรแกรมสำหรับสร้างโครงสร้างข้อมูล</li>
-      <li>หน่วยความจำที่จองไว้ล่วงหน้า</li></ol>
-      <div class="explain">ADT บอกว่า "เก็บอะไร" และ "ทำอะไรได้" โดยไม่บอกว่าเขียนโปรแกรมข้างในอย่างไร</div></div>
-    <div class="q" data-a="3"><p>ข้อใดเป็นลักษณะของ Dynamic Memory Allocation</p><ol class="opts">
-      <li>กำหนดขนาดตายตัวตั้งแต่เริ่มโปรแกรม</li>
-      <li>ข้อมูลต้องอยู่ติดกันในหน่วยความจำเสมอ</li>
-      <li>จองหน่วยความจำขณะโปรแกรมทำงานตามที่ต้องการจริง</li>
-      <li>เข้าถึงข้อมูลด้วย index ได้ทันที</li></ol>
-      <div class="explain">Dynamic จองขณะโปรแกรมทำงาน (Run time) และขยายหรือลดขนาดได้ เช่น การสร้างโหนดของลิงก์ลิสต์</div></div>
-    <div class="q" data-a="1"><p>ถ้าต้องการแทรกข้อมูลที่ตำแหน่งแรกบ่อย ๆ ควรใช้โครงสร้างใด</p><ol class="opts">
-      <li>Linked List</li><li>Array</li><li>ทั้งสองแบบเร็วเท่ากัน</li><li>ใช้ไม่ได้ทั้งสองแบบ</li></ol>
-      <div class="explain">Linked List แทรกที่หัวได้ใน O(1) ด้วยการเปลี่ยนพอยน์เตอร์ ส่วน Array ต้องเลื่อนข้อมูลทั้งหมด O(n)</div></div>
-    <div class="q" data-a="4"><p>ในการแทรกโหนดใหม่หลังโหนด cur ขั้นตอนใดต้องทำก่อน</p><ol class="opts">
-      <li><code>cur.next = new_node</code></li><li><code>head = new_node</code></li><li><code>del cur</code></li><li><code>new_node.next = cur.next</code></li></ol>
-      <div class="explain">ต้องให้โหนดใหม่ชี้ไปยังโหนดถัดไปของ cur ก่อน ไม่อย่างนั้นจะเสียการเชื่อมต่อกับโหนดที่เหลือ</div></div>
-    <div class="q" data-a="2"><p>push A, push B, push C, pop, push D, pop — ข้อมูลที่เหลือในสแต็กจากล่างขึ้นบนคือข้อใด</p><ol class="opts">
-      <li>A, B, C</li><li>A, B</li><li>A, D</li><li>B, D</li></ol>
-      <div class="explain">หลัง push A,B,C → pop ได้ C → push D (A,B,D) → pop ได้ D → เหลือ A, B</div></div>
-    <div class="q" data-a="3"><p>Stack Overflow เกิดขึ้นเมื่อใด</p><ol class="opts">
-      <li>pop ขณะที่สแต็กว่าง</li><li>เปลี่ยนค่า top เป็นค่าลบ</li><li>push ขณะที่สแต็กเต็ม</li><li>peek ขณะที่สแต็กมีข้อมูล</li></ol>
-      <div class="explain">Overflow = ล้น เกิดเมื่อ push ตอน top == MAX - 1 ส่วนการ pop ตอนว่างเรียกว่า Underflow</div></div>
-    <div class="q" data-a="1"><p>enqueue 1, enqueue 2, enqueue 3, dequeue — ค่าที่ได้จาก dequeue คือข้อใด</p><ol class="opts">
-      <li>1</li><li>2</li><li>3</li><li>None</li></ol>
-      <div class="explain">คิวเป็น FIFO ข้อมูลที่เข้าก่อน (1) ออกก่อน</div></div>
-    <div class="q" data-a="2"><p>คิววงกลมขนาด MAX = 5 ถ้า rear = 4 เมื่อ enqueue ค่า rear ใหม่คือข้อใด</p><ol class="opts">
-      <li>5</li><li>0</li><li>4</li><li>-1</li></ol>
-      <div class="explain">rear = (4 + 1) % 5 = 0 วนกลับไปช่องแรก</div></div>
-    <div class="q" data-a="4"><p>ทำไมหลัง pop จึงควรตั้งค่า <code>stack[top] = None</code></p><ol class="opts">
-      <li>เพื่อให้โปรแกรมทำงานเร็วขึ้น 2 เท่า</li><li>เพื่อเพิ่มขนาดของสแต็ก</li><li>เพราะ Python บังคับ</li><li>เพื่อยกเลิกการอ้างอิง ให้ระบบคืนหน่วยความจำได้</li></ol>
-      <div class="explain">ถ้ายังมีการอ้างอิงค้างอยู่ Garbage Collector จะคืนหน่วยความจำไม่ได้</div></div>
-    <div class="q" data-a="3"><p>คำสั่ง Git ใดใช้บันทึกไฟล์ใน Staging Area เป็นเวอร์ชันใหม่</p><ol class="opts">
-      <li><code>git add</code></li><li><code>git push</code></li><li><code>git commit</code></li><li><code>git status</code></li></ol>
-      <div class="explain"><code>git add</code> นำไฟล์เข้า Staging, <code>git commit</code> บันทึกเป็นเวอร์ชัน, <code>git push</code> ส่งขึ้น GitHub</div></div>
+  <div class="quiz-cta">
+    <div><b>📝 พร้อมทดสอบความรู้แล้วหรือยัง?</b><p>แบบทดสอบ 10 ข้อ อยู่ในหน้าแยก ทำได้ครั้งเดียว และผลคะแนนจะส่งถึงอาจารย์อัตโนมัติ — ทบทวนเนื้อหาให้เข้าใจก่อนเริ่มทำ</p><p class="print-only">ทำแบบทดสอบออนไลน์ที่เว็บไซต์ IT Tech Class หน้าหน่วยที่ 1 → ปุ่ม "เริ่มทำแบบทดสอบ"</p></div>
+    <a class="btn primary no-print" href="quiz-1.html">เริ่มทำแบบทดสอบ →</a>
   </div>
 
   <nav class="pager">

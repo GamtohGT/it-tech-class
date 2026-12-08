@@ -292,27 +292,9 @@ while cur is not None:
 
   <!-- ===================================================== -->
   <h2 id="quiz">แบบทดสอบท้ายหน่วยที่ 0</h2>
-  <div class="quiz">
-    <div class="q" data-a="2"><p>คำสั่ง <code>x = x + 1</code> หมายความว่าอย่างไร</p><ol class="opts"><li>x เท่ากับ x + 1 (เป็นไปไม่ได้)</li><li>นำค่า x บวก 1 แล้วเก็บกลับลงใน x</li><li>สร้างตัวแปรใหม่ชื่อ x + 1</li><li>เปรียบเทียบว่า x เท่ากับ x + 1 หรือไม่</li></ol>
-      <div class="explain"><code>=</code> คือการนำค่าด้านขวาไปใส่ตัวแปรด้านซ้าย จึงเป็นการเพิ่มค่า x ขึ้น 1</div></div>
-    <div class="q" data-a="3"><p><code>17 % 5</code> ได้ผลลัพธ์เท่าใด</p><ol class="opts"><li>3.4</li><li>3</li><li>2</li><li>85</li></ol>
-      <div class="explain">17 หาร 5 ได้ 3 เศษ 2 ตัวดำเนินการ % ให้ค่าเศษ</div></div>
-    <div class="q" data-a="1"><p>ข้อใดเป็นชนิดข้อมูล <code>str</code></p><ol class="opts"><li><code>"100"</code></li><li><code>100</code></li><li><code>1.0</code></li><li><code>True</code></li></ol>
-      <div class="explain">ข้อมูลที่อยู่ในเครื่องหมายคำพูดเป็นข้อความ (str) แม้จะดูเหมือนตัวเลข</div></div>
-    <div class="q" data-a="4"><p><code>range(2, 6)</code> สร้างตัวเลขใดบ้าง</p><ol class="opts"><li>2, 3, 4, 5, 6</li><li>0, 1, 2, 3, 4, 5</li><li>2, 4, 6</li><li>2, 3, 4, 5</li></ol>
-      <div class="explain">range เริ่มที่ค่าแรก และหยุดก่อนค่าที่สอง (ไม่รวม 6)</div></div>
-    <div class="q" data-a="2"><p><code>a = [10, 20, 30]</code> แล้ว <code>a[1]</code> มีค่าเท่าใด</p><ol class="opts"><li>10</li><li>20</li><li>30</li><li>เกิด Error</li></ol>
-      <div class="explain">index เริ่มที่ 0 ดังนั้น a[1] คือข้อมูลตัวที่สอง</div></div>
-    <div class="q" data-a="3"><p><code>a = [1, 2, 3]</code> หลังจาก <code>a.append(4)</code> และ <code>a.pop()</code> ลิสต์ a เป็นอย่างไร</p><ol class="opts"><li>[1, 2, 3, 4]</li><li>[2, 3, 4]</li><li>[1, 2, 3]</li><li>[1, 2]</li></ol>
-      <div class="explain">append เพิ่ม 4 ต่อท้าย แล้ว pop นำตัวท้ายสุด (4) ออก จึงเหลือ [1, 2, 3]</div></div>
-    <div class="q" data-a="1"><p>score = 65 ผลลัพธ์ของโค้ด <code>if score &gt;= 80: print("A")</code> <code>elif score &gt;= 60: print("B")</code> <code>else: print("C")</code> คือข้อใด</p><ol class="opts"><li>B</li><li>A</li><li>C</li><li>B และ C</li></ol>
-      <div class="explain">65 ไม่ถึง 80 แต่ ≥ 60 จึงแสดง B และไม่ตรวจเงื่อนไขที่เหลือ</div></div>
-    <div class="q" data-a="4"><p>คำสั่ง <code>return</code> ในฟังก์ชันมีหน้าที่อะไร</p><ol class="opts"><li>แสดงผลออกทางหน้าจอ</li><li>วนซ้ำฟังก์ชัน</li><li>สร้างตัวแปรใหม่</li><li>ส่งค่ากลับไปยังจุดที่เรียกฟังก์ชัน</li></ol>
-      <div class="explain">return ส่งผลลัพธ์กลับและจบการทำงานของฟังก์ชัน ส่วน print แค่แสดงผล</div></div>
-    <div class="q" data-a="2"><p>ในคลาส คำว่า <code>self</code> หมายถึงอะไร</p><ol class="opts"><li>ชื่อของคลาส</li><li>วัตถุตัวนั้นเอง</li><li>ตัวแปร global</li><li>ฟังก์ชันพิเศษ</li></ol>
-      <div class="explain">self คือวัตถุที่กำลังใช้งานอยู่ ใช้เข้าถึงข้อมูลของวัตถุ เช่น self.data</div></div>
-    <div class="q" data-a="3"><p>ถ้า <code>cur = None</code> แล้วสั่ง <code>print(cur.data)</code> จะเกิด Error ชนิดใด</p><ol class="opts"><li>SyntaxError</li><li>IndexError</li><li>AttributeError</li><li>ไม่เกิด Error</li></ol>
-      <div class="explain">None ไม่มี data จึงเกิด AttributeError: 'NoneType' object has no attribute 'data' — ต้องตรวจ <code>cur is not None</code> ก่อนเสมอ</div></div>
+  <div class="quiz-cta">
+    <div><b>📝 พร้อมทดสอบความรู้แล้วหรือยัง?</b><p>แบบทดสอบ 10 ข้อ อยู่ในหน้าแยก ทำได้ครั้งเดียว และผลคะแนนจะส่งถึงอาจารย์อัตโนมัติ — ทบทวนเนื้อหาให้เข้าใจก่อนเริ่มทำ</p><p class="print-only">ทำแบบทดสอบออนไลน์ที่เว็บไซต์ IT Tech Class หน้าหน่วยที่ 0 → ปุ่ม "เริ่มทำแบบทดสอบ"</p></div>
+    <a class="btn primary no-print" href="quiz-0.html">เริ่มทำแบบทดสอบ →</a>
   </div>
 
   <nav class="pager">

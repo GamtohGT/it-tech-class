@@ -315,17 +315,9 @@ echo json_encode(["user_id" => $data->sub, "activities" => []]);
 
   <!-- ===================================================== -->
   <h2 id="quiz">แบบทดสอบท้ายหน่วยที่ 5</h2>
-  <div class="quiz">
-    <div class="q" data-a="3"><p>เหตุใดเว็บแอปพลิเคชันจึงต้องใช้คุกกี้หรือเซสชัน</p><ol class="opts"><li>เพื่อให้เว็บโหลดเร็วขึ้น</li><li>เพื่อเข้ารหัสฐานข้อมูล</li><li>เพราะ HTTP จำสถานะผู้ใช้ระหว่างคำขอไม่ได้</li><li>เพราะ HTML ต้องการ</li></ol><div class="explain">HTTP เป็นแบบไร้สถานะ (Stateless)</div></div>
-    <div class="q" data-a="1"><p>เซิร์ฟเวอร์สั่งให้เบราว์เซอร์เก็บคุกกี้ผ่านส่วนหัว HTTP ใด</p><ol class="opts"><li>Set-Cookie</li><li>Cookie</li><li>Location</li><li>Authorization</li></ol><div class="explain">เซิร์ฟเวอร์ส่ง Set-Cookie ส่วนเบราว์เซอร์ส่ง Cookie กลับมา</div></div>
-    <div class="q" data-a="4"><p>คำสั่งใดใช้ลบคุกกี้ชื่อ theme</p><ol class="opts"><li>unset("theme")</li><li>delete_cookie("theme")</li><li>setcookie("theme", "dark")</li><li>setcookie("theme", "", time() - 3600)</li></ol><div class="explain">ตั้งเวลาหมดอายุเป็นอดีต เบราว์เซอร์จะลบคุกกี้ทิ้ง</div></div>
-    <div class="q" data-a="2"><p>พารามิเตอร์ HttpOnly ของคุกกี้ช่วยป้องกันอะไร</p><ol class="opts"><li>ป้องกันคุกกี้หมดอายุ</li><li>ป้องกัน JavaScript อ่านคุกกี้ (ลดความเสียหายจาก XSS)</li><li>ทำให้คุกกี้ใหญ่ขึ้น</li><li>ทำให้คุกกี้ใช้ได้ทุกเว็บไซต์</li></ol><div class="explain">สคริปต์ที่ถูกฝังจะใช้ document.cookie ขโมยไม่ได้</div></div>
-    <div class="q" data-a="3"><p>ข้อมูลใน $_SESSION ถูกเก็บไว้ที่ใด</p><ol class="opts"><li>ในคุกกี้ของเบราว์เซอร์ทั้งหมด</li><li>ใน URL</li><li>บนเซิร์ฟเวอร์ (เบราว์เซอร์ถือแค่รหัสเซสชัน)</li><li>ในไฟล์ HTML</li></ol><div class="explain">ผู้ใช้จึงแก้ไขข้อมูลเซสชันเองไม่ได้</div></div>
-    <div class="q" data-a="1"><p>ฟังก์ชันใดเหมาะสำหรับเก็บรหัสผ่านลงฐานข้อมูล</p><ol class="opts"><li>password_hash()</li><li>md5()</li><li>base64_encode()</li><li>htmlspecialchars()</li></ol><div class="explain">password_hash เข้ารหัสแบบทางเดียวที่ปลอดภัยและมี salt ในตัว</div></div>
-    <div class="q" data-a="4"><p>ในฟังก์ชัน requireLogin() เหตุใดต้องมีคำสั่ง exit หลัง header("Location: ...")</p><ol class="opts"><li>เพื่อให้หน้าเว็บโหลดเร็ว</li><li>เพราะ header ต้องการ</li><li>เพื่อลบเซสชัน</li><li>เพื่อหยุดไม่ให้โค้ดส่วนที่เหลือ (ข้อมูลสงวนสิทธิ์) ทำงานต่อ</li></ol><div class="explain">header เพียงบอกให้เบราว์เซอร์ย้ายหน้า แต่สคริปต์ยังทำงานต่อถ้าไม่ exit</div></div>
-    <div class="q" data-a="2"><p>JWT ประกอบด้วย 3 ส่วนใด</p><ol class="opts"><li>Username.Password.Role</li><li>Header.Payload.Signature</li><li>Cookie.Session.Token</li><li>Request.Response.Body</li></ol><div class="explain">ส่วนหัว ข้อมูล และลายเซ็นดิจิทัล</div></div>
-    <div class="q" data-a="3"><p>ข้อใดถูกต้องเกี่ยวกับ Payload ของ JWT</p><ol class="opts"><li>เข้ารหัสลับ ไม่มีใครอ่านได้</li><li>ควรเก็บรหัสผ่านไว้</li><li>ใครก็ถอดอ่านได้ ห้ามใส่ข้อมูลลับ</li><li>แก้ไขได้โดยลายเซ็นยังถูกต้อง</li></ol><div class="explain">Payload เป็นเพียง Base64URL ส่วนลายเซ็นป้องกันการแก้ไข ไม่ได้ป้องกันการอ่าน</div></div>
-    <div class="q" data-a="1"><p>เมื่อตรวจสอบ JWT แล้วพบว่าหมดอายุ API ควรตอบกลับด้วยรหัสสถานะใด</p><ol class="opts"><li>401 Unauthorized</li><li>200 OK</li><li>404 Not Found</li><li>302 Found</li></ol><div class="explain">401 หมายถึงยังไม่ได้ยืนยันตัวตนหรือข้อมูลยืนยันตัวตนไม่ถูกต้อง</div></div>
+  <div class="quiz-cta">
+    <div><b>📝 พร้อมทดสอบความรู้แล้วหรือยัง?</b><p>แบบทดสอบ 10 ข้อ อยู่ในหน้าแยก ทำได้ครั้งเดียว และผลคะแนนจะส่งถึงอาจารย์อัตโนมัติ — ทบทวนเนื้อหาให้เข้าใจก่อนเริ่มทำ</p><p class="print-only">ทำแบบทดสอบออนไลน์ที่เว็บไซต์ IT Tech Class หน้าหน่วยที่ 5 → ปุ่ม "เริ่มทำแบบทดสอบ"</p></div>
+    <a class="btn primary no-print" href="quiz-5.html">เริ่มทำแบบทดสอบ →</a>
   </div>
 
   <nav class="pager">

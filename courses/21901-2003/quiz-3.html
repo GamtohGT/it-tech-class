@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>แบบทดสอบท้ายหน่วยที่ 3</title>
+<meta name="description" content="แบบทดสอบท้ายหน่วยที่ 3 พัฒนาระบบฟอร์มรับข้อมูลและตรวจสอบความถูกต้อง รายวิชา 21901-2003 การพัฒนาเว็บแอปพลิเคชัน">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../index.html"><span class="brand-logo">IT</span><span>IT Tech Class</span></a>
+  <nav class="crumbs">› <a href="index.html">21901-2003</a> › <a href="unit-3.html">หน่วยที่ 3</a> › <span>แบบทดสอบ</span></nav>
+  <div class="top-actions">
+    <button class="icon-btn" id="btn-font" title="ปรับขนาดตัวอักษร">A±</button>
+    <button class="icon-btn" id="btn-theme" title="สลับธีมมืด/สว่าง">🌙</button>
+  </div>
+</header>
+<main class="wrap quiz-page">
+  <section class="hero" style="background:linear-gradient(135deg,#0f766e 0%,#2a62d6 100%)">
+    <div class="kicker">📝 แบบทดสอบท้ายหน่วยที่ 3 · 21901-2003 การพัฒนาเว็บแอปพลิเคชัน</div>
+    <h1>พัฒนาระบบฟอร์มรับข้อมูลและตรวจสอบความถูกต้อง</h1>
+    <p>ทดสอบความรู้และความเข้าใจหลังเรียน · 10 ข้อ · ทำได้ครั้งเดียว · ผลคะแนนส่งถึงอาจารย์อัตโนมัติ</p>
+  </section>
+  <div class="callout tip"><div class="ct">📌 ก่อนเริ่มทำ</div><ul style="margin:0">
+    <li>ทบทวนเนื้อหาใน <a href="unit-3.html">หน่วยที่ 3</a> ให้เข้าใจก่อน</li>
+    <li>กรอกชื่อ-นามสกุล เลขที่ และชั้นเรียนให้ถูกต้อง เพราะอาจารย์ใช้ข้อมูลนี้บันทึกคะแนน</li>
+    <li>ตอบให้ครบทุกข้อแล้วกด <b>ส่งคำตอบ</b> — ส่งแล้วแก้ไขหรือทำใหม่ไม่ได้</li>
+  </ul></div>
+  <div class="quiz">
+    <div class="q" data-a="2"><p>แอตทริบิวต์ใดของ <code>&lt;form&gt;</code> กำหนดว่าจะส่งข้อมูลไปที่ไฟล์ใด</p><ol class="opts"><li>method</li><li>action</li><li>name</li><li>enctype</li></ol><div class="explain">action = ปลายทาง, method = วิธีส่ง</div></div>
+    <div class="q" data-a="4"><p>ฟอร์มที่มีการอัปโหลดไฟล์ ต้องกำหนดค่าใดเพิ่มเติม</p><ol class="opts"><li>method="get"</li><li>target="_blank"</li><li>autocomplete="off"</li><li>enctype="multipart/form-data"</li></ol><div class="explain">การส่งไฟล์ต้องใช้ POST และ enctype="multipart/form-data"</div></div>
+    <div class="q" data-a="1"><p>ฟอร์มเข้าสู่ระบบควรใช้วิธีส่งข้อมูลแบบใด</p><ol class="opts"><li>POST</li><li>GET</li><li>ใช้แบบใดก็ได้</li><li>ส่งผ่านลิงก์</li></ol><div class="explain">GET จะแสดงรหัสผ่านใน URL และประวัติเบราว์เซอร์</div></div>
+    <div class="q" data-a="3"><p>checkbox ที่เลือกได้หลายข้อ ควรตั้ง name อย่างไรเพื่อให้ PHP ได้รับเป็นอาร์เรย์</p><ol class="opts"><li>skills</li><li>skills{}</li><li>skills[]</li><li>$skills</li></ol><div class="explain">ชื่อที่ลงท้ายด้วย [] ทำให้ PHP รวบรวมค่าเป็นอาร์เรย์</div></div>
+    <div class="q" data-a="2"><p>คำสั่งใดใช้ตรวจว่าหน้าเว็บถูกเรียกจากการกดส่งฟอร์มแบบ POST</p><ol class="opts"><li>isset($_GET)</li><li>$_SERVER["REQUEST_METHOD"] === "POST"</li><li>$_FILES["post"]</li><li>header("POST")</li></ol><div class="explain">REQUEST_METHOD บอกวิธีที่ใช้ส่งคำขอ</div></div>
+    <div class="q" data-a="4"><p>ทำไมต้องตั้งชื่อไฟล์ที่อัปโหลดใหม่</p><ol class="opts"><li>เพื่อให้ไฟล์เล็กลง</li><li>เพื่อให้แสดงผลเร็วขึ้น</li><li>เพราะ PHP บังคับ</li><li>ป้องกันไฟล์ซ้ำทับกันและชื่อไฟล์อันตราย</li></ol><div class="explain">ชื่อไฟล์จากผู้ใช้อาจซ้ำหรือมีอักขระอันตราย</div></div>
+    <div class="q" data-a="1"><p>ข้อใดเป็นข้อเท็จจริงเกี่ยวกับการตรวจสอบด้วย JavaScript</p><ol class="opts"><li>ผู้ใช้ข้ามได้ จึงต้องตรวจซ้ำด้วย PHP</li><li>ปลอดภัยที่สุด ไม่ต้องตรวจซ้ำ</li><li>ทำงานบนเซิร์ฟเวอร์</li><li>ใช้แทน Prepared Statement ได้</li></ol><div class="explain">JavaScript ทำงานในเครื่องผู้ใช้ จึงปิดหรือข้ามได้</div></div>
+    <div class="q" data-a="3"><p>คำสั่ง JavaScript ใดใช้ยกเลิกการส่งฟอร์มเมื่อข้อมูลไม่ถูกต้อง</p><ol class="opts"><li>alert()</li><li>return true</li><li>e.preventDefault()</li><li>form.submit()</li></ol><div class="explain">preventDefault() ยกเลิกการทำงานปกติของเหตุการณ์ (การส่งฟอร์ม)</div></div>
+    <div class="q" data-a="2"><p>ฟังก์ชันใดใช้ป้องกันการโจมตีแบบ XSS เมื่อแสดงข้อมูลที่ผู้ใช้กรอก</p><ol class="opts"><li>trim()</li><li>htmlspecialchars()</li><li>strlen()</li><li>password_hash()</li></ol><div class="explain">htmlspecialchars แปลง &lt; &gt; ให้แสดงเป็นตัวอักษร ไม่ถูกตีความเป็นแท็ก</div></div>
+    <div class="q" data-a="4"><p>Regex <code>/^0[689]\d{8}$/</code> ตรงกับข้อมูลใด</p><ol class="opts"><li>021234567</li><li>081-234-5678</li><li>08123456789</li><li>0912345678</li></ol><div class="explain">ขึ้นต้น 0 ตามด้วย 6/8/9 และตัวเลขอีก 8 หลัก รวม 10 หลักพอดี</div></div>
+  </div>
+  <nav class="pager"><a href="unit-3.html"><small>← กลับ</small>เนื้อหาหน่วยที่ 3</a><a class="next" href="unit-4.html"><small>ถัดไป →</small>เนื้อหาหน่วยที่ 4</a></nav>
+</main>
+<footer class="foot">IT Tech Class · 21901-2003 การพัฒนาเว็บแอปพลิเคชัน</footer>
+<script src="../../assets/js/site.js"></script>
+</body>
+</html>

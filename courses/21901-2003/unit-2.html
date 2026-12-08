@@ -357,17 +357,9 @@ function activityStatus(int $capacity, int $registered): string
 
   <!-- ===================================================== -->
   <h2 id="quiz">แบบทดสอบท้ายหน่วยที่ 2</h2>
-  <div class="quiz">
-    <div class="q" data-a="3"><p>หลักการ "Single Responsibility" ของฟังก์ชันหมายถึงอะไร</p><ol class="opts"><li>ฟังก์ชันต้องมีพารามิเตอร์ตัวเดียว</li><li>ทั้งระบบมีฟังก์ชันเดียว</li><li>ฟังก์ชันหนึ่งทำหน้าที่เดียว</li><li>เรียกใช้ฟังก์ชันได้ครั้งเดียว</li></ol><div class="explain">ฟังก์ชันที่ทำหน้าที่เดียวเข้าใจง่าย ทดสอบง่าย และใช้ซ้ำได้</div></div>
-    <div class="q" data-a="2"><p>ชื่อฟังก์ชันใดเหมาะสมที่สุดสำหรับ "ตรวจสอบว่ากิจกรรมยังมีที่ว่าง"</p><ol class="opts"><li>seat()</li><li>hasSeat()</li><li>function1()</li><li>Activity_Check_Seat_Now()</li></ol><div class="explain">ขึ้นต้นด้วยคำกริยา/คำถาม บอกหน้าที่ชัด และใช้รูปแบบ camelCase</div></div>
-    <div class="q" data-a="4"><p><code>function f(int $a): ?string</code> หมายความว่าฟังก์ชันส่งค่าอะไรกลับ</p><ol class="opts"><li>int</li><li>string เท่านั้น</li><li>ไม่ส่งค่ากลับ</li><li>string หรือ null</li></ol><div class="explain">เครื่องหมาย ? หน้าชนิดข้อมูลหมายถึงอาจเป็น null ได้</div></div>
-    <div class="q" data-a="1"><p>ตัวแปรที่สร้างภายในฟังก์ชันจะเป็นอย่างไรเมื่อฟังก์ชันทำงานเสร็จ</p><ol class="opts"><li>หายไป (local scope)</li><li>กลายเป็นตัวแปร global</li><li>ถูกบันทึกลงฐานข้อมูล</li><li>ยังใช้ได้ทุกหน้า</li></ol><div class="explain">ตัวแปรภายในฟังก์ชันมีขอบเขตเฉพาะที่</div></div>
-    <div class="q" data-a="3"><p><code>$x = 5;</code> เรียก <code>add(&amp;$n)</code> ซึ่งทำ <code>$n += 1</code> ด้วย <code>add($x)</code> ค่า $x หลังเรียกคือเท่าใด</p><ol class="opts"><li>5</li><li>เกิดข้อผิดพลาด</li><li>6</li><li>1</li></ol><div class="explain">ส่งแบบอ้างอิง (&amp;) การแก้ไขในฟังก์ชันจึงเปลี่ยนตัวแปรต้นฉบับ</div></div>
-    <div class="q" data-a="2"><p>ควรใช้คำสั่งใดนำเข้าไฟล์ฟังก์ชันเพื่อป้องกันการประกาศฟังก์ชันซ้ำ</p><ol class="opts"><li>include</li><li>require_once</li><li>require</li><li>echo</li></ol><div class="explain">require_once นำเข้าครั้งเดียว และหยุดทำงานถ้าไม่พบไฟล์</div></div>
-    <div class="q" data-a="4"><p>ข้อผิดพลาดประเภทใดหายากที่สุด เพราะไม่มีข้อความแจ้งเตือน</p><ol class="opts"><li>Syntax Error</li><li>Fatal Error</li><li>Warning</li><li>Logic Error</li></ol><div class="explain">Logic Error ทำงานได้แต่ผลลัพธ์ผิด ต้องตรวจด้วยกรณีทดสอบ</div></div>
-    <div class="q" data-a="1"><p>คำสั่งใดแสดงทั้งชนิดข้อมูลและค่าของตัวแปรอย่างละเอียด</p><ol class="opts"><li>var_dump()</li><li>echo</li><li>print</li><li>return</li></ol><div class="explain">var_dump() เหมาะสำหรับการตรวจสอบหาบั๊ก</div></div>
-    <div class="q" data-a="3"><p>ข้อความ <code>Parse error: syntax error, unexpected token "}"</code> มักเกิดจากสาเหตุใด</p><ol class="opts"><li>เชื่อมต่อฐานข้อมูลไม่ได้</li><li>ตัวแปรไม่มีค่า</li><li>ลืมเครื่องหมาย ; หรือวงเล็บไม่ครบ</li><li>ไฟล์ใหญ่เกินไป</li></ol><div class="explain">Parse error คือข้อผิดพลาดทางไวยากรณ์</div></div>
-    <div class="q" data-a="2"><p>การเขียนคำอธิบายฟังก์ชันแบบ <code>/** @param ... @return ... */</code> เรียกว่าอะไร</p><ol class="opts"><li>SQL</li><li>PHPDoc</li><li>JSON</li><li>README</li></ol><div class="explain">PHPDoc เป็นมาตรฐานการเขียนคำอธิบายโค้ด PHP</div></div>
+  <div class="quiz-cta">
+    <div><b>📝 พร้อมทดสอบความรู้แล้วหรือยัง?</b><p>แบบทดสอบ 10 ข้อ อยู่ในหน้าแยก ทำได้ครั้งเดียว และผลคะแนนจะส่งถึงอาจารย์อัตโนมัติ — ทบทวนเนื้อหาให้เข้าใจก่อนเริ่มทำ</p><p class="print-only">ทำแบบทดสอบออนไลน์ที่เว็บไซต์ IT Tech Class หน้าหน่วยที่ 2 → ปุ่ม "เริ่มทำแบบทดสอบ"</p></div>
+    <a class="btn primary no-print" href="quiz-2.html">เริ่มทำแบบทดสอบ →</a>
   </div>
 
   <nav class="pager">
