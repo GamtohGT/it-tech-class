@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>หน่วยที่ 6 ตัดต่อและเทคนิคพิเศษ</title>
+<meta name="description" content="หน่วยที่ 6 ตัดต่อและใส่เทคนิคพิเศษในสื่อมัลติมีเดียธุรกิจดิจิทัล">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<link rel="stylesheet" href="../../assets/css/media.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="btn-menu" aria-label="เปิดสารบัญ">☰</button>
+  <a class="brand" href="../../index.html"><span class="brand-logo">IT</span><span>IT Tech Class</span></a>
+  <nav class="crumbs">› <a href="index.html">21910-2015</a> › <span>หน่วยที่ 6</span></nav>
+  <div class="top-actions">
+    <button class="icon-btn hide-sm" id="btn-present" title="โหมดนำเสนอ (ซ่อนสารบัญ)">🖥️ นำเสนอ</button>
+    <button class="icon-btn" id="btn-font" title="ปรับขนาดตัวอักษร">A±</button>
+    <button class="icon-btn" id="btn-theme" title="สลับธีมมืด/สว่าง">🌙</button>
+  </div>
+</header>
+<div class="layout">
+<aside class="toc">
+  <h4>หน่วยที่ 6</h4>
+  <nav id="toc-list"></nav>
+  <div class="unit-nav"><h4>หน่วยอื่น</h4>
+    <a href="unit-1.html">1 Story Board</a><a href="unit-2.html">2 ภาพนิ่งและกราฟิก</a><a href="unit-3.html">3 เสียง</a><a href="unit-4.html">4 ถ่ายทำวิดีโอ</a><a href="unit-5.html">5 Motion Graphic</a><a href="unit-7.html">7 ตรวจสอบและเผยแพร่</a></div>
+</aside>
+<main class="content">
+  <section class="hero" style="background:linear-gradient(135deg,#9d174d 0%,#6d28d9 100%)">
+    <div class="kicker">หน่วยที่ 6 · 21910-2015 · อ้างอิง UoC 51305 ตัดต่อวิดีโอ · EoC 51305.01 – 51305.03</div>
+    <h1>ตัดต่อและใส่เทคนิคพิเศษในสื่อมัลติมีเดียธุรกิจดิจิทัล</h1>
+    <p>ผลลัพธ์การเรียนรู้: ตัดต่อเรียงลำดับภาพพร้อมใส่ข้อความและปรับแต่งสีสันให้วิดีโอมัลติมีเดียมีความสมบูรณ์น่าสนใจ</p>
+    <div class="chips"><span class="chip">Project</span><span class="chip">Timeline</span><span class="chip">Razor / Trim</span><span class="chip">Typography</span><span class="chip">Safe Margins</span><span class="chip">Subtitle .srt</span><span class="chip">Transitions</span><span class="chip">Color Grading</span></div>
+    <a class="dl-btn" href="docs/21910-2015-unit-6.pdf" download="เอกสารประกอบการเรียน-มัลติมีเดีย-หน่วยที่6.pdf">📄 ดาวน์โหลดเอกสารประกอบการเรียน (PDF)</a>
+  </section>
+  <div class="unit-box">
+    <div class="card"><h4>🎯 หัวข้อหลักของหน่วย</h4><ol>
+      <li>จัดตั้งโครงการ นำเข้าไฟล์องค์ประกอบ และตัดต่อเรียงลำดับวิดีโอบน Timeline</li>
+      <li>สร้างและจัดวางข้อความ หัวเรื่อง คำบรรยาย (Subtitles) ตามหลัก Typography</li>
+      <li>ใส่การเปลี่ยนฉาก (Transitions) เทคนิคพิเศษ และเกรดดิ้งสีวิดีโอ</li></ol></div>
+    <div class="card"><h4>🧩 ชิ้นงานประจำหน่วย</h4><p style="margin:0">วิดีโอโฆษณาสินค้าชุมชนฉบับตัดต่อสมบูรณ์ (Final Cut) ความยาว 30–60 วินาที พร้อมข้อความ คำบรรยาย การเปลี่ยนฉาก และเกรดสี</p><p class="meta" style="margin-top:8px">ดูรายละเอียดในหัวข้อ <a href="#lab">ใบงาน</a></p></div>
+  </div>
+
+  <h2 id="s1">1. จัดตั้งโครงการ นำเข้าไฟล์องค์ประกอบ และตัดต่อเรียงลำดับวิดีโอบน Timeline</h2>
+  <h3 id="s1-1">1.1 การวางแผนการตัดต่อวิดีโอ <small style="color:var(--muted)">(UoC 51305 · EoC 51305.01)</small></h3>
+  <h3 id="s1-1-1">1.1.1 การวิเคราะห์ข้อมูลจากสตอรี่บอร์ดที่เกี่ยวข้องกับการนำภาพนิ่ง ภาพเคลื่อนไหว เสียง วิดีโอ มาตัดต่อ <small style="color:var(--muted)">(PC ของ EoC 51305.01)</small></h3>
+  <p>ก่อนเปิดโปรแกรมตัดต่อ ให้นำ Story Board (หน่วยที่ 1) มาทำ <b>รายการองค์ประกอบ (Asset List)</b> ว่าแต่ละฉากใช้ไฟล์อะไร มาจากหน่วยไหน และพร้อมหรือยัง</p>
+  <div class="table-wrap"><table>
+    <tr><th>ฉาก</th><th>วิดีโอ (หน่วย 4)</th><th>ภาพนิ่ง/กราฟิก (หน่วย 2)</th><th>Motion Graphic (หน่วย 5)</th><th>เสียง (หน่วย 3)</th><th>ความยาว</th></tr>
+    <tr><td>1</td><td>S01_สวนพริก_T2.mp4</td><td>–</td><td>M01 Title ชื่อแบรนด์</td><td>เพลงประกอบ + บรรยายช่วง 1</td><td>0:00–0:08</td></tr>
+    <tr><td>2</td><td>S02_ตำพริก_T1.mp4</td><td>–</td><td>M02 Lower Third</td><td>บรรยายช่วง 2</td><td>0:08–0:20</td></tr>
+    <tr><td>3</td><td>S03_สินค้า_T3.mp4</td><td>ภาพสินค้าไดคัท.png</td><td>M03 ป้าย "ไม่ใส่สารกันบูด"</td><td>บรรยายช่วง 3</td><td>0:20–0:35</td></tr>
+    <tr><td>4</td><td>–</td><td>โลโก้.png</td><td>M04 Logo Reveal</td><td>เพลงจบ + เสียงเอฟเฟกต์</td><td>0:35–0:45</td></tr>
+  </table></div>
+  <h3 id="s1-1-2">1.1.2 การวางแผนการตัดต่อวิดีโอโดยใช้ภาพนิ่ง ภาพเคลื่อนไหว เสียง และวิดีโอ <small style="color:var(--muted)">(PC ของ EoC 51305.01)</small></h3>
+  <ol class="steps">
+    <li><b>Rough Cut</b> — เรียงฟุตเทจตามลำดับเรื่องคร่าว ๆ ให้ครบทุกฉาก</li>
+    <li><b>Fine Cut</b> — ตัดส่วนเกินให้กระชับ ปรับจังหวะตามเสียงบรรยาย/เพลง</li>
+    <li><b>ใส่ข้อความ กราฟิก และคำบรรยาย</b></li>
+    <li><b>Transitions และ Effects</b> — เฉพาะจุดที่จำเป็น</li>
+    <li><b>ปรับสี (Color)</b> และ <b>ผสมเสียง (Mix)</b> ให้สมดุล</li>
+    <li><b>ตรวจทานและส่งออก</b> (หน่วยที่ 7)</li>
+  </ol>
+  <div class="callout analogy"><div class="ct">🧱 เปรียบเทียบ</div><p>การตัดต่อเหมือนการสร้างบ้าน: Rough Cut คือการตั้งโครงเสา Fine Cut คือการก่อผนังให้เรียบร้อย ส่วนข้อความ สี และเอฟเฟกต์ คือการทาสีและตกแต่ง — ถ้าโครงยังไม่ดี ตกแต่งเท่าไรก็ไม่ช่วย</p></div>
+
+  <h3 id="s1-2">1.2 การตัดต่อวิดีโอ <small style="color:var(--muted)">(UoC 51305 · EoC 51305.02)</small></h3>
+  <h3 id="s1-2-1">1.2.1 การวางแผนการตัดต่อวิดีโอและการนำเข้าฟุตเทจ <small style="color:var(--muted)">(PC ของ EoC 51305.02)</small></h3>
+  <ul>
+    <li><b>ตั้งค่าโครงการ (Project Settings) ให้ตรงกับงาน</b> — สัดส่วน 9:16 (1080×1920) สำหรับ Reels/TikTok หรือ 16:9 (1920×1080) สำหรับ YouTube และอัตราเฟรม 30 fps เท่ากับตอนถ่าย</li>
+    <li><b>จัดโฟลเดอร์ก่อนนำเข้า</b> — <code>01_Script_Storyboard</code>, <code>02_Footage</code>, <code>03_Audio</code>, <code>04_Graphics</code>, <code>05_Project_Files</code>, <code>06_Export</code> (โครงสร้างเดียวกับที่ตั้งไว้ในหน่วยที่ 4)</li>
+    <li><b>นำเข้า (Import)</b> — ใน CapCut กด <i>Import</i> หรือลากไฟล์ลงช่อง Media; ใน DaVinci Resolve ลากไฟล์ลง <i>Media Pool</i></li>
+    <li>อย่าย้ายหรือเปลี่ยนชื่อไฟล์ต้นฉบับหลังนำเข้า ไม่อย่างนั้นโปรแกรมจะหาไฟล์ไม่เจอ (Media Offline)</li>
+  </ul>
+  <div class="table-wrap"><table>
+    <tr><th>ศัพท์</th><th>ความหมาย</th></tr>
+    <tr><td>Timeline</td><td>เส้นเวลาที่เรียงคลิปจากซ้าย (ต้น) ไปขวา (ท้าย)</td></tr>
+    <tr><td>Track (แทร็ก)</td><td>แถวบน Timeline — V1/V2 สำหรับภาพ (แทร็กบนซ้อนทับแทร็กล่าง), A1/A2 สำหรับเสียง</td></tr>
+    <tr><td>Playhead (หัวอ่าน)</td><td>เส้นแนวตั้งบอกตำแหน่งเวลาปัจจุบัน</td></tr>
+    <tr><td>Razor / Split (ตัด)</td><td>ตัดคลิปออกเป็น 2 ส่วนที่ตำแหน่งหัวอ่าน</td></tr>
+    <tr><td>Trim (เล็ม)</td><td>ลากขอบคลิปเพื่อให้สั้นลงหรือยาวขึ้น</td></tr>
+    <tr><td>Ripple Delete</td><td>ลบคลิปแล้วเลื่อนคลิปถัดไปมาชิดอัตโนมัติ ไม่เหลือช่องว่าง</td></tr>
+  </table></div>
+  <h3 id="s1-2-2">1.2.2 การตัดต่อเรียงลำดับวิดีโอและเสียงบน Timeline ตาม Story Board <small style="color:var(--muted)">(PC ของ EoC 51305.02)</small></h3>
+  <p>ลองตัดต่อในห้องทดลองด้านล่าง: เลื่อนหัวอ่านไปกลางคลิป "ตำพริก" แล้วกด <b>✂️ Razor</b> → คลิกเลือกส่วนที่ไม่ต้องการ → <b>🗑️ ลบ</b> จากนั้นลองย้ายลำดับคลิป และปรับความยาวด้วย <b>− สั้นลง / + ยาวขึ้น</b> สังเกตว่าความยาวรวมเปลี่ยนไป</p>
+  <div data-viz="timeline"></div>
+  <div class="callout tip"><div class="ct">✂️ เทคนิคการตัดต่อที่มืออาชีพใช้</div><ul style="margin:0">
+    <li><b>ตัดตามการกระทำ (Cut on Action)</b> — ตัดตอนที่คนกำลังเคลื่อนไหว เช่น ยกสาก จะดูต่อเนื่องเป็นธรรมชาติ</li>
+    <li><b>J-Cut / L-Cut</b> — ให้เสียงของฉากถัดไปเริ่มก่อนภาพ (J) หรือเสียงฉากเดิมลากต่อไปบนภาพใหม่ (L) ทำให้รอยต่อนุ่มนวล</li>
+    <li><b>ตัดตามจังหวะเพลง</b> — วางจุดตัดตรงจังหวะกลอง (Beat) ทำให้คลิปมีพลัง</li>
+    <li><b>B-roll</b> — ภาพประกอบที่วางทับเสียงบรรยาย เพื่อปิดจุดตัดหรือขยายความ</li>
+    <li>ช็อตทั่วไปบนโซเชียลยาว <b>2–4 วินาที</b> และควรดึงความสนใจได้ใน <b>3 วินาทีแรก</b></li>
+  </ul></div>
+
+  <h2 id="s2">2. สร้างและจัดวางข้อความ หัวเรื่อง คำบรรยาย (Subtitles) ตามหลัก Typography</h2>
+  <h3 id="s2-1">2.1 หลักการออกแบบข้อความสำหรับวิดีโอ</h3>
+  <h3 id="s2-1-1">2.1.1 การเลือกแบบอักษรและขนาดที่เหมาะสมตามหลัก Typography</h3>
+  <ul>
+    <li><b>อ่านง่ายเป็นอันดับแรก</b> — วิดีโอส่วนใหญ่ดูบนจอมือถือขนาดเล็กและข้อความแสดงเพียงไม่กี่วินาที ควรใช้ฟอนต์หัวกลมหรือไม่มีหัวที่หนาพอ (เช่น Kanit, Prompt, Noto Sans Thai, IBM Plex Sans Thai)</li>
+    <li><b>ไม่เกิน 2 ฟอนต์</b> ต่อชิ้นงาน — ฟอนต์หัวเรื่อง 1 แบบ + ฟอนต์เนื้อหา 1 แบบ</li>
+    <li><b>ขนาด</b> — หัวเรื่องประมาณ 6–10% ของความสูงจอ คำบรรยายประมาณ 4–5% (บนจอ 1080 px สูงประมาณ 48–60 px)</li>
+    <li><b>ความต่างของสี (Contrast)</b> — ตัวอักษรขาวบนภาพที่มีหลายสี ต้องใส่ <b>ขอบ (Stroke) เงา หรือกล่องพื้นหลังโปร่งแสง</b></li>
+    <li><b>ลำดับความสำคัญ (Hierarchy)</b> — ขนาด น้ำหนัก และสีที่ต่างกันบอกว่าข้อความไหนสำคัญที่สุด</li>
+    <li>ตรวจสอบ <b>สัญญาอนุญาตของฟอนต์</b> — ใช้ฟอนต์ฟรีเชิงพาณิชย์ (เช่น จาก Google Fonts หรือฟอนต์ SIPA/ฟอนต์แห่งชาติ)</li>
+  </ul>
+  <h3 id="s2-1-2">2.1.2 การกำหนดตำแหน่งการวางข้อความปลอดภัยสำหรับหน้าจอ (Safe Margins)</h3>
+  <p><b>Safe Margins</b> คือกรอบด้านในที่รับประกันว่าข้อความจะไม่ถูกตัดหรือถูกบัง โดยทั่วไป <b>Action Safe</b> เว้นขอบ 5% (สิ่งสำคัญในภาพ) และ <b>Title Safe</b> เว้นขอบ 10% (ข้อความ) สำหรับวิดีโอแนวตั้งบน TikTok/Reels ต้องระวังเพิ่ม เพราะ <b>ชื่อบัญชี คำอธิบาย และปุ่มถูกใจ/แชร์</b> จะทับด้านล่างและด้านขวาของจอ — ลองเลื่อนข้อความในห้องทดลองดู</p>
+  <div data-viz="typo"></div>
+
+  <h3 id="s2-2">2.2 การสร้างข้อความและคำบรรยาย</h3>
+  <h3 id="s2-2-1">2.2.1 การสร้างหัวเรื่องและข้อความประกอบวิดีโอ</h3>
+  <div class="table-wrap"><table>
+    <tr><th>ประเภทข้อความ</th><th>ตำแหน่ง</th><th>ตัวอย่าง</th></tr>
+    <tr><td>Title (หัวเรื่อง)</td><td>กลางจอ ช่วงต้นคลิป</td><td>น้ำพริกบ้านสวน</td></tr>
+    <tr><td>Lower Third</td><td>ล่างซ้าย 1/3 ของจอ</td><td>คุณยายสมศรี · ผู้คิดค้นสูตร</td></tr>
+    <tr><td>Callout / ป้าย</td><td>ข้างวัตถุที่อธิบาย</td><td>ไม่ใส่สารกันบูด</td></tr>
+    <tr><td>Call to Action (CTA)</td><td>ช่วงท้ายคลิป</td><td>สั่งซื้อ LINE @baansuan</td></tr>
+  </table></div>
+  <p>ใน CapCut ใช้เมนู <b>Text → Add text</b> เลือก Text Template ได้ หรือนำ Motion Graphic จากหน่วยที่ 5 มาวางบนแทร็ก V2 ซ้อนฟุตเทจ</p>
+  <h3 id="s2-2-2">2.2.2 การจัดทำซับไตเติลและคำบรรยายสื่อมัลติมีเดีย</h3>
+  <p>คนจำนวนมากดูคลิปบนโซเชียลแบบ <b>ปิดเสียง</b> คำบรรยายจึงสำคัญมาก และยังช่วยผู้บกพร่องทางการได้ยิน หลักการเขียนคำบรรยายที่ดี:</p>
+  <ul>
+    <li>บรรทัดละไม่เกิน ~42 ตัวอักษร ไม่เกิน 2 บรรทัด</li>
+    <li>แสดงแต่ละบรรทัด 1–7 วินาที และตรงกับจังหวะเสียงพูด</li>
+    <li>ตัดบรรทัดตามวลีหรือประโยค ไม่ตัดกลางคำ</li>
+  </ul>
+  <p>ไฟล์ <b>.srt</b> เป็นไฟล์ข้อความธรรมดาที่บอกลำดับ เวลาเริ่ม --&gt; เวลาจบ และข้อความ สามารถอัปโหลดขึ้น YouTube/Facebook หรือนำเข้า CapCut/DaVinci Resolve ได้ (CapCut มีฟังก์ชัน <b>Auto Captions</b> สร้างให้อัตโนมัติ แต่ต้องตรวจคำผิดเสมอ)</p>
+  <div data-viz="srt"></div>
+
+  <h2 id="s3">3. ใส่รูปแบบการเปลี่ยนฉาก (Transitions) เทคนิคพิเศษ (Special Effects) และเกรดดิ้งสีวิดีโอ</h2>
+  <h3 id="s3-1">3.1 การใส่เทคนิคพิเศษด้วยโปรแกรมคอมพิวเตอร์ <small style="color:var(--muted)">(UoC 51305 · EoC 51305.03)</small></h3>
+  <h3 id="s3-1-1">3.1.1 การวางแผนการใส่เทคนิคพิเศษด้วยโปรแกรมคอมพิวเตอร์ <small style="color:var(--muted)">(PC ของ EoC 51305.03)</small></h3>
+  <div class="table-wrap"><table>
+    <tr><th>การเปลี่ยนฉาก</th><th>ความหมายที่สื่อ</th><th>ใช้เมื่อ</th></tr>
+    <tr><td>ตัดชน (Cut)</td><td>ต่อเนื่อง กระชับ (ใช้มากที่สุด ประมาณ 90% ของงาน)</td><td>ฉากต่อเนื่องในเหตุการณ์เดียวกัน</td></tr>
+    <tr><td>Cross Dissolve</td><td>เวลาผ่านไป / เชื่อมโยงความคิด</td><td>จากสวนพริกไปยังการตำพริก</td></tr>
+    <tr><td>Fade to Black</td><td>จบตอน / เริ่มต้นใหม่</td><td>ต้นเรื่องและท้ายเรื่อง</td></tr>
+    <tr><td>Wipe / Slide</td><td>สนุก มีพลัง เปลี่ยนหัวข้อ</td><td>คลิปโฆษณาจังหวะเร็ว ใช้แต่พอดี</td></tr>
+  </table></div>
+  <p><b>เทคนิคพิเศษ (Special Effects)</b> ที่ใช้บ่อยในงานโฆษณา: <b>Speed Ramp</b> (เร่ง-ชะลอความเร็ว), <b>Slow Motion</b> (ถ่ายที่ 60 fps แล้วเล่นช้าลง), <b>Chroma Key</b> (ลบฉากเขียว), <b>Zoom/Ken Burns</b> (ซูมภาพนิ่งช้า ๆ ให้ดูมีชีวิต), <b>Mask</b> (แสดงเฉพาะบางส่วนของภาพ) — หลักสำคัญ: <i>เอฟเฟกต์ต้องช่วยเล่าเรื่อง ไม่ใช่ใส่เพราะมี</i></p>
+  <h3 id="s3-1-2">3.1.2 การปฏิบัติการใส่เทคนิคพิเศษและการเปลี่ยนฉาก <small style="color:var(--muted)">(PC ของ EoC 51305.03)</small></h3>
+  <p>กลับไปที่ห้องทดลอง Timeline ด้านบน เปลี่ยน <b>การเปลี่ยนฉาก</b> เป็นแบบต่าง ๆ แล้วกดเล่น — สังเกตว่าบนแทร็กมีสัญลักษณ์ ⧓ ระหว่างคลิป และรอยต่อใช้เวลาจากทั้งสองคลิปซ้อนกัน (ต้องมีฟุตเทจเผื่อหัว-ท้าย หรือ Handles)</p>
+  <div class="callout warn"><div class="ct">⚠️ ข้อผิดพลาดที่พบบ่อย</div><ul style="margin:0"><li>ใส่ Transition ต่างแบบทุกรอยต่อ — ดูไม่เป็นมืออาชีพ ควรเลือก 1–2 แบบให้สม่ำเสมอ</li><li>Transition ยาวเกินไป (เกิน 1 วินาที) ทำให้คลิปยืด</li><li>ใช้เอฟเฟกต์กะพริบ/สั่นแรง ๆ — อาจเป็นอันตรายกับผู้ชมที่ไวต่อแสง</li></ul></div>
+
+  <h3 id="s3-2">3.2 การปรับแต่งสีวิดีโอ (Color Grading)</h3>
+  <h3 id="s3-2-1">3.2.1 การปรับแก้สีวิดีโอให้มีความกลมกลืนทั้งชิ้นงาน</h3>
+  <div class="table-wrap"><table>
+    <tr><th>ขั้นตอน</th><th>เป้าหมาย</th><th>สิ่งที่ปรับ</th></tr>
+    <tr><td><b>1. Color Correction</b> (แก้สี)</td><td>ทำให้ภาพ "ถูกต้อง" สีขาวเป็นขาว และทุกช็อตเข้ากัน</td><td>White Balance (อุณหภูมิสี), Exposure, Contrast, Saturation</td></tr>
+    <tr><td><b>2. Color Grading</b> (เกรดสี)</td><td>สร้าง "อารมณ์" ตาม Mood &amp; Tone</td><td>โทนอุ่น/เย็น, LUT, Filter, สีในเงามืดและส่วนสว่าง</td></tr>
+  </table></div>
+  <p>ช็อตที่ถ่ายต่างเวลา (เช้ากับบ่าย) หรือต่างมือถือ สีจะไม่เท่ากัน ต้อง <b>แก้สีให้ตรงกันก่อน</b> แล้วจึงใส่โทนเดียวกันทั้งเรื่อง สำหรับน้ำพริกบ้านสวน Mood &amp; Tone คือ "อบอุ่น พื้นบ้าน" จึงเหมาะกับโทน <b>อบอุ่น</b> — ลองเปลี่ยนเกรดสีในห้องทดลอง Timeline แล้วเปรียบเทียบ</p>
+  <h3 id="s3-2-2">3.2.2 การใส่ฟิลเตอร์และเอฟเฟกต์พิเศษเพิ่มความน่าสนใจ</h3>
+  <ul>
+    <li>ใน CapCut: เลือกคลิป → <b>Adjust</b> (แก้สีด้วยตนเอง) หรือ <b>Filters</b> (ฟิลเตอร์สำเร็จรูป) ปรับความแรงของฟิลเตอร์ประมาณ 30–70% ไม่ใช่ 100%</li>
+    <li>ใช้ <b>Adjustment Layer</b> (CapCut: วางฟิลเตอร์บนแทร็กแยก) เพื่อใส่โทนเดียวกันทุกคลิปในครั้งเดียว</li>
+    <li>ระวังสีผิวคนและ <b>สีสินค้า</b> ต้องไม่เพี้ยน — ลูกค้าต้องเห็นสีน้ำพริกตรงกับของจริง</li>
+  </ul>
+
+  <h2 id="lab">ใบงานที่ 6: ตัดต่อวิดีโอโฆษณาสินค้าชุมชน (Final Cut)</h2>
+  <div class="lab">
+    <h4>🧩 คำสั่ง</h4>
+    <ol>
+      <li>จัดทำ Asset List จาก Story Board และจัดโฟลเดอร์โครงการตามมาตรฐาน</li>
+      <li>ตั้งค่าโครงการให้ตรงกับแพลตฟอร์มเป้าหมาย (9:16 หรือ 16:9, 30 fps) แล้วนำเข้าไฟล์จากใบงานที่ 2–5</li>
+      <li>ตัดต่อ Rough Cut → Fine Cut ความยาว 30–60 วินาที ตามลำดับ Story Board ดึงความสนใจใน 3 วินาทีแรก</li>
+      <li>ใส่ Title, Lower Third, CTA ตามหลัก Typography และอยู่ใน Safe Margins</li>
+      <li>จัดทำคำบรรยาย (Subtitle) ทั้งเรื่อง และส่งไฟล์ .srt แนบมาด้วย</li>
+      <li>ใส่ Transition ไม่เกิน 2 แบบ และเทคนิคพิเศษอย่างน้อย 1 อย่างที่ช่วยเล่าเรื่อง</li>
+      <li>แก้สีให้ทุกช็อตกลมกลืน และเกรดสีตาม Mood &amp; Tone ผสมเสียงกับไฟล์จากใบงานที่ 3</li>
+      <li>บันทึกโครงการ (Project File) และส่งออกไฟล์ Final Cut เพื่อตรวจสอบในหน่วยที่ 7</li>
+    </ol>
+    <h4>📊 เกณฑ์การประเมิน (24 คะแนน)</h4>
+    <div class="table-wrap rubric"><table>
+      <tr><th>รายการ</th><th class="c">4</th><th class="c">3</th><th class="c">2</th><th class="c">1</th></tr>
+      <tr><td>การวางแผนการตัดต่อ (EoC 51305.01)</td><td>Asset List ครบ จัดโฟลเดอร์เป็นระบบ</td><td>ขาดบางส่วน</td><td>ไม่เป็นระบบ</td><td>ไม่มีแผน</td></tr>
+      <tr><td>การตัดต่อเรียงลำดับ (EoC 51305.02)</td><td>ตรง Story Board จังหวะกระชับ</td><td>มีช่วงยืดเล็กน้อย</td><td>ลำดับสับสน</td><td>ไม่สมบูรณ์</td></tr>
+      <tr><td>ข้อความและ Typography</td><td>อ่านง่าย อยู่ใน Safe Margins ครบทุกประเภท</td><td>ขาด 1 ประเภท</td><td>อ่านยาก/ถูกบัง</td><td>ไม่มีข้อความ</td></tr>
+      <tr><td>คำบรรยาย (Subtitle)</td><td>ครบ ตรงจังหวะ ไม่มีคำผิด</td><td>ผิดเล็กน้อย</td><td>ไม่ตรงจังหวะ</td><td>ไม่มี</td></tr>
+      <tr><td>Transitions และเทคนิคพิเศษ (EoC 51305.03)</td><td>เหมาะสม สม่ำเสมอ ช่วยเล่าเรื่อง</td><td>มากเกินไปเล็กน้อย</td><td>ไม่เหมาะสม</td><td>ไม่มี</td></tr>
+      <tr><td>สีและเสียง</td><td>สีกลมกลืน ตรง Mood เสียงสมดุล</td><td>ต่างกันบางช็อต</td><td>สีเพี้ยน/เสียงกลบ</td><td>ไม่ปรับ</td></tr>
+    </table></div>
+  </div>
+
+  <h2 id="quiz">แบบทดสอบท้ายหน่วยที่ 6</h2>
+  <div class="quiz">
+    <div class="q" data-a="2"><p>ขั้นตอนแรกของการตัดต่อที่ถูกต้องคือข้อใด</p><ol class="opts"><li>ใส่ฟิลเตอร์ให้ทุกคลิป</li><li>เรียงฟุตเทจตามลำดับเรื่องคร่าว ๆ (Rough Cut)</li><li>ใส่ Transition ทุกรอยต่อ</li><li>ส่งออกไฟล์</li></ol><div class="explain">สร้างโครงเรื่องก่อน แล้วจึงตกแต่ง</div></div>
+    <div class="q" data-a="4"><p>ต้องการตัดต่อวิดีโอสำหรับ TikTok ควรตั้งค่าโครงการอย่างไร</p><ol class="opts"><li>16:9 ขนาด 1920×1080</li><li>4:3 ขนาด 640×480</li><li>1:1 ขนาด 500×500</li><li>9:16 ขนาด 1080×1920</li></ol><div class="explain">TikTok/Reels เป็นวิดีโอแนวตั้งเต็มจอมือถือ</div></div>
+    <div class="q" data-a="1"><p>เครื่องมือ Razor (Split) ใช้ทำอะไร</p><ol class="opts"><li>ตัดคลิปออกเป็นสองส่วนที่ตำแหน่งหัวอ่าน</li><li>ปรับสีคลิป</li><li>เพิ่มข้อความ</li><li>ลดเสียงรบกวน</li></ol><div class="explain">จากนั้นเลือกส่วนที่ไม่ต้องการแล้วลบ</div></div>
+    <div class="q" data-a="3"><p>ข้อความบนวิดีโอแนวตั้งควรหลีกเลี่ยงบริเวณใด</p><ol class="opts"><li>กึ่งกลางจอ</li><li>ส่วนบนของจอ 1/3</li><li>ด้านล่างและด้านขวาที่มีชื่อบัญชีและปุ่มของแอป</li><li>ไม่มีบริเวณที่ต้องหลีกเลี่ยง</li></ol><div class="explain">ส่วนติดต่อผู้ใช้ของแอปจะบังข้อความ</div></div>
+    <div class="q" data-a="2"><p>ข้อใดเป็นหลัก Typography ที่ดีสำหรับวิดีโอ</p><ol class="opts"><li>ใช้ฟอนต์ 5 แบบเพื่อความหลากหลาย</li><li>ใช้ไม่เกิน 2 ฟอนต์ อ่านง่าย และมีความต่างของสีกับพื้นหลัง</li><li>ใช้ฟอนต์ลายมือเล็ก ๆ</li><li>วางข้อความชิดขอบจอ</li></ol><div class="explain">วิดีโอมีเวลาอ่านจำกัด ต้องอ่านง่ายที่สุด</div></div>
+    <div class="q" data-a="4"><p>ไฟล์ .srt ใช้เก็บข้อมูลอะไร</p><ol class="opts"><li>ภาพวิดีโอ</li><li>เสียงประกอบ</li><li>ฟอนต์</li><li>ข้อความคำบรรยายพร้อมเวลาเริ่ม-จบ</li></ol><div class="explain">เป็นไฟล์ข้อความธรรมดา เปิดด้วย Notepad ได้</div></div>
+    <div class="q" data-a="1"><p>การเปลี่ยนฉากแบบใดที่ใช้มากที่สุดในงานตัดต่อมืออาชีพ</p><ol class="opts"><li>ตัดชน (Cut)</li><li>Wipe</li><li>Spin 3D</li><li>Page Curl</li></ol><div class="explain">ตัดชนกระชับและไม่ดึงความสนใจออกจากเนื้อหา</div></div>
+    <div class="q" data-a="3"><p>Cross Dissolve มักสื่อความหมายใด</p><ol class="opts"><li>ความตื่นเต้นรุนแรง</li><li>จบเรื่องทันที</li><li>เวลาผ่านไปหรือเชื่อมโยงความคิด</li><li>เกิดความผิดพลาด</li></ol><div class="explain">ภาพหนึ่งค่อย ๆ จางกลายเป็นอีกภาพ</div></div>
+    <div class="q" data-a="2"><p>ความแตกต่างระหว่าง Color Correction และ Color Grading คือข้อใด</p><ol class="opts"><li>เหมือนกันทุกประการ</li><li>Correction แก้สีให้ถูกต้องและเท่ากัน ส่วน Grading สร้างอารมณ์ของภาพ</li><li>Grading ต้องทำก่อน Correction</li><li>Correction ใช้กับเสียงเท่านั้น</li></ol><div class="explain">แก้ให้ถูกก่อน แล้วจึงสร้างโทน</div></div>
+    <div class="q" data-a="4"><p>เพราะเหตุใดจึงต้องระวังการเกรดสีในวิดีโอโฆษณาสินค้า</p><ol class="opts"><li>ทำให้ไฟล์ใหญ่ขึ้น</li><li>ผิดกฎหมายเสมอ</li><li>ทำให้เสียงเพี้ยน</li><li>สีสินค้าอาจเพี้ยนไปจากของจริงจนลูกค้าเข้าใจผิด</li></ol><div class="explain">โฆษณาต้องแสดงสินค้าตามความจริง</div></div>
+  </div>
+  <nav class="pager"><a href="unit-5.html"><small>← ก่อนหน้า</small>หน่วยที่ 5 Motion Graphic</a><a class="next" href="unit-7.html"><small>ถัดไป →</small>หน่วยที่ 7 ตรวจสอบ เผยแพร่ และนำเสนอ</a></nav>
+</main>
+</div>
+<style>.steps li{margin:4px 0}</style>
+<script src="../../assets/js/engine.js"></script>
+<script src="../../assets/js/viz-media-a.js"></script>
+<script src="../../assets/js/viz-media-b.js"></script>
+<script src="../../assets/js/site.js"></script>
+</body>
+</html>

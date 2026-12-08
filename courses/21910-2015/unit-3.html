@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>หน่วยที่ 3 เสียง</title>
+<meta name="description" content="หน่วยที่ 3 บันทึกและตัดต่อผสมไฟล์เสียงประกอบสื่อมัลติมีเดีย">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<link rel="stylesheet" href="../../assets/css/media.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="btn-menu" aria-label="เปิดสารบัญ">☰</button>
+  <a class="brand" href="../../index.html"><span class="brand-logo">IT</span><span>IT Tech Class</span></a>
+  <nav class="crumbs">› <a href="index.html">21910-2015</a> › <span>หน่วยที่ 3</span></nav>
+  <div class="top-actions">
+    <button class="icon-btn hide-sm" id="btn-present" title="โหมดนำเสนอ (ซ่อนสารบัญ)">🖥️ นำเสนอ</button>
+    <button class="icon-btn" id="btn-font" title="ปรับขนาดตัวอักษร">A±</button>
+    <button class="icon-btn" id="btn-theme" title="สลับธีมมืด/สว่าง">🌙</button>
+  </div>
+</header>
+<div class="layout">
+<aside class="toc">
+  <h4>หน่วยที่ 3</h4>
+  <nav id="toc-list"></nav>
+  <div class="unit-nav"><h4>หน่วยอื่น</h4>
+    <a href="unit-1.html">1 Story Board</a><a href="unit-2.html">2 ภาพนิ่งและกราฟิก</a><a href="unit-4.html">4 ถ่ายทำวิดีโอ</a><a href="unit-5.html">5 Motion Graphic</a><a href="unit-6.html">6 ตัดต่อ</a><a href="unit-7.html">7 ตรวจสอบและเผยแพร่</a></div>
+</aside>
+<main class="content">
+  <section class="hero" style="background:linear-gradient(135deg,#9d174d 0%,#6d28d9 100%)">
+    <div class="kicker">หน่วยที่ 3 · 21910-2015 · อ้างอิง UoC 51303 สร้างเสียงเพื่อใช้ประกอบการเรียนรู้</div>
+    <h1>บันทึกและตัดต่อผสมไฟล์เสียงประกอบสื่อมัลติมีเดีย</h1>
+    <p>ผลลัพธ์การเรียนรู้: บันทึกเสียงบรรยายและผสมผสานสัญญาณเสียงให้มีความคมชัดสมบูรณ์เพื่อประกอบชิ้นงานมัลติมีเดีย</p>
+    <div class="chips"><span class="chip">ไมโครโฟน</span><span class="chip">บันทึกเสียงบรรยาย</span><span class="chip">Noise Reduction</span><span class="chip">Compressor</span><span class="chip">Normalize</span><span class="chip">Audio Mixing</span></div>
+    <a class="dl-btn" href="docs/21910-2015-unit-3.pdf" download="เอกสารประกอบการเรียน-มัลติมีเดีย-หน่วยที่3.pdf">📄 ดาวน์โหลดเอกสารประกอบการเรียน (PDF)</a>
+  </section>
+  <div class="unit-box">
+    <div class="card"><h4>🎯 หัวข้อหลักของหน่วย</h4><ol>
+      <li>จัดเตรียมอุปกรณ์ ไมโครโฟน และบันทึกเสียงบรรยายตามสคริปต์</li>
+      <li>ตัดต่อ ลบเสียงรบกวน (Noise Reduction) และปรับแต่งความสม่ำเสมอของเสียง</li>
+      <li>ผสมสัญญาณเสียง (Audio Mixing) ระหว่างเสียงบรรยาย เพลงประกอบ และ Sound Effects</li></ol></div>
+    <div class="card"><h4>🧩 ชิ้นงานประจำหน่วย</h4><p style="margin:0">ไฟล์เสียงมิกซ์สมบูรณ์ (Master Audio File) ของวิดีโอโฆษณาสินค้าชุมชน</p><p class="meta" style="margin-top:8px">ดูรายละเอียดในหัวข้อ <a href="#lab">ใบงาน</a></p></div>
+  </div>
+  <div class="callout key"><div class="ct">🔊 เสียงสำคัญกว่าที่คิด</div><p>ผู้ชมยอมดูวิดีโอที่ภาพไม่สวยมากได้ แต่ <b>เลิกดูทันทีถ้าเสียงฟังไม่รู้เรื่อง</b> ซ่า หรือดังเบาไม่สม่ำเสมอ เสียงที่ดีทำให้งานดูเป็นมืออาชีพขึ้นมาก ห้องทดลองในหน่วยนี้ใช้เสียงจริง แนะนำให้ใส่หูฟัง</p></div>
+
+  <h2 id="s1">1. จัดเตรียมอุปกรณ์ ไมโครโฟน และบันทึกเสียงบรรยายตามสคริปต์</h2>
+  <h3 id="s1-1">1.1 การวางแผนการผลิตเสียงประกอบบทเรียน <small style="color:var(--muted)">(UoC 51303 · EoC 51303.01)</small></h3>
+  <h3 id="s1-1-1">1.1.1 การวิเคราะห์ข้อมูลการผลิตสื่อเสียงตรงตามเนื้อหา <small style="color:var(--muted)">(PC ของ EoC 51303.01)</small></h3>
+  <div class="table-wrap"><table>
+    <tr><th>ประเภทเสียง</th><th>หน้าที่</th><th>ตัวอย่าง</th></tr>
+    <tr><td>🎤 เสียงบรรยาย (Narration / Voice Over)</td><td>ถ่ายทอดสารหลัก สำคัญที่สุด</td><td>"น้ำพริกบ้านสวน ตำมือทุกกระปุก"</td></tr>
+    <tr><td>💬 เสียงสนทนา (Dialogue)</td><td>คนในวิดีโอพูดเอง น่าเชื่อถือ</td><td>คุณยายเล่าที่มาของสูตร</td></tr>
+    <tr><td>🎵 เพลงประกอบ (Music)</td><td>สร้างอารมณ์ ความต่อเนื่อง จังหวะ</td><td>เพลงอะคูสติกสบาย ๆ</td></tr>
+    <tr><td>🔔 เสียงประกอบ (Sound Effects: SFX)</td><td>เน้นจังหวะ ดึงความสนใจ</td><td>เสียง "ติ๊ง" ตอนโลโก้ขึ้น, เสียงตำครก</td></tr>
+    <tr><td>🌳 เสียงบรรยากาศ (Ambience)</td><td>ทำให้ฉากสมจริง</td><td>เสียงนก ลม ในสวนพริก</td></tr>
+  </table></div>
+  <h3 id="s1-1-2">1.1.2 การวางแผนการใช้สื่อเสียงประกอบการเรียนรู้ได้ตรงตามเนื้อหา <small style="color:var(--muted)">(PC ของ EoC 51303.01)</small></h3>
+  <p>แยกเสียงทุกชนิดออกจากสคริปต์และ Story Board เป็น <b>รายการเสียง (Audio List)</b> พร้อมแหล่งที่มา</p>
+  <div class="table-wrap"><table>
+    <tr><th>รหัส</th><th>ฉาก</th><th>เสียง</th><th>ชนิด</th><th>แหล่งที่มา</th></tr>
+    <tr><td>A01</td><td>1–4</td><td>บรรยายทั้งเรื่อง</td><td>Narration</td><td>อัดเอง (สมาชิกกลุ่ม)</td></tr>
+    <tr><td>A02</td><td>1–4</td><td>เพลงอะคูสติก 30 วินาที</td><td>Music</td><td>YouTube Audio Library (ปลอดลิขสิทธิ์)</td></tr>
+    <tr><td>A03</td><td>2</td><td>เสียงตำครก</td><td>SFX</td><td>อัดจริงตอนถ่ายทำ</td></tr>
+    <tr><td>A04</td><td>4</td><td>เสียง "ติ๊ง"</td><td>SFX</td><td>Pixabay (ตรวจสัญญาอนุญาต)</td></tr>
+  </table></div>
+
+  <h3 id="s1-2">1.2 การบันทึกเสียงด้วยโปรแกรมคอมพิวเตอร์ <small style="color:var(--muted)">(UoC 51303 · EoC 51303.02)</small></h3>
+  <h3 id="s1-2-1">1.2.1 การวางแผนการบันทึกเสียงและเตรียมไมโครโฟน <small style="color:var(--muted)">(PC ของ EoC 51303.02)</small></h3>
+  <div class="table-wrap"><table>
+    <tr><th>ไมโครโฟน</th><th>ลักษณะ</th><th>เหมาะกับ</th></tr>
+    <tr><td>ไมค์ในมือถือ</td><td>รับเสียงรอบทิศ เก็บเสียงห้องและเสียงรบกวนด้วย</td><td>งานด่วน (ถือมือถือใกล้ปาก 20–30 ซม.)</td></tr>
+    <tr><td>ไมค์หนีบปกเสื้อ (Lavalier)</td><td>อยู่ใกล้ปากตลอด เสียงชัด ราคาไม่แพง มีแบบไร้สาย</td><td>สัมภาษณ์ รีวิว ถ่ายวิดีโอที่คนพูด</td></tr>
+    <tr><td>ไมค์ช็อตกัน (Shotgun)</td><td>รับเสียงเฉพาะด้านหน้า ติดบนกล้อง</td><td>ถ่ายทำนอกสถานที่</td></tr>
+    <tr><td>ไมค์ USB คอนเดนเซอร์</td><td>เสียงละเอียด ไวมาก ต่อคอมพิวเตอร์ได้เลย</td><td>อัดเสียงบรรยายในห้องเงียบ</td></tr>
+  </table></div>
+  <div class="two-col">
+    <div class="card"><h4 style="margin-top:0">🏠 สถานที่อัดเสียง</h4><ul><li>ห้องเงียบ ปิดพัดลม/แอร์ ปิดเสียงแจ้งเตือนมือถือ</li><li>ห้องที่มีผ้าม่าน ที่นอน ตู้เสื้อผ้า ช่วยลดเสียงก้อง (ห้องโล่ง ผนังเรียบ = ก้องมาก)</li><li>ทางเลือก: คลุมผ้าห่มหนา ๆ อัดเสียง</li></ul></div>
+    <div class="card"><h4 style="margin-top:0">⚙️ ตั้งค่าใน Audacity</h4><ul><li>อัตราสุ่ม (Sample Rate) <b>48,000 Hz</b> (มาตรฐานวิดีโอ)</li><li>บันทึกแบบ <b>Mono</b> สำหรับเสียงพูด</li><li>ปรับระดับให้จุดดังสุดอยู่ประมาณ <b>-12 ถึง -6 dB</b> ห้ามแตะ 0 dB (เสียงแตก แก้ไม่ได้)</li><li>ระยะปากถึงไมค์ 15–20 ซม. ใช้ป๊อปฟิลเตอร์หรือพูดเฉียงไมค์เล็กน้อย</li></ul></div>
+  </div>
+  <h3 id="s1-2-2">1.2.2 การบันทึกเสียงบรรยายตามสคริปต์ <small style="color:var(--muted)">(PC ของ EoC 51303.02)</small></h3>
+  <ol>
+    <li>อัด <b>เสียงห้องเปล่า (Room Tone)</b> 5 วินาทีก่อนเริ่มพูด — ใช้เป็นตัวอย่างเสียงรบกวนสำหรับลด Noise</li>
+    <li>อ่านสคริปต์ทีละประโยค ถ้าพูดผิดให้ <b>หยุด 2 วินาที แล้วพูดประโยคนั้นใหม่ทั้งประโยค</b> (ตัดต่อง่าย)</li>
+    <li>อัดอย่างน้อย 2–3 เทค เลือกเทคที่ดีที่สุด</li>
+    <li>พูดด้วยน้ำเสียงยิ้ม มีพลัง ช้ากว่าการคุยปกติเล็กน้อย จิบน้ำระหว่างพัก</li>
+    <li>บันทึกไฟล์ต้นฉบับเป็น <b>WAV</b> และตั้งชื่อ เช่น <code>A01_narration_take2.wav</code></li>
+  </ol>
+
+  <h2 id="s2">2. ตัดต่อ ลบเสียงรบกวน (Noise Reduction) และปรับแต่งความสม่ำเสมอของเสียง</h2>
+  <h3 id="s2-1">2.1 การแต่งเสียงด้วยโปรแกรมคอมพิวเตอร์ <small style="color:var(--muted)">(UoC 51303 · EoC 51303.03)</small></h3>
+  <h3 id="s2-1-1">2.1.1 การวางแผนการแต่งเสียงและการลบเสียงรบกวน <small style="color:var(--muted)">(PC ของ EoC 51303.03)</small></h3>
+  <div class="table-wrap"><table>
+    <tr><th>เสียงรบกวน</th><th>ลักษณะ</th><th>วิธีแก้</th></tr>
+    <tr><td>เสียงซ่า (Hiss)</td><td>เสียงซ่าคงที่ตลอดไฟล์ จากไมค์/อุปกรณ์</td><td>Noise Reduction โดยใช้ Room Tone เป็นตัวอย่าง</td></tr>
+    <tr><td>เสียงฮัม (Hum)</td><td>เสียงหึ่งความถี่ต่ำ 50 Hz จากไฟฟ้า</td><td>High-pass Filter / Notch Filter</td></tr>
+    <tr><td>เสียงก้อง (Reverb)</td><td>เสียงสะท้อนจากผนัง</td><td>แก้ยาก — ป้องกันตอนอัดดีที่สุด</td></tr>
+    <tr><td>เสียงคลิก/ป๊อป</td><td>เสียงลมปากกระทบไมค์ "พ" "ป"</td><td>ใช้ป๊อปฟิลเตอร์ / ลบช่วงนั้นออก</td></tr>
+  </table></div>
+  <h3 id="s2-1-2">2.1.2 การแต่งเสียงและกำจัดเสียงรบกวน (Noise Reduction) ให้มีความคมชัด <small style="color:var(--muted)">(PC ของ EoC 51303.03)</small></h3>
+  <p>ทดลองแต่งเสียงจริงในห้องทดลองด้านล่าง กดฟังต้นฉบับ (เสียงบรรยายจำลองที่มีเสียงซ่าและเสียงฮัม) แล้วกดปุ่มตามลำดับ ① → ⑤ สังเกตคลื่นเสียงที่เปลี่ยนไป — หรือกด 🎙️ อัดเสียงของตัวเองมาทดลองก็ได้</p>
+  <div data-viz="audiolab"></div>
+  <div class="callout tip"><div class="ct">🎧 ขั้นตอนใน Audacity</div><ol style="margin:0"><li>ลากเลือกช่วง Room Tone → <b>Effect → Noise Removal and Repair → Noise Reduction → Get Noise Profile</b></li><li>กด Ctrl+A เลือกทั้งไฟล์ → เปิด Noise Reduction อีกครั้ง → ตั้งค่า 6–12 dB → OK</li><li>เสียงฮัม: <b>Effect → EQ and Filters → High-Pass Filter</b> 80–100 Hz</li><li>ลดมากเกินไปเสียงจะเหมือนพูดในกระป๋อง — ใช้เท่าที่จำเป็น</li></ol></div>
+
+  <h3 id="s2-2">2.2 การตัดต่อไฟล์เสียง</h3>
+  <h3 id="s2-2-1">2.2.1 การตัดช่วงหยุดพักและเสียงแทรกที่ไม่ต้องการออก</h3>
+  <ul>
+    <li>ลบประโยคที่พูดผิด เสียง "เอ่อ อ่า" เสียงหายใจแรง ๆ เสียงไอ — เลือกช่วงแล้วกด Delete</li>
+    <li>ตัดช่วงเงียบที่ยาวเกินไป: <b>Effect → Special → Truncate Silence</b> (เช่น เงียบเกิน 0.6 วินาที ให้เหลือ 0.4 วินาที) — ทดลองได้ด้วยปุ่ม ③ ในห้องทดลองด้านบน</li>
+    <li>ตัดบริเวณที่คลื่นเสียงตัดผ่านเส้นกลาง (Zero Crossing) เพื่อไม่ให้เกิดเสียงคลิก</li>
+  </ul>
+  <h3 id="s2-2-2">2.2.2 การปรับแต่งความสม่ำเสมอของเสียงบรรยาย</h3>
+  <div class="table-wrap"><table>
+    <tr><th>เครื่องมือ</th><th>หลักการ</th><th>ค่าที่แนะนำ</th></tr>
+    <tr><td>Compressor</td><td>ลดช่วงที่ดังเกินให้เบาลง ทำให้เสียงดังเบาใกล้เคียงกัน</td><td>Threshold -18 ถึง -24 dB, Ratio 3:1 – 4:1</td></tr>
+    <tr><td>Normalize</td><td>ปรับระดับทั้งไฟล์ให้จุดดังที่สุดถึงค่าที่กำหนด</td><td>Peak -1 dB</td></tr>
+    <tr><td>Loudness Normalization</td><td>ปรับความดังที่หูรับรู้ (LUFS) ให้ตรงมาตรฐานแพลตฟอร์ม</td><td>สื่อออนไลน์ -14 LUFS</td></tr>
+  </table></div>
+
+  <h2 id="s3">3. ผสมสัญญาณเสียง (Audio Mixing) ระหว่างเสียงบรรยาย เพลงประกอบ และ Sound Effects</h2>
+  <h3 id="s3-1">3.1 การตัดต่อผสมเสียงด้วยโปรแกรมคอมพิวเตอร์ <small style="color:var(--muted)">(UoC 51303 · EoC 51303.04)</small></h3>
+  <h3 id="s3-1-1">3.1.1 การวางแผนการตัดต่อผสมเสียงหลายแทร็ก <small style="color:var(--muted)">(PC ของ EoC 51303.04)</small></h3>
+  <div class="table-wrap"><table>
+    <tr><th>แทร็ก</th><th>เนื้อหา</th><th>ระดับเสียงเป้าหมาย</th></tr>
+    <tr><td>แทร็ก 1</td><td>🎤 เสียงบรรยาย</td><td>ดังที่สุด จุดสูงสุดประมาณ -6 dB</td></tr>
+    <tr><td>แทร็ก 2</td><td>🎵 เพลงประกอบ</td><td>เบากว่าเสียงพูด 12–18 dB ขณะมีเสียงพูด / ดังขึ้นช่วงไม่มีเสียงพูด</td></tr>
+    <tr><td>แทร็ก 3</td><td>🔔 Sound Effects</td><td>ตามความเหมาะสม ไม่กลบเสียงพูด</td></tr>
+    <tr><td>แทร็ก 4</td><td>🌳 เสียงบรรยากาศ</td><td>เบามาก แค่พอรู้สึก</td></tr>
+  </table></div>
+  <h3 id="s3-1-2">3.1.2 การตัดต่อผสมเสียงระหว่างเสียงบรรยายและดนตรีประกอบ <small style="color:var(--muted)">(PC ของ EoC 51303.04)</small></h3>
+  <p>ทดลองมิกซ์เสียงจริงด้านล่าง ปรับระดับแต่ละแทร็ก ลองกด <b>M</b> (ปิดเสียง) และ <b>S</b> (ฟังแทร็กเดียว) แล้วเปิด <b>Ducking</b> — เทคนิคลดเสียงเพลงอัตโนมัติเมื่อมีคนพูด สังเกตมิเตอร์ Master ต้องไม่แตะสีแดง</p>
+  <div data-viz="mixer"></div>
+  <div class="callout tip"><div class="ct">🎚️ เทคนิคการมิกซ์</div><ul style="margin:0"><li><b>Fade In / Fade Out</b> ต้นและท้ายเพลง ไม่ให้เสียงขึ้นหรือหายกะทันหัน (Audacity: Effect → Fading)</li><li><b>Auto Duck</b> ใน Audacity ลดเสียงเพลงตามเสียงพูดให้อัตโนมัติ (CapCut: เลือกเพลง → Ducking)</li><li>ฟังผลทั้งบน <b>หูฟัง</b> และ <b>ลำโพงมือถือ</b> เพราะผู้ชมส่วนใหญ่ฟังจากมือถือ</li></ul></div>
+
+  <h3 id="s3-2">3.2 การตรวจสอบและนำส่งเสียง <small style="color:var(--muted)">(UoC 51303 · EoC 51303.05)</small></h3>
+  <h3 id="s3-2-1">3.2.1 การเลือกลักษณะไฟล์นำส่งงานเสียง <small style="color:var(--muted)">(PC ของ EoC 51303.05)</small></h3>
+  <div class="table-wrap"><table>
+    <tr><th>ไฟล์</th><th>การบีบอัด</th><th>ขนาดไฟล์ 1 นาที (โดยประมาณ)</th><th>ใช้เมื่อ</th></tr>
+    <tr><td><b>WAV</b></td><td>ไม่บีบอัด (คุณภาพเต็ม)</td><td>~10 MB (48 kHz 16-bit สเตอริโอ)</td><td>ไฟล์ต้นฉบับ/Master ส่งให้คนตัดต่อ</td></tr>
+    <tr><td><b>MP3</b></td><td>บีบอัดแบบสูญเสีย</td><td>~1.4 MB (192 kbps)</td><td>ใช้งานทั่วไป ส่งต่อ ฟังทั่วไป</td></tr>
+    <tr><td><b>AAC / M4A</b></td><td>บีบอัดแบบสูญเสีย คุณภาพดีกว่า MP3 ที่ขนาดเท่ากัน</td><td>~1.0 MB (128 kbps)</td><td>เสียงในไฟล์วิดีโอ MP4</td></tr>
+  </table></div>
+  <p class="meta">ขนาด WAV = อัตราสุ่ม × ความลึกบิต × จำนวนช่องเสียง × เวลา ÷ 8 เช่น 48,000 × 16 × 2 × 60 ÷ 8 = 11,520,000 ไบต์ ≈ 11 MB</p>
+  <h3 id="s3-2-2">3.2.2 การตรวจสอบเสียงและนำส่งเสียงไปใช้งาน <small style="color:var(--muted)">(PC ของ EoC 51303.05)</small></h3>
+  <ul>
+    <li>☐ เสียงบรรยายชัด ไม่มีเสียงซ่า ฮัม ก้อง หรือคลิก</li>
+    <li>☐ ไม่มีช่วงเสียงแตก (Clipping) จุดสูงสุดไม่เกิน -1 dBFS</li>
+    <li>☐ เพลงไม่กลบเสียงพูด มี Fade ต้นและท้าย</li>
+    <li>☐ ความยาวเสียงตรงกับความยาววิดีโอตาม Story Board</li>
+    <li>☐ เพลงและเสียงประกอบทุกชิ้นมีสิทธิ์ใช้งาน (เก็บหลักฐานสัญญาอนุญาตไว้)</li>
+    <li>☐ ส่งออก Master เป็น WAV 48 kHz และตั้งชื่อ <code>NAMPRIK_MasterAudio_v1.wav</code></li>
+  </ul>
+  <div class="callout warn"><div class="ct">©️ เพลงลิขสิทธิ์</div><p>ห้ามนำเพลงดังมาใช้ในงานโฆษณาโดยไม่ได้รับอนุญาต — วิดีโออาจถูกลบหรือปิดเสียง และผิดกฎหมาย ใช้แหล่งเพลงปลอดลิขสิทธิ์ เช่น <b>YouTube Audio Library</b>, <b>Pixabay Music</b>, <b>คลังเพลงใน CapCut</b> (ตรวจเงื่อนไขการใช้เชิงพาณิชย์ทุกครั้ง)</p></div>
+
+  <h2 id="lab">ใบงานที่ 3: ไฟล์เสียงมิกซ์สมบูรณ์ (Master Audio File)</h2>
+  <div class="lab">
+    <h4>🧩 คำสั่ง</h4>
+    <ol>
+      <li>จัดทำรายการเสียง (Audio List) จากสคริปต์ของกลุ่ม ระบุแหล่งที่มาและสิทธิ์การใช้งาน</li>
+      <li>อัดเสียงบรรยายตามสคริปต์ด้วยไมโครโฟนที่มี อย่างน้อย 2 เทค พร้อม Room Tone</li>
+      <li>แต่งเสียงใน Audacity: ลดเสียงรบกวน ตัดคำผิดและช่วงเงียบ ใช้ Compressor และ Normalize — บันทึกภาพหน้าจอก่อน/หลังแต่ง</li>
+      <li>มิกซ์เสียงบรรยาย เพลงประกอบ และ Sound Effects อย่างน้อย 3 แทร็ก ใช้ Fade และ Ducking</li>
+      <li>ส่งออก Master Audio เป็น WAV และ MP3 พร้อมใบตรวจสอบตามหัวข้อ 3.2.2</li>
+    </ol>
+    <h4>📊 เกณฑ์การประเมิน (20 คะแนน)</h4>
+    <div class="table-wrap rubric"><table>
+      <tr><th>รายการ</th><th class="c">4</th><th class="c">3</th><th class="c">2</th><th class="c">1</th></tr>
+      <tr><td>การวางแผนเสียง (EoC 51303.01)</td><td>Audio List ครบ ระบุสิทธิ์</td><td>ขาดรายละเอียด</td><td>ไม่ครบ</td><td>ไม่มี</td></tr>
+      <tr><td>การบันทึกเสียง (EoC 51303.02)</td><td>ชัด ระดับเหมาะสม ไม่แตก</td><td>มีเสียงห้องเล็กน้อย</td><td>ระดับเบา/ดังเกิน</td><td>ฟังไม่รู้เรื่อง</td></tr>
+      <tr><td>การแต่งเสียง (EoC 51303.03)</td><td>ไม่มีเสียงรบกวน สม่ำเสมอ</td><td>เหลือเสียงรบกวนเล็กน้อย</td><td>ไม่สม่ำเสมอ</td><td>ไม่ได้แต่ง</td></tr>
+      <tr><td>การมิกซ์เสียง (EoC 51303.04)</td><td>สมดุล ≥ 3 แทร็ก มี Fade/Ducking</td><td>เพลงดังไปบางช่วง</td><td>กลบเสียงพูด</td><td>แทร็กเดียว</td></tr>
+      <tr><td>การตรวจสอบและนำส่ง (EoC 51303.05)</td><td>ไฟล์ถูกต้อง ใบตรวจครบ</td><td>ใบตรวจไม่ครบ</td><td>ไฟล์ผิดรูปแบบ</td><td>ไม่ส่ง</td></tr>
+    </table></div>
+  </div>
+
+  <h2 id="quiz">แบบทดสอบท้ายหน่วยที่ 3</h2>
+  <div class="quiz">
+    <div class="q" data-a="2"><p>ไมโครโฟนชนิดใดเหมาะที่สุดสำหรับถ่ายวิดีโอสัมภาษณ์ที่ผู้พูดขยับตัว</p><ol class="opts"><li>ไมค์ในมือถือที่วางห่าง 2 เมตร</li><li>ไมค์หนีบปกเสื้อ (Lavalier)</li><li>ไมค์ของคอมพิวเตอร์โน้ตบุ๊ก</li><li>ไมค์ร้องคาราโอเกะ</li></ol><div class="explain">ไมค์หนีบปกเสื้ออยู่ใกล้ปากตลอด เสียงชัดแม้ผู้พูดขยับ</div></div>
+    <div class="q" data-a="4"><p>ระดับเสียงขณะบันทึกที่เหมาะสมควรอยู่ช่วงใด</p><ol class="opts"><li>แตะ 0 dB ตลอด</li><li>-40 dB</li><li>+6 dB</li><li>จุดดังสุดประมาณ -12 ถึง -6 dB</li></ol><div class="explain">เผื่อพื้นที่ไว้ไม่ให้เสียงแตก แต่ไม่เบาจนต้องขยายมาก (Noise จะดังตาม)</div></div>
+    <div class="q" data-a="1"><p>ทำไมต้องบันทึกเสียงห้องเปล่า (Room Tone) ก่อนเริ่มพูด</p><ol class="opts"><li>ใช้เป็นตัวอย่างเสียงรบกวนสำหรับการลด Noise</li><li>เพื่อให้ไฟล์ยาวขึ้น</li><li>เพื่อทดสอบลำโพง</li><li>เป็นข้อบังคับของกฎหมาย</li></ol><div class="explain">โปรแกรมใช้ Room Tone เป็น Noise Profile เพื่อรู้ว่าต้องลดเสียงแบบใด</div></div>
+    <div class="q" data-a="3"><p>เสียงหึ่งความถี่ต่ำ 50 Hz จากระบบไฟฟ้า แก้ไขด้วยเครื่องมือใด</p><ol class="opts"><li>Normalize</li><li>Fade In</li><li>High-pass / Notch Filter</li><li>Truncate Silence</li></ol><div class="explain">กรองความถี่ต่ำที่เป็นเสียงฮัมออก</div></div>
+    <div class="q" data-a="2"><p>เครื่องมือใดช่วยลดความแตกต่างระหว่างช่วงที่พูดดังและเบาให้ใกล้เคียงกัน</p><ol class="opts"><li>Noise Reduction</li><li>Compressor</li><li>Reverb</li><li>Pitch Shift</li></ol><div class="explain">Compressor ลดช่วงที่ดังเกินค่า Threshold ทำให้เสียงสม่ำเสมอ</div></div>
+    <div class="q" data-a="4"><p>การ Normalize ที่ -1 dB หมายความว่าอย่างไร</p><ol class="opts"><li>ลดเสียงลง 1 dB ทุกจุด</li><li>ตัดช่วงเงียบ 1 วินาที</li><li>ลบเสียงรบกวน</li><li>ปรับทั้งไฟล์ให้จุดที่ดังที่สุดอยู่ที่ -1 dB</li></ol><div class="explain">Normalize ขยายหรือลดทั้งไฟล์ตามสัดส่วนเดียวกัน</div></div>
+    <div class="q" data-a="1"><p>ในการมิกซ์ เพลงประกอบควรมีระดับเสียงอย่างไรขณะมีเสียงบรรยาย</p><ol class="opts"><li>เบากว่าเสียงพูดประมาณ 12–18 dB</li><li>ดังกว่าเสียงพูด</li><li>ดังเท่ากับเสียงพูด</li><li>ปิดเพลงทั้งหมด</li></ol><div class="explain">เสียงพูดต้องชัดที่สุด เพลงทำหน้าที่สร้างอารมณ์อยู่ด้านหลัง</div></div>
+    <div class="q" data-a="3"><p>เทคนิค Ducking คืออะไร</p><ol class="opts"><li>เพิ่มเสียงก้อง</li><li>ตัดเสียงเงียบ</li><li>ลดเสียงเพลงอัตโนมัติเมื่อมีเสียงพูด</li><li>เปลี่ยนเสียงเป็นเสียงเป็ด</li></ol><div class="explain">ช่วยให้เสียงพูดชัดโดยไม่ต้องปรับระดับเพลงทีละช่วงเอง</div></div>
+    <div class="q" data-a="2"><p>ไฟล์เสียงต้นฉบับ (Master) ที่ส่งให้คนตัดต่อควรเป็นไฟล์ใด</p><ol class="opts"><li>MP3 64 kbps</li><li>WAV</li><li>MIDI</li><li>TXT</li></ol><div class="explain">WAV ไม่บีบอัด คุณภาพเต็มสำหรับนำไปตัดต่อต่อ</div></div>
+    <div class="q" data-a="4"><p>ข้อใดเป็นการใช้เพลงประกอบที่ถูกต้อง</p><ol class="opts"><li>ใช้เพลงดังจาก Spotify เพราะใช้แค่ 30 วินาที</li><li>บันทึกเพลงจากวิทยุมาใช้</li><li>ใช้เพลงของคนอื่นแล้วใส่ชื่อเพลงในคำอธิบาย</li><li>ใช้เพลงจากคลังปลอดลิขสิทธิ์และตรวจเงื่อนไขการใช้เชิงพาณิชย์</li></ol><div class="explain">การใช้เพลงที่มีลิขสิทธิ์โดยไม่ได้รับอนุญาตผิดกฎหมาย แม้ใช้สั้น ๆ หรือให้เครดิต</div></div>
+  </div>
+  <nav class="pager"><a href="unit-2.html"><small>← ก่อนหน้า</small>หน่วยที่ 2 ภาพนิ่งและภาพกราฟิก</a><a class="next" href="unit-4.html"><small>ถัดไป →</small>หน่วยที่ 4 ถ่ายทำวิดีโอ</a></nav>
+</main>
+</div>
+<script src="../../assets/js/engine.js"></script>
+<script src="../../assets/js/viz-media-a.js"></script>
+<script src="../../assets/js/viz-media-b.js"></script>
+<script src="../../assets/js/site.js"></script>
+</body>
+</html>

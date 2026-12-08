@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>หน่วยที่ 5 Motion Graphic</title>
+<meta name="description" content="หน่วยที่ 5 สร้างภาพเคลื่อนไหว Motion Graphic ประกอบสื่อมัลติมีเดีย">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<link rel="stylesheet" href="../../assets/css/media.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="btn-menu" aria-label="เปิดสารบัญ">☰</button>
+  <a class="brand" href="../../index.html"><span class="brand-logo">IT</span><span>IT Tech Class</span></a>
+  <nav class="crumbs">› <a href="index.html">21910-2015</a> › <span>หน่วยที่ 5</span></nav>
+  <div class="top-actions">
+    <button class="icon-btn hide-sm" id="btn-present" title="โหมดนำเสนอ (ซ่อนสารบัญ)">🖥️ นำเสนอ</button>
+    <button class="icon-btn" id="btn-font" title="ปรับขนาดตัวอักษร">A±</button>
+    <button class="icon-btn" id="btn-theme" title="สลับธีมมืด/สว่าง">🌙</button>
+  </div>
+</header>
+<div class="layout">
+<aside class="toc">
+  <h4>หน่วยที่ 5</h4>
+  <nav id="toc-list"></nav>
+  <div class="unit-nav"><h4>หน่วยอื่น</h4>
+    <a href="unit-1.html">1 Story Board</a><a href="unit-2.html">2 ภาพนิ่งและกราฟิก</a><a href="unit-3.html">3 เสียง</a><a href="unit-4.html">4 ถ่ายทำวิดีโอ</a><a href="unit-6.html">6 ตัดต่อ</a><a href="unit-7.html">7 ตรวจสอบและเผยแพร่</a></div>
+</aside>
+<main class="content">
+  <section class="hero" style="background:linear-gradient(135deg,#9d174d 0%,#6d28d9 100%)">
+    <div class="kicker">หน่วยที่ 5 · 21910-2015 · อ้างอิง UoC 51302 สร้างภาพเคลื่อนไหว · UoC 51304 ถ่ายทำวิดีโอ</div>
+    <h1>สร้างภาพเคลื่อนไหว Motion Graphic ประกอบสื่อมัลติมีเดีย</h1>
+    <p>ผลลัพธ์การเรียนรู้: กำหนดค่าการเคลื่อนไหวผ่านเส้นเวลาด้วยคีย์เฟรมเพื่อสร้างคลิปภาพกราฟิกเคลื่อนไหวประกอบชิ้นงาน</p>
+    <div class="chips"><span class="chip">แยกเลเยอร์</span><span class="chip">Keyframe</span><span class="chip">Timeline</span><span class="chip">Easing</span><span class="chip">Graph Editor</span><span class="chip">ส่งออกแบบโปร่งใส</span></div>
+    <a class="dl-btn" href="docs/21910-2015-unit-5.pdf" download="เอกสารประกอบการเรียน-มัลติมีเดีย-หน่วยที่5.pdf">📄 ดาวน์โหลดเอกสารประกอบการเรียน (PDF)</a>
+  </section>
+  <div class="unit-box">
+    <div class="card"><h4>🎯 หัวข้อหลักของหน่วย</h4><ol>
+      <li>เตรียมและจัดแยกเลเยอร์องค์ประกอบกราฟิกสำหรับงานเคลื่อนไหว</li>
+      <li>สร้าง Keyframe กำหนดตำแหน่ง ขนาด การหมุน และความโปร่งใสบน Timeline</li>
+      <li>ปรับแต่งกราฟความเร็วการเคลื่อนไหวและส่งออกไฟล์ภาพเคลื่อนไหวโปร่งแสง</li></ol></div>
+    <div class="card"><h4>🧩 ชิ้นงานประจำหน่วย</h4><p style="margin:0">คลิปภาพเคลื่อนไหว Motion Graphic และกราฟิกหัวเรื่อง (Title, Lower Third, Logo Reveal) สำหรับวิดีโอโฆษณาของกลุ่ม</p><p class="meta" style="margin-top:8px">ดูรายละเอียดในหัวข้อ <a href="#lab">ใบงาน</a></p></div>
+  </div>
+  <div class="callout analogy"><div class="ct">🎞️ Motion Graphic คืออะไร</div><p><b>Motion Graphic</b> คือ การทำให้ภาพกราฟิก (ข้อความ โลโก้ ไอคอน รูปทรง) เคลื่อนไหว เพื่อสื่อสารข้อมูลให้น่าสนใจและเข้าใจง่าย ต่างจากแอนิเมชันการ์ตูนที่เน้นเล่าเรื่องด้วยตัวละคร ตัวอย่างที่เห็นบ่อย: ป้ายราคาเด้งขึ้นมา ชื่อคนพูดเลื่อนเข้ามาด้านล่างจอ โลโก้หมุนเข้ามาตอนจบคลิป</p></div>
+
+  <h2 id="s1">1. เตรียมและจัดแยกเลเยอร์องค์ประกอบกราฟิกสำหรับงานเคลื่อนไหว</h2>
+  <h3 id="s1-1">1.1 การวางแผนผลิตภาพเคลื่อนไหว <small style="color:var(--muted)">(UoC 51302 · EoC 51302.01)</small></h3>
+  <h3 id="s1-1-1">1.1.1 การวิเคราะห์ข้อมูลจากสตอรี่บอร์ดที่เกี่ยวข้องกับสื่อภาพเคลื่อนไหว <small style="color:var(--muted)">(PC ของ EoC 51302.01)</small></h3>
+  <div class="table-wrap"><table>
+    <tr><th>รหัส</th><th>ฉาก</th><th>องค์ประกอบเคลื่อนไหว</th><th>รูปแบบการเคลื่อนไหว</th><th>ความยาว</th></tr>
+    <tr><td>M01</td><td>1</td><td>ชื่อแบรนด์ "น้ำพริกบ้านสวน" (Title)</td><td>ค่อย ๆ ปรากฏ + ขยายเล็กน้อย</td><td>2 วินาที</td></tr>
+    <tr><td>M02</td><td>2</td><td>ชื่อผู้พูด "คุณยายสมศรี ผู้คิดค้นสูตร" (Lower Third)</td><td>เลื่อนเข้าจากซ้าย ค้าง 3 วินาที แล้วเลื่อนออก</td><td>4 วินาที</td></tr>
+    <tr><td>M03</td><td>3</td><td>ป้าย "ไม่ใส่สารกันบูด"</td><td>เด้งเข้า (Overshoot) + หมุนเล็กน้อย</td><td>1 วินาที</td></tr>
+    <tr><td>M04</td><td>4</td><td>โลโก้ + ช่องทางสั่งซื้อ (Logo Reveal)</td><td>โลโก้หมุนเข้า ตามด้วยข้อความเลื่อนขึ้น</td><td>3 วินาที</td></tr>
+  </table></div>
+  <h3 id="s1-1-2">1.1.2 การวางแผนการใช้สื่อภาพเคลื่อนไหวประกอบการเรียนรู้ได้ตรงตามสตอรี่บอร์ด <small style="color:var(--muted)">(PC ของ EoC 51302.01)</small></h3>
+  <ul>
+    <li><b>มีจุดประสงค์</b> — เคลื่อนไหวเพื่อดึงสายตาไปยังข้อมูลสำคัญ ไม่ใช่เคลื่อนไหวทุกอย่างตลอดเวลา</li>
+    <li><b>สม่ำเสมอ</b> — ใช้รูปแบบการเข้า-ออก สี และฟอนต์เดียวกันทั้งเรื่อง (ตาม Mood &amp; Tone)</li>
+    <li><b>จังหวะ</b> — การเคลื่อนเข้า/ออกทั่วไปใช้เวลา 0.3–0.8 วินาที ข้อความต้องค้างให้อ่านทัน (ประมาณ 1 วินาทีต่อ 3 คำ)</li>
+    <li><b>สอดคล้องกับเสียง</b> — กราฟิกขึ้นพร้อมคำบรรยายหรือจังหวะเพลง</li>
+  </ul>
+
+  <h3 id="s1-2">1.2 การสร้างภาพกราฟิกเพื่อเตรียมเคลื่อนไหว <small style="color:var(--muted)">(UoC 51302 · EoC 51302.02)</small></h3>
+  <h3 id="s1-2-1">1.2.1 การวางแผนการสร้างภาพกราฟิกเพื่อเตรียมเคลื่อนไหวด้วยโปรแกรมคอมพิวเตอร์ <small style="color:var(--muted)">(PC ของ EoC 51302.02)</small></h3>
+  <ul>
+    <li><b>ทุกส่วนที่จะเคลื่อนไหวแยกกันต้องอยู่คนละเลเยอร์/คนละไฟล์</b> เช่น โลโก้แยกเป็น ไอคอนพริก + ตัวอักษร + วงกลมพื้นหลัง</li>
+    <li>ส่งออกเป็น <b>PNG โปร่งใส</b> ขนาดเท่าเฟรมวิดีโอ (1080×1920 หรือ 1920×1080) ตำแหน่งองค์ประกอบตรงกับที่จะวาง</li>
+    <li>ตั้งชื่อเลเยอร์/ไฟล์ให้สื่อความหมาย เช่น <code>M04_logo_icon.png</code>, <code>M04_logo_text.png</code></li>
+    <li>คำนึงถึง <b>จุดหมุน (Anchor Point)</b> — วัตถุจะหมุนและย่อขยายรอบจุดนี้ ปกติอยู่กึ่งกลางวัตถุ</li>
+  </ul>
+  <h3 id="s1-2-2">1.2.2 การสร้างภาพกราฟิกและแยกเลเยอร์สำหรับงานเคลื่อนไหว <small style="color:var(--muted)">(PC ของ EoC 51302.02)</small></h3>
+  <p>ทบทวนการทำงานกับเลเยอร์ — ลองปิด/เปิด ปรับความทึบ และสลับลำดับ แล้วส่งออกเป็น PNG ที่ยังคงความโปร่งใส ซึ่งเป็นวิธีเตรียมกราฟิกก่อนนำไปทำให้เคลื่อนไหว</p>
+  <div data-viz="layers"></div>
+
+  <h2 id="s2">2. สร้าง Keyframe กำหนดตำแหน่ง ขนาด การหมุน และความโปร่งใสบน Timeline</h2>
+  <h3 id="s2-1">2.1 การกำหนดลักษณะการเคลื่อนไหว <small style="color:var(--muted)">(UoC 51302 · EoC 51302.03)</small></h3>
+  <h3 id="s2-1-1">2.1.1 การวางแผนวาดภาพและกำหนดค่าการเคลื่อนไหวด้วยโปรแกรมคอมพิวเตอร์ <small style="color:var(--muted)">(PC ของ EoC 51302.03)</small></h3>
+  <p><b>Keyframe (คีย์เฟรม)</b> คือ จุดบนเส้นเวลา (Timeline) ที่เรากำหนดค่าของวัตถุไว้ เช่น วินาทีที่ 0 อยู่ซ้ายสุด วินาทีที่ 1 อยู่กลางจอ — โปรแกรมจะคำนวณเฟรมระหว่างกลางให้อัตโนมัติ (เรียกว่า Interpolation หรือ Tweening) คุณสมบัติที่ใช้บ่อยมี 4 อย่าง</p>
+  <div class="table-wrap"><table>
+    <tr><th>คุณสมบัติ</th><th>ความหมาย</th><th>ตัวอย่างการใช้</th></tr>
+    <tr><td>Position (ตำแหน่ง)</td><td>พิกัด X, Y บนจอ</td><td>ข้อความเลื่อนเข้าจากซ้าย</td></tr>
+    <tr><td>Scale (ขนาด)</td><td>ย่อ-ขยาย (100% = ขนาดจริง)</td><td>ป้ายราคาเด้งจาก 0% เป็น 100%</td></tr>
+    <tr><td>Rotation (การหมุน)</td><td>องศาการหมุนรอบจุด Anchor</td><td>โลโก้หมุนเข้า 1 รอบ</td></tr>
+    <tr><td>Opacity (ความทึบ)</td><td>0% = มองไม่เห็น, 100% = ทึบ</td><td>ข้อความค่อย ๆ ปรากฏ (Fade In)</td></tr>
+  </table></div>
+  <p><b>ตัวอย่างแผนการเคลื่อนไหวของป้าย "ลด 20%"</b></p>
+  <div class="table-wrap"><table>
+    <tr><th>Keyframe</th><th>เวลา</th><th>Position</th><th>Scale</th><th>Rotation</th><th>Opacity</th></tr>
+    <tr><td>◆ 1</td><td>0.0 s</td><td>นอกจอซ้าย</td><td>60%</td><td>-30°</td><td>0%</td></tr>
+    <tr><td>◆ 2</td><td>1.0 s</td><td>กลางจอ</td><td>115%</td><td>0°</td><td>100%</td></tr>
+    <tr><td>◆ 3</td><td>1.4 s</td><td>กลางจอ</td><td>100%</td><td>0°</td><td>100%</td></tr>
+    <tr><td>◆ 4</td><td>3.2 s</td><td>กลางจอ</td><td>100%</td><td>0°</td><td>100%</td></tr>
+    <tr><td>◆ 5</td><td>4.0 s</td><td>เลื่อนขึ้น</td><td>140%</td><td>0°</td><td>0%</td></tr>
+  </table></div>
+  <h3 id="s2-1-2">2.1.2 การปฏิบัติการควบคุมการเคลื่อนไหวด้วย Keyframe <small style="color:var(--muted)">(PC ของ EoC 51302.03)</small></h3>
+  <p>ห้องทดลองด้านล่างตั้ง Keyframe ตามตารางไว้ให้แล้ว กด <b>▶ เล่น</b> ดูผล จากนั้นลองทำเอง: ลากแถบเวลาไปที่ใหม่ กด <b>◆ เพิ่ม Keyframe</b> แล้วปรับค่าต่าง ๆ — คลิกที่รูปเพชรบน Timeline เพื่อกระโดดไปแก้ Keyframe นั้น</p>
+  <div data-viz="keyframe"></div>
+  <div class="callout tip"><div class="ct">📱 ทำ Keyframe ใน CapCut</div><ol style="margin:0"><li>เพิ่มข้อความหรือภาพ PNG ลงบน Timeline (แทร็กซ้อน Overlay)</li><li>เลื่อนหัวอ่านไปจุดเริ่ม → กดไอคอน <b>◆ Keyframe</b> → ปรับตำแหน่ง/ขนาด/ความทึบ</li><li>เลื่อนหัวอ่านไปจุดถัดไป → ปรับค่าใหม่ (Keyframe ถูกสร้างอัตโนมัติ)</li><li>แตะที่ Keyframe → เลือก <b>Graph / Curve</b> เพื่อปรับความเร็ว (หัวข้อถัดไป)</li></ol></div>
+
+  <h2 id="s3">3. ปรับแต่งกราฟความเร็วการเคลื่อนไหวและส่งออกไฟล์ภาพเคลื่อนไหวโปร่งแสง</h2>
+  <h3 id="s3-1">3.1 การปรับแต่งความเร็วการเคลื่อนไหว</h3>
+  <h3 id="s3-1-1">3.1.1 การใช้ Graph Editor ปรับแต่งความเร็วของการเคลื่อนไหว</h3>
+  <p>ในโลกจริงไม่มีอะไรเริ่มเคลื่อนที่หรือหยุดทันที รถค่อย ๆ ออกตัวและค่อย ๆ เบรก การเคลื่อนไหวแบบ <b>Linear</b> (ความเร็วคงที่) จึงดูแข็งเหมือนหุ่นยนต์ เราใช้ <b>Easing</b> ทำให้เป็นธรรมชาติ — ดูเปรียบเทียบ 5 แบบ แล้วกลับไปเลือก Easing ใน Graph Editor ของห้องทดลองด้านบนเพื่อดูผลกับป้าย "ลด 20%"</p>
+  <div data-viz="easing"></div>
+  <div class="table-wrap"><table>
+    <tr><th>Easing</th><th>ความรู้สึก</th><th>ใช้เมื่อ</th></tr>
+    <tr><td>Ease Out (จบช้า)</td><td>พุ่งเข้ามาแล้วค่อย ๆ หยุด เป็นธรรมชาติที่สุด</td><td>สิ่งที่เคลื่อน <b>เข้า</b> มาในจอ</td></tr>
+    <tr><td>Ease In (เริ่มช้า)</td><td>ค่อย ๆ ออกตัวแล้วเร่งความเร็ว</td><td>สิ่งที่เคลื่อน <b>ออก</b> จากจอ</td></tr>
+    <tr><td>Ease In-Out</td><td>นุ่มนวล สมดุล</td><td>เคลื่อนจากจุดหนึ่งไปอีกจุดในจอ</td></tr>
+    <tr><td>Overshoot</td><td>เด้ง สนุก มีพลัง</td><td>ป้ายราคา ไอคอน ปุ่ม (เหมาะกับแบรนด์สดใส)</td></tr>
+  </table></div>
+  <h3 id="s3-1-2">3.1.2 การตรวจสอบความราบรื่นของภาพเคลื่อนไหว</h3>
+  <ul>
+    <li>เล่นที่ความเร็วจริงหลายรอบ — ไม่มีจุดกระตุก ไม่เร็วจนอ่านไม่ทัน ไม่ช้าจนน่าเบื่อ</li>
+    <li>ตั้ง <b>อัตราเฟรมเท่ากับวิดีโอหลัก</b> (30 fps) ไม่อย่างนั้นการเคลื่อนไหวจะกระตุกเมื่อนำไปรวม</li>
+    <li>เปิด <b>Motion Blur</b> สำหรับการเคลื่อนที่เร็ว ภาพจะลื่นไหลขึ้น</li>
+    <li>ตรวจว่าไม่มีกราฟิกหลุดออกนอก Safe Margins หรือบังองค์ประกอบสำคัญของวิดีโอ</li>
+  </ul>
+
+  <h3 id="s3-2">3.2 การตรวจสอบและนำส่งภาพเคลื่อนไหว <small style="color:var(--muted)">(UoC 51302 · EoC 51302.04)</small></h3>
+  <h3 id="s3-2-1">3.2.1 การเลือกลักษณะไฟล์นำส่งงานภาพเคลื่อนไหวได้เหมาะสมกับงาน <small style="color:var(--muted)">(PC ของ EoC 51302.04)</small></h3>
+  <div class="table-wrap"><table>
+    <tr><th>รูปแบบไฟล์</th><th>ความโปร่งใส</th><th>ข้อดี / ข้อจำกัด</th><th>ใช้เมื่อ</th></tr>
+    <tr><td>MOV (ProRes 4444)</td><td class="yes">ได้</td><td>คุณภาพสูงมาก ไฟล์ใหญ่ (ส่งออกได้จาก DaVinci Resolve)</td><td>ส่งกราฟิกโปร่งใสไปซ้อนในโปรแกรมตัดต่อ</td></tr>
+    <tr><td>WebM (VP9)</td><td class="yes">ได้</td><td>ไฟล์เล็ก ใช้บนเว็บได้</td><td>กราฟิกโปร่งใสบนเว็บไซต์</td></tr>
+    <tr><td>PNG Sequence</td><td class="yes">ได้</td><td>ไฟล์ภาพเรียงทีละเฟรม ใช้ได้ทุกโปรแกรม แต่ไฟล์จำนวนมาก</td><td>งานที่ต้องการคุณภาพสูงสุด</td></tr>
+    <tr><td>GIF</td><td>บางส่วน</td><td>เล่นได้ทุกที่ แต่สีจำกัด 256 สี ขอบแตก</td><td>สติกเกอร์ ไอคอนเคลื่อนไหวสั้น ๆ</td></tr>
+    <tr><td>MP4 (H.264) พื้นเขียว</td><td class="no">ไม่ได้</td><td>ใช้ได้ทุกโปรแกรม ต้องลบพื้นเขียวด้วย Chroma Key ตอนนำไปใช้</td><td>ทางเลือกเมื่อโปรแกรมส่งออกแบบโปร่งใสไม่ได้ (เช่น CapCut)</td></tr>
+  </table></div>
+  <h3 id="s3-2-2">3.2.2 การตรวจสอบภาพและนำส่งภาพเคลื่อนไหวไปใช้งาน <small style="color:var(--muted)">(PC ของ EoC 51302.04)</small></h3>
+  <ul>
+    <li>☐ การเคลื่อนไหวลื่นไหล ไม่กระตุก จังหวะตรงกับแผน</li>
+    <li>☐ ข้อความสะกดถูกต้อง อ่านทัน สีและฟอนต์ตามแบรนด์</li>
+    <li>☐ พื้นหลังโปร่งใสถูกต้อง ไม่มีขอบดำ/ขาว</li>
+    <li>☐ ความละเอียดและอัตราเฟรมตรงกับวิดีโอหลัก</li>
+    <li>☐ ทดสอบนำไปซ้อนบนฟุตเทจจริงแล้วดูดี</li>
+  </ul>
+
+  <h3 id="s3-3">3.3 เลือกผลิตวิดีโอประกอบบทเรียน <small style="color:var(--muted)">(UoC 51304 · EoC 51304.01)</small></h3>
+  <h3 id="s3-3-1">3.3.1 วิเคราะห์ข้อมูลจากสตอรี่บอร์ดที่เกี่ยวข้องกับสื่อวิดีโอ <small style="color:var(--muted)">(PC ของ EoC 51304.01)</small></h3>
+  <p>ตรวจ Story Board ว่าฉากใดต้อง <b>รวมวิดีโอเข้ากับ Motion Graphic</b> เช่น ฉากที่มีป้ายข้อความลอยข้างสินค้า หรือฉากที่ต้องมีชื่อผู้พูด เพื่อวางแผนตอนถ่ายวิดีโอให้รองรับกราฟิก</p>
+  <h3 id="s3-3-2">3.3.2 วางแผนการใช้สื่อวิดีโอได้ตรงตามสตอรี่บอร์ด <small style="color:var(--muted)">(PC ของ EoC 51304.01)</small></h3>
+  <ul>
+    <li>เว้น <b>พื้นที่ว่างในเฟรม</b> สำหรับวางข้อความ (เช่น จัดสินค้าไว้ด้านขวาตามกฎสามส่วน เหลือฝั่งซ้ายให้ข้อความ)</li>
+    <li>ช็อตที่มีกราฟิกซ้อน ควรเป็น <b>ภาพนิ่งบนขาตั้ง</b> หรือเคลื่อนกล้องช้า ๆ</li>
+    <li>ฉากที่ต้องเปลี่ยนพื้นหลัง วางแผนถ่ายกับ <b>ฉากเขียว (Green Screen)</b></li>
+  </ul>
+
+  <h3 id="s3-4">3.4 ถ่ายทำวิดีโอ <small style="color:var(--muted)">(UoC 51304 · EoC 51304.02)</small></h3>
+  <h3 id="s3-4-1">3.4.1 วางแผนการถ่ายทำวิดีโอ <small style="color:var(--muted)">(PC ของ EoC 51304.02)</small></h3>
+  <p>ระบุในตารางถ่ายทำว่าช็อตใดจะมีกราฟิกซ้อน ตำแหน่งที่เว้นไว้ และความยาวขั้นต่ำของช็อต (ต้องยาวกว่าความยาวของ Motion Graphic) — ทบทวนการวางแผนถ่ายทำได้ใน<a href="unit-4.html">หน่วยที่ 4</a></p>
+  <h3 id="s3-4-2">3.4.2 ถ่ายภาพวิดีโอ <small style="color:var(--muted)">(PC ของ EoC 51304.02)</small></h3>
+  <div class="callout tip"><div class="ct">🟩 การถ่ายกับฉากเขียว (Green Screen)</div><ul style="margin:0"><li>ใช้ผ้าเขียว/กระดาษเขียวที่เรียบ ไม่มีรอยยับ</li><li>จัดไฟส่องฉากเขียวให้สว่างสม่ำเสมอ <b>แยกจากไฟที่ส่องคน</b> และให้คนยืนห่างฉาก 1–2 เมตร (ลดเงาและแสงเขียวสะท้อน)</li><li>ห้ามสวมเสื้อผ้าสีเขียว</li><li>ตอนตัดต่อใช้ <b>Chroma Key</b> ลบสีเขียว (หลักการเดียวกับห้องทดลองไดคัทใน<a href="unit-2.html">หน่วยที่ 2</a>)</li></ul></div>
+
+  <h2 id="lab">ใบงานที่ 5: คลิป Motion Graphic และกราฟิกหัวเรื่อง</h2>
+  <div class="lab">
+    <h4>🧩 คำสั่ง</h4>
+    <ol>
+      <li>จัดทำรายการองค์ประกอบเคลื่อนไหวจาก Story Board พร้อมแผน Keyframe (ตารางเวลา/คุณสมบัติ/ค่า) อย่างน้อย 3 ชิ้น</li>
+      <li>สร้างกราฟิกแยกเลเยอร์เป็น PNG โปร่งใส (ใช้ภาพจากใบงานที่ 2)</li>
+      <li>ทำ Motion Graphic อย่างน้อย 3 ชิ้น: <b>Title</b> ชื่อแบรนด์, <b>Lower Third</b> ชื่อผู้พูด และ <b>Logo Reveal</b> ตอนจบ — ใช้คุณสมบัติอย่างน้อย 3 ใน 4 (ตำแหน่ง ขนาด การหมุน ความทึบ)</li>
+      <li>ปรับความเร็วด้วย Easing/Graph อย่างเหมาะสม (เข้า = Ease Out, ออก = Ease In)</li>
+      <li>ส่งออกแบบโปร่งใส (หรือพื้นเขียว) และทดลองซ้อนบนฟุตเทจจริงจากใบงานที่ 4</li>
+    </ol>
+    <h4>📊 เกณฑ์การประเมิน (20 คะแนน)</h4>
+    <div class="table-wrap rubric"><table>
+      <tr><th>รายการ</th><th class="c">4</th><th class="c">3</th><th class="c">2</th><th class="c">1</th></tr>
+      <tr><td>การวางแผนภาพเคลื่อนไหว (EoC 51302.01)</td><td>แผน Keyframe ครบ ตรง Story Board</td><td>ขาดรายละเอียด</td><td>ไม่ตรง Story Board</td><td>ไม่มี</td></tr>
+      <tr><td>การเตรียมกราฟิกแยกเลเยอร์ (EoC 51302.02)</td><td>แยกครบ โปร่งใส ตั้งชื่อดี</td><td>แยกไม่ครบ</td><td>ไม่โปร่งใส</td><td>ไม่แยก</td></tr>
+      <tr><td>การควบคุม Keyframe (EoC 51302.03)</td><td>ครบ 3 ชิ้น ใช้ ≥ 3 คุณสมบัติ</td><td>2 ชิ้น</td><td>ใช้คุณสมบัติเดียว</td><td>ไม่เคลื่อนไหว</td></tr>
+      <tr><td>ความราบรื่นและ Easing</td><td>ลื่นไหล เป็นธรรมชาติ</td><td>กระตุกเล็กน้อย</td><td>Linear ทั้งหมด</td><td>กระตุกมาก</td></tr>
+      <tr><td>การส่งออกและนำส่ง (EoC 51302.04)</td><td>ไฟล์ถูกประเภท ซ้อนบนฟุตเทจได้ดี</td><td>มีขอบเล็กน้อย</td><td>ผิดประเภท</td><td>ไม่ส่ง</td></tr>
+    </table></div>
+  </div>
+
+  <h2 id="quiz">แบบทดสอบท้ายหน่วยที่ 5</h2>
+  <div class="quiz">
+    <div class="q" data-a="3"><p>Keyframe คืออะไร</p><ol class="opts"><li>เฟรมแรกของวิดีโอเท่านั้น</li><li>ไฟล์ภาพปกคลิป</li><li>จุดบนเส้นเวลาที่กำหนดค่าของวัตถุไว้ แล้วโปรแกรมคำนวณช่วงระหว่างกลางให้</li><li>ปุ่มเล่นวิดีโอ</li></ol><div class="explain">โปรแกรมสร้างเฟรมระหว่าง Keyframe ให้อัตโนมัติ (Interpolation)</div></div>
+    <div class="q" data-a="1"><p>ต้องการให้ข้อความค่อย ๆ ปรากฏขึ้น ควรตั้ง Keyframe ที่คุณสมบัติใด</p><ol class="opts"><li>Opacity จาก 0% เป็น 100%</li><li>Rotation จาก 0° เป็น 360°</li><li>Scale จาก 100% เป็น 100%</li><li>Position ไม่เปลี่ยน</li></ol><div class="explain">การเปลี่ยนความทึบทำให้เกิด Fade In</div></div>
+    <div class="q" data-a="4"><p>ทำไมจึงต้องแยกองค์ประกอบกราฟิกคนละเลเยอร์ก่อนทำ Motion Graphic</p><ol class="opts"><li>ทำให้ไฟล์เล็กลง</li><li>เพื่อให้สีสดขึ้น</li><li>เพราะโปรแกรมบังคับ</li><li>เพื่อให้แต่ละส่วนเคลื่อนไหวได้อิสระ</li></ol><div class="explain">ส่วนที่อยู่เลเยอร์เดียวกันจะเคลื่อนไหวไปพร้อมกันทั้งหมด</div></div>
+    <div class="q" data-a="2"><p>วัตถุจะหมุนและย่อขยายรอบจุดใด</p><ol class="opts"><li>มุมซ้ายบนของจอเสมอ</li><li>จุดหมุน (Anchor Point)</li><li>Keyframe แรก</li><li>กึ่งกลางของวิดีโอเสมอ</li></ol><div class="explain">ตำแหน่ง Anchor Point มีผลต่อการหมุนและย่อขยาย</div></div>
+    <div class="q" data-a="3"><p>การเคลื่อนไหวแบบ Linear (ความเร็วคงที่) ให้ความรู้สึกอย่างไร</p><ol class="opts"><li>เด้ง สนุกสนาน</li><li>นุ่มนวลเป็นธรรมชาติที่สุด</li><li>แข็งทื่อเหมือนหุ่นยนต์</li><li>เร็วกว่าแบบอื่น</li></ol><div class="explain">ในโลกจริงวัตถุจะเร่งและชะลอความเร็วเสมอ</div></div>
+    <div class="q" data-a="1"><p>ข้อความที่เคลื่อน "เข้า" มาในจอ ควรใช้ Easing แบบใด</p><ol class="opts"><li>Ease Out (จบช้า)</li><li>Ease In (เริ่มช้า)</li><li>Linear</li><li>ไม่ต้องใช้ Easing</li></ol><div class="explain">พุ่งเข้ามาแล้วค่อย ๆ หยุด ดูเป็นธรรมชาติ</div></div>
+    <div class="q" data-a="4"><p>ใน Graph Editor เส้นกราฟช่วงที่ชันมากหมายความว่าอย่างไร</p><ol class="opts"><li>วัตถุหยุดนิ่ง</li><li>วัตถุโปร่งใส</li><li>วัตถุหายไป</li><li>วัตถุเคลื่อนที่เร็ว</li></ol><div class="explain">ค่าเปลี่ยนมากในเวลาสั้น = เคลื่อนที่เร็ว</div></div>
+    <div class="q" data-a="2"><p>ต้องการส่งไฟล์ Motion Graphic ที่มีพื้นหลังโปร่งใสให้เพื่อนนำไปซ้อนในโปรแกรมตัดต่อ ควรใช้รูปแบบใด</p><ol class="opts"><li>MP4 (H.264) ธรรมดา</li><li>MOV (ProRes 4444) หรือ PNG Sequence</li><li>JPG</li><li>MP3</li></ol><div class="explain">รูปแบบเหล่านี้เก็บ Alpha Channel ได้ ส่วน MP4 H.264 ไม่ได้</div></div>
+    <div class="q" data-a="3"><p>ทำไมควรตั้งอัตราเฟรมของ Motion Graphic ให้เท่ากับวิดีโอหลัก</p><ol class="opts"><li>เพื่อให้ไฟล์เล็กลง</li><li>เพื่อให้สีตรงกัน</li><li>ป้องกันการเคลื่อนไหวกระตุกเมื่อนำไปรวม</li><li>เป็นข้อบังคับลิขสิทธิ์</li></ol><div class="explain">อัตราเฟรมไม่ตรงกันทำให้เฟรมซ้ำหรือหายไป</div></div>
+    <div class="q" data-a="1"><p>ข้อใดเป็นข้อควรปฏิบัติในการถ่ายทำกับฉากเขียว</p><ol class="opts"><li>จัดไฟส่องฉากเขียวให้สม่ำเสมอและให้คนยืนห่างฉาก</li><li>ให้ผู้แสดงสวมเสื้อสีเขียว</li><li>ใช้ผ้าเขียวที่มีรอยยับเยอะ</li><li>ให้คนยืนชิดฉากที่สุด</li></ol><div class="explain">ลดเงาและแสงสีเขียวสะท้อนบนตัวคน ทำให้ลบพื้นหลังได้สะอาด</div></div>
+  </div>
+  <nav class="pager"><a href="unit-4.html"><small>← ก่อนหน้า</small>หน่วยที่ 4 ถ่ายทำวิดีโอ</a><a class="next" href="unit-6.html"><small>ถัดไป →</small>หน่วยที่ 6 ตัดต่อและเทคนิคพิเศษ</a></nav>
+</main>
+</div>
+<script src="../../assets/js/engine.js"></script>
+<script src="../../assets/js/viz-media-a.js"></script>
+<script src="../../assets/js/viz-media-b.js"></script>
+<script src="../../assets/js/site.js"></script>
+</body>
+</html>

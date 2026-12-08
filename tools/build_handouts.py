@@ -39,6 +39,18 @@ COURSES = {
             6: "ทดสอบและประเมินผลเพื่อเปิดใช้งานจริง",
         },
     },
+    "21910-2015": {
+        "name": "21910-2015 โปรแกรมมัลติมีเดีย",
+        "units": {
+            1: "ออกแบบ Story Board",
+            2: "ภาพนิ่งและภาพกราฟิก",
+            3: "บันทึกและตัดต่อผสมไฟล์เสียง",
+            4: "ถ่ายทำวิดีโอ",
+            5: "Motion Graphic",
+            6: "ตัดต่อและใส่เทคนิคพิเศษ",
+            7: "ตรวจสอบ เผยแพร่ และนำเสนอ",
+        },
+    },
 }
 BROWSERS = [
     r"C:\Program Files\Google\Chrome\Application\chrome.exe",
@@ -71,6 +83,13 @@ VIZ_SETUP = {
     "crud": {"clicks": ["ดูข้อมูลทั้งหมด"], "frac": None},
     "sqli": {"clicks": ["admin' --"], "frac": None},
     **{k: {"clicks": [], "frac": None} for k in ["playground", "steps", "boxmodel", "xss", "regex", "jwt", "unittest", "golive"]},
+    # วิชาโปรแกรมมัลติมีเดีย (ห้องทดลองแบบโต้ตอบ ไม่มีแถบขั้นตอน)
+    "light3": {"clicks": ["สูตรมาตรฐาน"], "frac": None},
+    "audiolab": {"clicks": ["ตัดเสียงฮัม", "ลดเสียงรบกวน", "ตัดช่วงเงียบ", "Compressor", "Normalize"], "frac": None},
+    "keyframe": {"clicks": ["เล่น"], "frac": None},
+    **{k: {"clicks": [], "frac": None} for k in [
+        "moodtone", "scripttimer", "shotsize", "storyboard", "exposure", "vecras", "layers", "imageadj", "cutout",
+        "mixer", "cameramove", "filename", "easing", "timeline", "typo", "srt", "exportcalc", "seo", "qacheck"]},
 }
 SKIP_VIZ = {"bench"}  # ต้องวัดเวลาจริงบนเครื่อง จึงแสดงเป็นข้อความแนะนำแทน
 

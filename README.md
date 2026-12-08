@@ -11,6 +11,7 @@ courses/21900-1002/              วิชาโครงสร้างข้�
   unit-0.html                    ปูพื้นฐาน Python สำหรับผู้ที่ยังไม่เคยเขียนโปรแกรม
   unit-1.html … unit-4.html      เนื้อหาหน่วยที่ 1–4 + ใบงาน + แบบทดสอบ
 courses/21901-2003/              วิชาการพัฒนาเว็บแอปพลิเคชัน (PHP + MySQL) หน่วย 0–6
+courses/21910-2015/              วิชาโปรแกรมมัลติมีเดีย (Canva/Photopea/Audacity/CapCut + สมาร์ตโฟน) หน่วย 1–7
   docs/                          เอกสารประกอบการเรียน PDF (หน่วยละไฟล์ + รวมเล่ม)
 tools/build_handouts.py          สคริปต์สร้างเอกสาร PDF จากหน้าเว็บ
 assets/css/style.css             สไตล์ทั้งหมด (รองรับธีมมืด/สว่าง)
@@ -24,6 +25,9 @@ assets/js/web-langs.js           ไฮไลต์และแปลโค้�
 assets/js/viz-web.js             วิชาเว็บ: playground, steps, clientserver, phptrace, boxmodel
 assets/js/viz-web-data.js        วิชาเว็บ: formsubmit, upload, xss, regex, sql, crud, sqli
 assets/js/viz-web-state.js       วิชาเว็บ: cookie, session, jwt, unittest, golive
+assets/js/viz-media-a.js         วิชามัลติมีเดีย (DSA.media helpers): moodtone, scripttimer, shotsize, storyboard, exposure, light3, vecras, layers, imageadj, cutout, audiolab, mixer
+assets/js/viz-media-b.js         วิชามัลติมีเดีย (โหลดหลัง media-a): cameramove, filename, easing, keyframe, timeline, typo, srt, exportcalc, seo, qacheck
+assets/css/media.css             สไตล์ของห้องทดลองมัลติมีเดีย (ลิงก์ต่อจาก style.css เฉพาะหน้าวิชานี้)
 assets/vendor/sqljs/             SQLite ในเบราว์เซอร์ (ใช้กับห้องทดลอง SQL ทำงานได้แม้ไม่มีอินเทอร์เน็ต)
 assets/js/site.js                สารบัญอัตโนมัติ แบบทดสอบ ปุ่มคัดลอกโค้ด ธีม
 ```
