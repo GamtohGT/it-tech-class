@@ -38,11 +38,12 @@
     const course = m ? decodeURIComponent(m[1]) : '';
     const unitId = m ? 'unit-' + m[2] : location.pathname.split('/').pop().replace('.html', '');
     const unitTitle = ((document.querySelector('.hero h1') || document.querySelector('h1') || {}).textContent || document.title).trim();
-    const KEY = 'itc-quiz:' + course + '/' + unitId;
-    let saved = null;
-    try { saved = JSON.parse(store.get(KEY)); } catch (e) { saved = null; }
+    // ล็อก "ครั้งเดียวต่อนักเรียน" (ชั้นเรียน + เลขที่) เพื่อให้ห้องคอมพิวเตอร์ที่ใช้เครื่องร่วมกันทำได้ทุกคน
+    const BASE = 'itc-quiz:' + course + '/' + unitId;
+    const sKey = (no, cls) => BASE + ':' + String(cls).replace(/\s+/g, '').toLowerCase() + '#' + (parseInt(no, 10) || no);
+    let KEY = BASE;
     let who = {};
-    try { who = JSON.parse(store.get('itc-student')) || {}; } catch (e) { who = {}; }
+    try { who = JSON.parse(sessionStorage.getItem('itc-student')) || {}; } catch (e) { who = {}; }
 
     // ----- ฟอร์มข้อมูลผู้ทำแบบทดสอบ -----
     const idBox = el('div', 'quiz-id no-print');
@@ -54,7 +55,7 @@
       </div>
       <p class="quiz-err" role="alert"></p>
       <button type="button" class="btn primary quiz-start">▶ เริ่มทำแบบทดสอบ</button>
-      <p class="quiz-note">⚠️ ทำแบบทดสอบได้ <b>ครั้งเดียว</b> เมื่อกดส่งคำตอบแล้วจะแก้ไขหรือทำใหม่ไม่ได้ ผลคะแนนจะส่งถึงอาจารย์โดยอัตโนมัติ</p>`;
+      <p class="quiz-note">⚠️ นักเรียนแต่ละคนทำแบบทดสอบได้ <b>ครั้งเดียว</b> เมื่อกดส่งคำตอบแล้วจะแก้ไขหรือทำใหม่ไม่ได้ ผลคะแนนจะส่งถึงอาจารย์โดยอัตโนมัติ</p>`;
     quiz.prepend(idBox);
     const inp = n => idBox.querySelector(`[name=${n}]`);
     inp('name').value = who.name || ''; inp('no').value = who.no || ''; inp('cls').value = who.cls || '';
@@ -133,7 +134,19 @@
       if (bad.length) { err.textContent = 'กรุณากรอก ' + bad.join(', '); return; }
       err.textContent = '';
       who = { name, no, cls };
-      store.set('itc-student', JSON.stringify(who));
+      try { sessionStorage.setItem('itc-student', JSON.stringify(who)); } catch (e) { /* ignore */ }
+      KEY = sKey(no, cls);
+      let saved = null;
+      try { saved = JSON.parse(store.get(KEY)); } catch (e) { saved = null; }
+      if (!saved) {   // ผลที่บันทึกแบบเดิม (หนึ่งผลต่อเครื่อง)
+        try { const old = JSON.parse(store.get(BASE)); if (old && sKey(old.no, old.cls) === KEY) saved = old; } catch (e) { /* ignore */ }
+      }
+      if (saved && Array.isArray(saved.answers)) {   // คนนี้เคยส่งแล้ว: แสดงผลเดิม ห้ามทำซ้ำ
+        store.set(KEY, JSON.stringify(saved));
+        showResult(saved);
+        deliver(saved);
+        return;
+      }
       idBox.querySelectorAll('input').forEach(i => { i.disabled = true; });
       idBox.querySelector('.quiz-start').remove();
       quiz.classList.remove('locked');
@@ -155,13 +168,17 @@
       deliver(rec);
     });
 
-    if (saved && Array.isArray(saved.answers)) {   // เคยส่งแล้ว: แสดงผลเดิม ห้ามทำซ้ำ
-      showResult(saved);
-      deliver(saved);
-    } else {
-      quiz.classList.add('locked');
-      update();
-    }
+    quiz.classList.add('locked');
+    update();
+    // ส่งผลที่ค้างอยู่ (เช่น อินเทอร์เน็ตหลุดตอนส่ง) ของทุกคนที่เคยทำหน่วยนี้ในเครื่องนี้
+    try {
+      Object.keys(localStorage).filter(k => k === BASE || k.indexOf(BASE + ':') === 0).forEach(k => {
+        const r = JSON.parse(localStorage.getItem(k));
+        if (r && Array.isArray(r.answers) && !r.sent) {
+          sendQuiz(r).then(() => { r.sent = true; localStorage.setItem(k, JSON.stringify(r)); }).catch(() => { /* ลองใหม่ครั้งหน้า */ });
+        }
+      });
+    } catch (e) { /* ignore */ }
   }
 
   document.addEventListener('DOMContentLoaded', () => {

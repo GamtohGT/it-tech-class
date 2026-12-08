@@ -7,3 +7,9 @@ Thumbs.db
 desktop.ini
 .DS_Store
 *.log
+
+# เว็บฉบับเข้ารหัส (ที่เก็บแยก) และรหัสครู — ห้ามขึ้น GitHub
+_site/
+tools/codes.json
+teacher-codes.html
+Ex.html

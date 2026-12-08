@@ -683,3 +683,24 @@ tr.row-new td { background: var(--ok-soft); } tr.row-upd td { background: var(--
 
 textarea.code-src { display: none; }
 .bm-b > .bm-tag { left: auto; right: 4px; }
+
+/* ---------- Lock screen (lock.js) ---------- */
+.lock-wrap { min-height: calc(100vh - 64px); display: grid; place-items: center; padding: 24px 16px; }
+.lock-card { width: 100%; max-width: 440px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 28px 26px; text-align: center; }
+.lock-card .lock-ic { font-size: 2.6rem; line-height: 1; }
+.lock-card .kicker { color: var(--muted); font-size: .85rem; margin-top: 10px; }
+.lock-card h1 { font-size: 1.5rem; margin: 4px 0 6px; }
+.lock-card form { display: grid; gap: 12px; text-align: left; margin-top: 16px; }
+.lock-card label { display: grid; gap: 4px; font-weight: 600; font-size: .92rem; }
+.lock-card input:not([type=checkbox]) { font: inherit; font-size: 1.15rem; letter-spacing: 2px; text-transform: uppercase; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); color: var(--text); }
+.lock-card input::placeholder { letter-spacing: 0; text-transform: none; font-size: .9rem; }
+.lock-card .lock-remember { display: flex; gap: 8px; align-items: flex-start; font-weight: 400; font-size: .88rem; }
+.lock-card .lock-remember small { display: block; color: var(--muted); font-size: .8rem; }
+.lock-card .lock-remember input { margin-top: 4px; }
+.lock-card .btn { justify-content: center; padding: 10px; font-size: 1.05rem; }
+.lock-err { color: var(--bad); font-weight: 600; margin: 0; }
+.lock-err:empty { display: none; }
+.lock-spin { display: none; margin-top: 16px; color: var(--muted); }
+.lock-card.busy form { display: none; }
+.lock-card.busy .lock-spin { display: block; }
+.lock-badge { margin-left: 6px; font-size: .85em; opacity: .75; }
