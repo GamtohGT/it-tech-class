@@ -20,7 +20,7 @@
      ตั้งค่าการส่งคะแนนแบบทดสอบ
      ใส่ URL ของ Google Apps Script Web App (ดูวิธีใน tools/quiz-to-sheet.gs)
      --------------------------------------------------------- */
-  const QUIZ_ENDPOINT = '';
+  const QUIZ_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxM7Sz5sexMJo70ZSOxxbr-gv7TIV2JL_58DnZaqFdRg_lBGUq9P4Uuqjfnom1u8fFhkg/exec';
 
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
