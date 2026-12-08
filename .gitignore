@@ -1,0 +1,9 @@
+# ไฟล์ที่ไม่ต้องขึ้นเว็บไซต์
+__pycache__/
+*.pyc
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store
+*.log

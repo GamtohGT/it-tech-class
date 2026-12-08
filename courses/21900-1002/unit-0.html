@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>หน่วยที่ 0 พื้นฐาน Python</title>
+<meta name="description" content="หน่วยที่ 0 ปูพื้นฐานภาษา Python ที่จำเป็นสำหรับวิชาโครงสร้างข้อมูลและอัลกอริทึม สำหรับนักเรียนที่ยังไม่เคยเขียนโปรแกรม">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<style>
+  details.sol { margin-top: 10px; }
+  details.sol summary { cursor: pointer; font-weight: 600; color: var(--primary); }
+  .ex-list > li { margin: 14px 0; }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="btn-menu" aria-label="เปิดสารบัญ">☰</button>
+  <a class="brand" href="../../index.html"><span class="brand-logo">IT</span><span>IT Tech Class</span></a>
+  <nav class="crumbs">› <a href="index.html">21900-1002</a> › <span>หน่วยที่ 0</span></nav>
+  <div class="top-actions">
+    <button class="icon-btn hide-sm" id="btn-present" title="โหมดนำเสนอ (ซ่อนสารบัญ)">🖥️ นำเสนอ</button>
+    <button class="icon-btn" id="btn-font" title="ปรับขนาดตัวอักษร">A±</button>
+    <button class="icon-btn" id="btn-theme" title="สลับธีมมืด/สว่าง">🌙</button>
+  </div>
+</header>
+
+<div class="layout">
+<aside class="toc">
+  <h4>หน่วยที่ 0</h4>
+  <nav id="toc-list"></nav>
+  <div class="unit-nav">
+    <h4>หน่วยอื่น</h4>
+    <a href="unit-1.html">หน่วยที่ 1 เชิงเส้น</a>
+    <a href="unit-2.html">หน่วยที่ 2 ไม่เชิงเส้น</a>
+    <a href="unit-3.html">หน่วยที่ 3 จัดเรียงและค้นหา</a>
+    <a href="unit-4.html">หน่วยที่ 4 โปรแกรมประยุกต์</a>
+  </div>
+</aside>
+
+<main class="content">
+  <section class="hero">
+    <div class="kicker">หน่วยที่ 0 · ปูพื้นฐานก่อนเรียน · 21900-1002</div>
+    <h1>พื้นฐานภาษา Python สำหรับโครงสร้างข้อมูล</h1>
+    <p>สำหรับนักเรียนที่ยังไม่เคยเขียนโปรแกรมมาก่อน — เรียนเฉพาะคำสั่งที่ต้องใช้จริงในวิชานี้ โดยดูการทำงานของโปรแกรม "ทีละบรรทัด" ผ่านแอนิเมชัน</p>
+    <div class="chips"><span class="chip">ตัวแปร</span><span class="chip">if / else</span><span class="chip">while / for</span><span class="chip">list</span><span class="chip">function</span><span class="chip">class</span></div>
+    <a class="dl-btn" href="docs/21900-1002-unit-0.pdf" download="เอกสารประกอบการเรียน-หน่วยที่0.pdf">📄 ดาวน์โหลดเอกสารประกอบการเรียน (PDF)</a>
+  </section>
+
+  <div class="unit-box">
+    <div class="card"><h4>🎯 เมื่อเรียนจบหน่วยนี้ นักเรียนจะสามารถ</h4><ol>
+      <li>เขียนและรันโปรแกรม Python อย่างง่ายได้</li>
+      <li>ใช้ตัวแปร ชนิดข้อมูล และตัวดำเนินการได้ถูกต้อง</li>
+      <li>เขียนคำสั่งตัดสินใจและวนซ้ำได้</li>
+      <li>ใช้ลิสต์ ฟังก์ชัน และคลาสเบื้องต้นได้</li>
+      <li>อ่านโค้ดในหน่วยที่ 1–4 และอ่านข้อความแจ้งข้อผิดพลาดเบื้องต้นได้</li>
+    </ol></div>
+    <div class="card"><h4>🇹🇭 ตัวช่วยอ่านโค้ด</h4>
+      <p style="margin:0">ทุกบล็อกโค้ดและแอนิเมชันในเว็บนี้มีปุ่ม <b>"🇹🇭 แปลเป็นภาษาไทย"</b> กดเพื่อดูความหมายของแต่ละบรรทัดเป็นภาษาไทยได้ทันที และในแอนิเมชันจะมีกล่อง <b>"📖 บรรทัดนี้หมายถึง"</b> อธิบายบรรทัดที่กำลังทำงานอยู่เสมอ</p>
+      <p class="meta" style="margin-top:8px">ลองกดปุ่มแปลที่บล็อกโค้ดด้านล่างดูได้เลย</p>
+    </div>
+  </div>
+
+  <!-- ===================================================== -->
+  <h2 id="s1">1. เริ่มต้นกับ Python</h2>
+  <p><b>Python</b> เป็นภาษาโปรแกรมที่อ่านง่ายคล้ายภาษาอังกฤษ นิยมใช้มากที่สุดภาษาหนึ่งของโลก ทั้งในงานเว็บไซต์ ปัญญาประดิษฐ์ (AI) และวิเคราะห์ข้อมูล จึงเหมาะสำหรับผู้เริ่มต้น</p>
+  <h3 id="s1-1">1.1 เครื่องมือสำหรับเขียนโปรแกรม</h3>
+  <div class="table-wrap"><table>
+    <tr><th>เครื่องมือ</th><th>เหมาะกับ</th><th>วิธีใช้</th></tr>
+    <tr><td><b>Google Colab</b></td><td>ไม่ต้องติดตั้ง ใช้ได้ทั้งคอมพิวเตอร์และแท็บเล็ต</td><td>เข้า colab.research.google.com → New notebook → พิมพ์โค้ด → กด ▶</td></tr>
+    <tr><td><b>Thonny</b></td><td>ผู้เริ่มต้น มีโหมดดูตัวแปรทีละขั้น</td><td>ติดตั้งจาก thonny.org → พิมพ์โค้ด → กด Run (F5)</td></tr>
+    <tr><td><b>VS Code</b></td><td>ใช้ทำงานจริงและใช้ Debugger ในหน่วยที่ 1</td><td>ติดตั้ง Python + VS Code + ส่วนขยาย Python</td></tr>
+  </table></div>
+  <h3 id="s1-2">1.2 โปรแกรมแรก</h3>
+<pre class="code" data-lang="python"><code># บรรทัดที่ขึ้นต้นด้วย # คือคอมเมนต์ (คำอธิบาย) คอมพิวเตอร์จะไม่ทำงาน
+print("สวัสดีชาวโลก")
+print("ผมชื่อ", "ก้อง")
+print(5 + 3)</code></pre>
+  <p>ผลลัพธ์: <code>สวัสดีชาวโลก</code>, <code>ผมชื่อ ก้อง</code>, <code>8</code></p>
+  <div class="callout warn"><div class="ct">⚠️ กฎสำคัญของ Python: การย่อหน้า (Indentation)</div>
+    <p>Python ใช้ <b>การย่อหน้า (เว้น 4 ช่อง)</b> บอกว่าคำสั่งใดอยู่ "ข้างใน" if, while, for, def หรือ class — ถ้าย่อหน้าผิดโปรแกรมจะทำงานผิดหรือเกิด <code>IndentationError</code> และบรรทัดก่อนย่อหน้าต้องจบด้วยเครื่องหมาย <code>:</code> เสมอ</p>
+  </div>
+
+  <!-- ===================================================== -->
+  <h2 id="s2">2. ตัวแปรและชนิดข้อมูล</h2>
+  <p><b>ตัวแปร (Variable)</b> เปรียบเหมือน <b>กล่องที่มีชื่อติดไว้</b> ใช้เก็บข้อมูลเพื่อนำไปใช้ภายหลัง สร้างตัวแปรด้วยเครื่องหมาย <code>=</code> ซึ่งหมายถึง <b>"นำค่าทางขวาไปใส่กล่องทางซ้าย"</b> (ไม่ใช่ "เท่ากับ" แบบคณิตศาสตร์)</p>
+  <div data-viz="pytrace" data-ex="vars"></div>
+  <div class="table-wrap"><table>
+    <tr><th>ชนิดข้อมูล</th><th>ชื่อใน Python</th><th>ตัวอย่าง</th></tr>
+    <tr><td>จำนวนเต็ม</td><td><code>int</code></td><td><code>16</code>, <code>-5</code>, <code>0</code></td></tr>
+    <tr><td>ทศนิยม</td><td><code>float</code></td><td><code>1.72</code>, <code>3.14</code></td></tr>
+    <tr><td>ข้อความ</td><td><code>str</code></td><td><code>"สมชาย"</code>, <code>'IT'</code></td></tr>
+    <tr><td>ค่าความจริง</td><td><code>bool</code></td><td><code>True</code>, <code>False</code></td></tr>
+    <tr><td>ไม่มีค่า</td><td><code>None</code></td><td><code>None</code> (ใช้บ่อยมากในลิงก์ลิสต์ หมายถึง "ไม่ชี้ไปที่ใด")</td></tr>
+  </table></div>
+  <div class="callout key"><div class="ct">📛 กฎการตั้งชื่อตัวแปร</div><ul style="margin:0"><li>ใช้ตัวอักษรภาษาอังกฤษ ตัวเลข และ <code>_</code> ได้ แต่ <b>ห้ามขึ้นต้นด้วยตัวเลข</b> และห้ามเว้นวรรค (ใช้ <code>student_name</code>)</li><li>ตัวพิมพ์ใหญ่-เล็กต่างกัน: <code>Age</code> กับ <code>age</code> คือคนละตัว</li><li>ห้ามใช้คำสงวน เช่น <code>if</code>, <code>for</code>, <code>class</code></li><li>ตั้งชื่อให้สื่อความหมาย เช่น <code>total</code> ดีกว่า <code>x</code></li></ul></div>
+  <h3 id="s2-1">2.1 ตัวดำเนินการ</h3>
+  <div class="two-col">
+    <div class="table-wrap" style="margin:0"><table>
+      <tr><th>คำนวณ</th><th>ความหมาย</th><th>ตัวอย่าง → ผล</th></tr>
+      <tr><td><code>+ - *</code></td><td>บวก ลบ คูณ</td><td><code>7 * 2</code> → 14</td></tr>
+      <tr><td><code>/</code></td><td>หาร (ได้ทศนิยม)</td><td><code>7 / 2</code> → 3.5</td></tr>
+      <tr><td><code>//</code></td><td>หารปัดเศษทิ้ง</td><td><code>7 // 2</code> → 3</td></tr>
+      <tr><td><code>%</code></td><td>หารเอาเศษ</td><td><code>7 % 2</code> → 1</td></tr>
+      <tr><td><code>**</code></td><td>ยกกำลัง</td><td><code>2 ** 3</code> → 8</td></tr>
+    </table></div>
+    <div class="table-wrap" style="margin:0"><table>
+      <tr><th>เปรียบเทียบ / ตรรกะ</th><th>ความหมาย</th></tr>
+      <tr><td><code>==</code> / <code>!=</code></td><td>เท่ากับ / ไม่เท่ากับ</td></tr>
+      <tr><td><code>&lt; &gt; &lt;= &gt;=</code></td><td>น้อยกว่า มากกว่า น้อยกว่าหรือเท่ากับ ...</td></tr>
+      <tr><td><code>and</code></td><td>และ (จริงทั้งคู่จึงจริง)</td></tr>
+      <tr><td><code>or</code></td><td>หรือ (จริงอย่างน้อยหนึ่ง)</td></tr>
+      <tr><td><code>not</code></td><td>ไม่ (กลับค่าความจริง)</td></tr>
+    </table></div>
+  </div>
+  <div class="callout tip"><div class="ct">💡 <code>//</code> และ <code>%</code> สำคัญในวิชานี้</div><p>เราจะใช้ <code>(low + high) // 2</code> หาตำแหน่งกึ่งกลางใน Binary Search และใช้ <code>(rear + 1) % MAX</code> ทำคิววงกลม รวมถึงใช้ <code>key % 7</code> เป็นฟังก์ชันแฮช</p></div>
+  <h3 id="s2-2">2.2 รับข้อมูลจากผู้ใช้</h3>
+<pre class="code" data-lang="python"><code>name = input("ชื่อของคุณ: ")          # input() ได้ข้อความ (str) เสมอ
+age = int(input("อายุ: "))            # แปลงเป็นจำนวนเต็มด้วย int()
+print("สวัสดี", name, "ปีหน้าคุณอายุ", age + 1)</code></pre>
+
+  <!-- ===================================================== -->
+  <h2 id="s3">3. การตัดสินใจด้วย if</h2>
+  <p>คำสั่ง <code>if</code> ใช้เลือกว่าจะทำคำสั่งใด ขึ้นอยู่กับว่า <b>เงื่อนไขเป็นจริงหรือเท็จ</b> ใช้ <code>elif</code> (else if) ตรวจเงื่อนไขถัดไป และ <code>else</code> สำหรับกรณีที่เหลือ — โปรแกรมจะเลือกทำ <b>เพียงทางเดียว</b> ทางแรกที่เงื่อนไขเป็นจริง</p>
+  <div data-viz="pytrace" data-ex="ifelse"></div>
+<pre class="code" data-lang="python"><code>top = -1
+MAX = 5
+if top == MAX - 1:
+    print("สแต็กเต็ม")
+elif top == -1:
+    print("สแต็กว่าง")       # ← บรรทัดนี้จะทำงาน
+else:
+    print("ยังเพิ่มข้อมูลได้")</code></pre>
+
+  <!-- ===================================================== -->
+  <h2 id="s4">4. การวนซ้ำ</h2>
+  <h3 id="s4-1">4.1 while — วนซ้ำตราบใดที่เงื่อนไขเป็นจริง</h3>
+  <p>ใช้เมื่อ <b>ไม่รู้แน่ชัดว่าต้องวนกี่รอบ</b> เช่น เดินในลิงก์ลิสต์ไปจนกว่าจะเจอ None หรือค้นหาไปจนกว่าจะพบ</p>
+  <div data-viz="pytrace" data-ex="while"></div>
+  <h3 id="s4-2">4.2 for — วนซ้ำตามจำนวนรอบหรือตามข้อมูล</h3>
+  <p>ใช้เมื่อ <b>รู้จำนวนรอบ</b> ใช้คู่กับ <code>range()</code> ซึ่งสร้างลำดับตัวเลข</p>
+  <div class="table-wrap"><table>
+    <tr><th>คำสั่ง</th><th>ตัวเลขที่ได้</th></tr>
+    <tr><td><code>range(5)</code></td><td>0, 1, 2, 3, 4 (เริ่มที่ 0 ไม่รวม 5)</td></tr>
+    <tr><td><code>range(1, 6)</code></td><td>1, 2, 3, 4, 5</td></tr>
+    <tr><td><code>range(0, 10, 2)</code></td><td>0, 2, 4, 6, 8 (เพิ่มทีละ 2)</td></tr>
+    <tr><td><code>range(5, 0, -1)</code></td><td>5, 4, 3, 2, 1 (นับถอยหลัง)</td></tr>
+  </table></div>
+  <div data-viz="pytrace" data-ex="range"></div>
+  <div class="callout think"><div class="ct">🤔 ลองคิด</div><p>คำสั่ง <code>for i in range(n - 1, 0, -1):</code> เมื่อ n = 5 ตัวแปร i จะมีค่าอะไรบ้าง? (คำสั่งแบบนี้ใช้ในการเลื่อนข้อมูลในอาร์เรย์ หน่วยที่ 1)</p></div>
+
+  <!-- ===================================================== -->
+  <h2 id="s5">5. ลิสต์ (List)</h2>
+  <p><b>ลิสต์</b> ใช้เก็บข้อมูลหลายตัวไว้ในตัวแปรเดียว เขียนในวงเล็บเหลี่ยม <code>[ ]</code> คั่นด้วยจุลภาค แต่ละช่องมีหมายเลขเรียกว่า <b>index ซึ่งเริ่มนับที่ 0</b> — ลิสต์คือพื้นฐานของ <b>อาร์เรย์ สแต็ก และคิว</b> ในหน่วยที่ 1</p>
+  <div data-viz="pytrace" data-ex="list"></div>
+  <div class="table-wrap"><table>
+    <tr><th>คำสั่ง</th><th>ความหมาย</th></tr>
+    <tr><td><code>a[0]</code>, <code>a[-1]</code></td><td>ข้อมูลตัวแรก, ตัวสุดท้าย</td></tr>
+    <tr><td><code>a[i] = x</code></td><td>แก้ไขข้อมูลช่องที่ i</td></tr>
+    <tr><td><code>a.append(x)</code></td><td>เพิ่ม x ต่อท้าย</td></tr>
+    <tr><td><code>a.insert(i, x)</code></td><td>แทรก x ที่ตำแหน่ง i</td></tr>
+    <tr><td><code>a.pop()</code> / <code>a.pop(i)</code></td><td>นำตัวท้ายสุด / ตัวที่ i ออก และคืนค่านั้น</td></tr>
+    <tr><td><code>len(a)</code></td><td>จำนวนข้อมูล</td></tr>
+    <tr><td><code>x in a</code></td><td>ตรวจว่ามี x ในลิสต์หรือไม่ (ได้ True/False)</td></tr>
+    <tr><td><code>[None] * 5</code></td><td>สร้างลิสต์ 5 ช่องที่ว่างทั้งหมด</td></tr>
+  </table></div>
+  <div data-viz="pytrace" data-ex="forlist"></div>
+  <div data-viz="pytrace" data-ex="stack"></div>
+
+  <!-- ===================================================== -->
+  <h2 id="s6">6. ฟังก์ชัน (Function)</h2>
+  <p><b>ฟังก์ชัน</b> คือ ชุดคำสั่งที่ตั้งชื่อไว้ เรียกใช้ซ้ำได้ เหมือน <b>สูตรอาหาร</b> ที่เขียนครั้งเดียวแต่ทำได้หลายครั้ง สร้างด้วย <code>def</code> รับค่าผ่าน <b>พารามิเตอร์</b> และส่งผลลัพธ์กลับด้วย <code>return</code> — ตัวแปรที่สร้างในฟังก์ชันจะใช้ได้เฉพาะในฟังก์ชันนั้น และหายไปเมื่อฟังก์ชันทำงานเสร็จ</p>
+  <div data-viz="pytrace" data-ex="func"></div>
+<pre class="code" data-lang="python"><code>def is_empty(stack):
+    return len(stack) == 0
+
+def find_max(numbers):
+    biggest = numbers[0]
+    for x in numbers:
+        if x &gt; biggest:
+            biggest = x
+    return biggest
+
+print(is_empty([]))              # True
+print(find_max([4, 9, 2, 7]))    # 9</code></pre>
+  <div class="callout key"><div class="ct">🌍 ตัวแปร global</div><p>ถ้าในฟังก์ชันต้องการ <b>แก้ไข</b> ตัวแปรของโปรแกรมหลัก (เช่น <code>top</code> ของสแต็ก) ต้องเขียน <code>global top</code> ไว้บรรทัดแรกของฟังก์ชัน ไม่อย่างนั้น Python จะสร้างตัวแปรใหม่ภายในฟังก์ชันแทน</p></div>
+
+  <!-- ===================================================== -->
+  <h2 id="s7">7. คลาสและวัตถุ (Class &amp; Object)</h2>
+  <p><b>คลาส</b> คือ <b>แม่แบบ</b> สำหรับสร้างวัตถุ ส่วน <b>วัตถุ (Object)</b> คือสิ่งที่สร้างจากแม่แบบนั้น วัตถุแต่ละตัวมีข้อมูลของตัวเอง (เรียกว่า attribute) เช่น โหนดของลิงก์ลิสต์มี <code>data</code> และ <code>next</code></p>
+  <ul>
+    <li><code>__init__</code> คือฟังก์ชันพิเศษที่ทำงานอัตโนมัติตอนสร้างวัตถุ ใช้กำหนดค่าเริ่มต้น</li>
+    <li><code>self</code> หมายถึง "วัตถุตัวนี้เอง" ใช้เข้าถึงข้อมูลของวัตถุ เช่น <code>self.data</code></li>
+    <li>ตัวแปรที่เก็บวัตถุจะเก็บ <b>ลูกศรชี้ (Reference)</b> ไปยังวัตถุ — นี่คือแนวคิดของ <b>พอยน์เตอร์</b> ที่ใช้ในลิงก์ลิสต์และต้นไม้</li>
+  </ul>
+  <div data-viz="pytrace" data-ex="class"></div>
+<pre class="code" data-lang="python"><code>class Student:
+    def __init__(self, sid, name):
+        self.sid = sid
+        self.name = name
+
+    def show(self):                      # ฟังก์ชันในคลาสเรียกว่า เมธอด (method)
+        print(self.sid, self.name)
+
+s1 = Student("66001", "สมชาย")
+s2 = Student("66002", "สมหญิง")
+s1.show()          # 66001 สมชาย
+print(s2.name)     # สมหญิง</code></pre>
+
+  <!-- ===================================================== -->
+  <h2 id="s8">8. อ่านข้อความแจ้งข้อผิดพลาด (Error)</h2>
+  <p>การเกิด Error เป็นเรื่องปกติของนักเขียนโปรแกรมทุกคน! ให้อ่าน <b>บรรทัดสุดท้าย</b> ของข้อความ ซึ่งบอกชนิดของข้อผิดพลาด และดูหมายเลขบรรทัด (line ...) ที่ผิด</p>
+  <div class="table-wrap"><table>
+    <tr><th>Error</th><th>สาเหตุที่พบบ่อย</th><th>ตัวอย่าง</th></tr>
+    <tr><td><code>SyntaxError</code></td><td>เขียนผิดไวยากรณ์ ลืม <code>:</code> หรือวงเล็บไม่ครบ</td><td><code>if x &gt; 5</code></td></tr>
+    <tr><td><code>IndentationError</code></td><td>ย่อหน้าไม่ถูกต้อง</td><td>ลืมย่อหน้าคำสั่งใน if</td></tr>
+    <tr><td><code>NameError</code></td><td>ใช้ตัวแปรที่ยังไม่ได้สร้าง หรือพิมพ์ชื่อผิด</td><td><code>print(totl)</code></td></tr>
+    <tr><td><code>TypeError</code></td><td>ใช้ชนิดข้อมูลผิด</td><td><code>"อายุ" + 16</code></td></tr>
+    <tr><td><code>IndexError</code></td><td>เข้าถึง index เกินขอบเขตของลิสต์</td><td><code>a = [1, 2]; a[5]</code></td></tr>
+    <tr><td><code>AttributeError: 'NoneType'</code></td><td>เรียก <code>.next</code> หรือ <code>.data</code> กับค่า None (พบบ่อยในลิงก์ลิสต์!)</td><td><code>cur = None; cur.next</code></td></tr>
+  </table></div>
+
+  <!-- ===================================================== -->
+  <h2 id="s9">9. สรุป: เทียบ Python กับภาษาไทย</h2>
+  <div class="table-wrap"><table>
+    <tr><th>Python</th><th>อ่านว่า</th></tr>
+    <tr><td><code>x = 5</code></td><td>นำ 5 ไปเก็บในตัวแปร x</td></tr>
+    <tr><td><code>if เงื่อนไข:</code></td><td>ถ้าเงื่อนไขเป็นจริง ให้ทำ...</td></tr>
+    <tr><td><code>while เงื่อนไข:</code></td><td>ทำซ้ำตราบใดที่เงื่อนไขเป็นจริง</td></tr>
+    <tr><td><code>for i in range(n):</code></td><td>ทำซ้ำ n รอบ โดยให้ i = 0, 1, ..., n-1</td></tr>
+    <tr><td><code>def ชื่อ(ค่า):</code></td><td>สร้างฟังก์ชัน</td></tr>
+    <tr><td><code>return x</code></td><td>ส่งค่า x กลับไปให้ผู้เรียก</td></tr>
+    <tr><td><code>class ชื่อ:</code></td><td>สร้างแม่แบบของวัตถุ</td></tr>
+    <tr><td><code>x is None</code></td><td>x ไม่มีค่า / ไม่ได้ชี้ไปที่ใด</td></tr>
+  </table></div>
+
+  <!-- ===================================================== -->
+  <h2 id="lab">แบบฝึกหัดเขียนโปรแกรม</h2>
+  <div class="lab">
+    <h4>✍️ ลองเขียนเองก่อน แล้วค่อยกดดูเฉลย</h4>
+    <ol class="ex-list">
+      <li>รับคะแนนสอบ 1 ค่า ถ้าได้ตั้งแต่ 50 ขึ้นไปให้แสดง "ผ่าน" ไม่อย่างนั้นแสดง "ไม่ผ่าน"
+        <details class="sol"><summary>ดูเฉลย</summary>
+<pre class="code" data-lang="python"><code>score = int(input("คะแนน: "))
+if score &gt;= 50:
+    print("ผ่าน")
+else:
+    print("ไม่ผ่าน")</code></pre></details></li>
+      <li>แสดงสูตรคูณแม่ 7 ตั้งแต่ 7 × 1 ถึง 7 × 12
+        <details class="sol"><summary>ดูเฉลย</summary>
+<pre class="code" data-lang="python"><code>for i in range(1, 13):
+    print(7, "x", i, "=", 7 * i)</code></pre></details></li>
+      <li>มีลิสต์ <code>nums = [12, 7, 25, 3, 18]</code> ให้นับว่ามีจำนวนที่มากกว่า 10 กี่ตัว
+        <details class="sol"><summary>ดูเฉลย</summary>
+<pre class="code" data-lang="python"><code>nums = [12, 7, 25, 3, 18]
+count = 0
+for x in nums:
+    if x &gt; 10:
+        count += 1
+print("มากกว่า 10 มี", count, "ตัว")</code></pre></details></li>
+      <li>เขียนฟังก์ชัน <code>search(a, target)</code> คืนค่า index ของ target ในลิสต์ a ถ้าไม่พบคืน -1 (นี่คือ Sequential Search ในหน่วยที่ 3!)
+        <details class="sol"><summary>ดูเฉลย</summary>
+<pre class="code" data-lang="python"><code>def search(a, target):
+    for i in range(len(a)):
+        if a[i] == target:
+            return i
+    return -1
+
+print(search([4, 8, 15, 16], 15))   # 2
+print(search([4, 8, 15, 16], 99))   # -1</code></pre></details></li>
+      <li>สร้างคลาส <code>Node</code> แล้วสร้างโหนด 3 ตัว (5, 10, 15) ต่อกันด้วย next จากนั้นใช้ while พิมพ์ข้อมูลทุกโหนด (นี่คือการท่องลิงก์ลิสต์ในหน่วยที่ 1!)
+        <details class="sol"><summary>ดูเฉลย</summary>
+<pre class="code" data-lang="python"><code>class Node:
+    def __init__(self, data):
+        self.data = data
+        self.next = None
+
+a = Node(5)
+b = Node(10)
+c = Node(15)
+a.next = b
+b.next = c
+
+cur = a
+while cur is not None:
+    print(cur.data)
+    cur = cur.next</code></pre></details></li>
+    </ol>
+  </div>
+
+  <!-- ===================================================== -->
+  <h2 id="quiz">แบบทดสอบท้ายหน่วยที่ 0</h2>
+  <div class="quiz">
+    <div class="q" data-a="2"><p>คำสั่ง <code>x = x + 1</code> หมายความว่าอย่างไร</p><ol class="opts"><li>x เท่ากับ x + 1 (เป็นไปไม่ได้)</li><li>นำค่า x บวก 1 แล้วเก็บกลับลงใน x</li><li>สร้างตัวแปรใหม่ชื่อ x + 1</li><li>เปรียบเทียบว่า x เท่ากับ x + 1 หรือไม่</li></ol>
+      <div class="explain"><code>=</code> คือการนำค่าด้านขวาไปใส่ตัวแปรด้านซ้าย จึงเป็นการเพิ่มค่า x ขึ้น 1</div></div>
+    <div class="q" data-a="3"><p><code>17 % 5</code> ได้ผลลัพธ์เท่าใด</p><ol class="opts"><li>3.4</li><li>3</li><li>2</li><li>85</li></ol>
+      <div class="explain">17 หาร 5 ได้ 3 เศษ 2 ตัวดำเนินการ % ให้ค่าเศษ</div></div>
+    <div class="q" data-a="1"><p>ข้อใดเป็นชนิดข้อมูล <code>str</code></p><ol class="opts"><li><code>"100"</code></li><li><code>100</code></li><li><code>1.0</code></li><li><code>True</code></li></ol>
+      <div class="explain">ข้อมูลที่อยู่ในเครื่องหมายคำพูดเป็นข้อความ (str) แม้จะดูเหมือนตัวเลข</div></div>
+    <div class="q" data-a="4"><p><code>range(2, 6)</code> สร้างตัวเลขใดบ้าง</p><ol class="opts"><li>2, 3, 4, 5, 6</li><li>0, 1, 2, 3, 4, 5</li><li>2, 4, 6</li><li>2, 3, 4, 5</li></ol>
+      <div class="explain">range เริ่มที่ค่าแรก และหยุดก่อนค่าที่สอง (ไม่รวม 6)</div></div>
+    <div class="q" data-a="2"><p><code>a = [10, 20, 30]</code> แล้ว <code>a[1]</code> มีค่าเท่าใด</p><ol class="opts"><li>10</li><li>20</li><li>30</li><li>เกิด Error</li></ol>
+      <div class="explain">index เริ่มที่ 0 ดังนั้น a[1] คือข้อมูลตัวที่สอง</div></div>
+    <div class="q" data-a="3"><p><code>a = [1, 2, 3]</code> หลังจาก <code>a.append(4)</code> และ <code>a.pop()</code> ลิสต์ a เป็นอย่างไร</p><ol class="opts"><li>[1, 2, 3, 4]</li><li>[2, 3, 4]</li><li>[1, 2, 3]</li><li>[1, 2]</li></ol>
+      <div class="explain">append เพิ่ม 4 ต่อท้าย แล้ว pop นำตัวท้ายสุด (4) ออก จึงเหลือ [1, 2, 3]</div></div>
+    <div class="q" data-a="1"><p>score = 65 ผลลัพธ์ของโค้ด <code>if score &gt;= 80: print("A")</code> <code>elif score &gt;= 60: print("B")</code> <code>else: print("C")</code> คือข้อใด</p><ol class="opts"><li>B</li><li>A</li><li>C</li><li>B และ C</li></ol>
+      <div class="explain">65 ไม่ถึง 80 แต่ ≥ 60 จึงแสดง B และไม่ตรวจเงื่อนไขที่เหลือ</div></div>
+    <div class="q" data-a="4"><p>คำสั่ง <code>return</code> ในฟังก์ชันมีหน้าที่อะไร</p><ol class="opts"><li>แสดงผลออกทางหน้าจอ</li><li>วนซ้ำฟังก์ชัน</li><li>สร้างตัวแปรใหม่</li><li>ส่งค่ากลับไปยังจุดที่เรียกฟังก์ชัน</li></ol>
+      <div class="explain">return ส่งผลลัพธ์กลับและจบการทำงานของฟังก์ชัน ส่วน print แค่แสดงผล</div></div>
+    <div class="q" data-a="2"><p>ในคลาส คำว่า <code>self</code> หมายถึงอะไร</p><ol class="opts"><li>ชื่อของคลาส</li><li>วัตถุตัวนั้นเอง</li><li>ตัวแปร global</li><li>ฟังก์ชันพิเศษ</li></ol>
+      <div class="explain">self คือวัตถุที่กำลังใช้งานอยู่ ใช้เข้าถึงข้อมูลของวัตถุ เช่น self.data</div></div>
+    <div class="q" data-a="3"><p>ถ้า <code>cur = None</code> แล้วสั่ง <code>print(cur.data)</code> จะเกิด Error ชนิดใด</p><ol class="opts"><li>SyntaxError</li><li>IndexError</li><li>AttributeError</li><li>ไม่เกิด Error</li></ol>
+      <div class="explain">None ไม่มี data จึงเกิด AttributeError: 'NoneType' object has no attribute 'data' — ต้องตรวจ <code>cur is not None</code> ก่อนเสมอ</div></div>
+  </div>
+
+  <nav class="pager">
+    <a href="index.html"><small>← กลับ</small>หน้ารายวิชา</a>
+    <a class="next" href="unit-1.html"><small>ถัดไป →</small>หน่วยที่ 1 โครงสร้างข้อมูลแบบเชิงเส้น</a>
+  </nav>
+</main>
+</div>
+<script src="../../assets/js/engine.js"></script>
+<script src="../../assets/js/viz-python.js"></script>
+<script src="../../assets/js/site.js"></script>
+</body>
+</html>

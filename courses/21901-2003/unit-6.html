@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>หน่วยที่ 6 ทดสอบและเปิดใช้งานจริง</title>
+<meta name="description" content="หน่วยที่ 6 ทดสอบและประเมินผลระบบเว็บแอปพลิเคชันเพื่อเปิดใช้งานจริง: Test Plan, Test Case, Unit Test, Go Live / No Go Live">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="btn-menu" aria-label="เปิดสารบัญ">☰</button>
+  <a class="brand" href="../../index.html"><span class="brand-logo">IT</span><span>IT Tech Class</span></a>
+  <nav class="crumbs">› <a href="index.html">21901-2003</a> › <span>หน่วยที่ 6</span></nav>
+  <div class="top-actions">
+    <button class="icon-btn hide-sm" id="btn-present" title="โหมดนำเสนอ (ซ่อนสารบัญ)">🖥️ นำเสนอ</button>
+    <button class="icon-btn" id="btn-font" title="ปรับขนาดตัวอักษร">A±</button>
+    <button class="icon-btn" id="btn-theme" title="สลับธีมมืด/สว่าง">🌙</button>
+  </div>
+</header>
+
+<div class="layout">
+<aside class="toc">
+  <h4>หน่วยที่ 6</h4>
+  <nav id="toc-list"></nav>
+  <div class="unit-nav">
+    <h4>หน่วยอื่น</h4>
+    <a href="unit-0.html">0 ทบทวน HTML/CSS</a><a href="unit-1.html">1 โครงสร้างและส่วนติดต่อผู้ใช้</a><a href="unit-2.html">2 โมดูลฟังก์ชัน</a>
+    <a href="unit-3.html">3 ฟอร์มและการตรวจสอบ</a><a href="unit-4.html">4 ฐานข้อมูล</a><a href="unit-5.html">5 Cookies / Session / JWT</a>
+  </div>
+</aside>
+
+<main class="content">
+  <section class="hero" style="background:linear-gradient(135deg,#0f766e 0%,#2a62d6 100%)">
+    <div class="kicker">หน่วยที่ 6 · 21901-2003 · อ้างอิงมาตรฐานอาชีพ UoC 10302</div>
+    <h1>ทดสอบและประเมินผลระบบเว็บแอปพลิเคชันเพื่อเปิดใช้งานจริง</h1>
+    <p>ผลลัพธ์การเรียนรู้: ทดสอบการทำงานของระบบเว็บแอปพลิเคชันและประเมินความพร้อมเพื่อตัดสินใจเปิดให้บริการจริง</p>
+    <div class="chips"><span class="chip">Test Plan</span><span class="chip">Test Case</span><span class="chip">Boundary Value</span><span class="chip">Unit Test</span><span class="chip">Bug Report</span><span class="chip">Go Live / No Go Live</span></div>
+    <a class="dl-btn" href="docs/21901-2003-unit-6.pdf" download="เอกสารประกอบการเรียน-เว็บ-หน่วยที่6.pdf">📄 ดาวน์โหลดเอกสารประกอบการเรียน (PDF)</a>
+  </section>
+
+  <div class="unit-box">
+    <div class="card"><h4>🎯 หัวข้อหลักของหน่วย</h4><ol>
+      <li>จัดทำแผนการทดสอบเว็บแอปพลิเคชัน (Test Plan)</li>
+      <li>ดำเนินการทดสอบหน่วยย่อย (Unit Test) และบันทึกผลการทดสอบ</li>
+      <li>วิเคราะห์ผลการทดสอบและตัดสินใจเปิดให้บริการจริง (Go Live / No Go Live)</li></ol></div>
+    <div class="card"><h4>🏅 อ้างอิงมาตรฐานอาชีพ</h4>
+      <p style="margin:0">สถาบันคุณวุฒิวิชาชีพ อาชีพนักพัฒนาระบบ ระดับ 3 — หน่วยสมรรถนะ <b>UoC 10302</b></p>
+      <ul style="margin:6px 0 0;font-size:.92rem"><li><b>EoC 10302.01</b> วิเคราะห์ฟังก์ชันและออกแบบกรณีทดสอบ</li><li><b>EoC 10302.02</b> วางแผนการทดสอบ และวิเคราะห์ผลเพื่อตัดสินใจ</li></ul></div>
+  </div>
+
+  <div class="callout analogy"><div class="ct">✈️ เปรียบเหมือนการตรวจเครื่องบินก่อนบิน</div><p>นักบินต้องทำ Checklist ตรวจทุกระบบก่อนขึ้นบินเสมอ ถ้าพบปัญหาร้ายแรงจะ <b>ไม่บิน (No Go)</b> จนกว่าจะแก้ไขเสร็จ — การเปิดระบบให้ผู้ใช้จริงก็เช่นกัน ระบบที่ยังมีบั๊กร้ายแรงอาจทำให้ข้อมูลนักเรียนรั่วไหลหรือสูญหาย</p></div>
+
+  <!-- ===================================================== -->
+  <h2 id="s1">1. การจัดทำแผนการทดสอบเว็บแอปพลิเคชัน</h2>
+  <h3 id="s1-1">1.1 องค์ประกอบและการกำหนดขอบเขตของแผนการทดสอบ <small style="color:var(--muted)">(UoC 10302 · EoC 10302.02)</small></h3>
+  <p><b>แผนการทดสอบ (Test Plan)</b> คือ เอกสารที่บอกว่า <b>จะทดสอบอะไร อย่างไร เมื่อไร ใครทำ ใช้อะไร และเมื่อไรถือว่าผ่าน</b> ช่วยให้การทดสอบเป็นระบบ ไม่ตกหล่น</p>
+  <div class="table-wrap"><table>
+    <tr><th>องค์ประกอบ</th><th>ตัวอย่าง (ระบบลงทะเบียนกิจกรรม)</th></tr>
+    <tr><td>1. วัตถุประสงค์</td><td>ตรวจสอบว่าระบบทำงานถูกต้อง ปลอดภัย และพร้อมเปิดให้นักเรียนใช้งานจริงในภาคเรียนที่ 2</td></tr>
+    <tr><td>2. ขอบเขต (ทดสอบ / ไม่ทดสอบ)</td><td><b>ทดสอบ:</b> สมัครสมาชิก ล็อกอิน ลงทะเบียน CRUD กิจกรรม รายงาน · <b>ไม่ทดสอบ:</b> ระบบส่งอีเมล (ยังไม่พัฒนา)</td></tr>
+    <tr><td>3. วิธีการทดสอบ</td><td>Unit Test ฟังก์ชัน, ทดสอบการทำงานผ่านหน้าเว็บ (Functional), ทดสอบความปลอดภัย, ทดสอบบนมือถือ, ให้ผู้ใช้ทดลองใช้ (UAT)</td></tr>
+    <tr><td>4. ช่วงเวลา (Timeline)</td><td>ดูหัวข้อ 1.1.1</td></tr>
+    <tr><td>5. ทรัพยากรและบุคคล (Resource)</td><td>ดูหัวข้อ 1.1.2</td></tr>
+    <tr><td>6. สภาพแวดล้อม</td><td>XAMPP (PHP 8.2, MariaDB 10.4), Chrome/Edge/Firefox, Android และ iPhone อย่างละ 1 เครื่อง</td></tr>
+    <tr><td>7. เกณฑ์เริ่ม / เกณฑ์ผ่าน</td><td><b>เริ่ม:</b> พัฒนาครบทุกฟังก์ชัน · <b>ผ่าน (เกณฑ์การยอมรับ):</b> ผ่าน ≥ 95%, ไม่มีบั๊ก Critical, บั๊ก High ≤ 2</td></tr>
+    <tr><td>8. ความเสี่ยง</td><td>สมาชิกทีมป่วย, เครื่องเซิร์ฟเวอร์ไม่พร้อม → มีผู้ทดสอบสำรองและทดสอบบน XAMPP ก่อน</td></tr>
+  </table></div>
+
+  <h3 id="s1-1-1">1.1.1 การวางกรอบเวลาและเป้าหมายการทดสอบระบบเว็บ <small style="color:var(--muted)">(PC ของ EoC 10302.02)</small></h3>
+  <div class="table-wrap"><table>
+    <tr><th>กิจกรรม</th><th class="c">วันที่ 1–2</th><th class="c">วันที่ 3–4</th><th class="c">วันที่ 5–6</th><th class="c">วันที่ 7</th><th>เป้าหมาย / ผลผลิต</th></tr>
+    <tr><td>เขียนแผนและกรณีทดสอบ</td><td class="c">■■</td><td></td><td></td><td></td><td>Test Plan + Test Case ≥ 60 กรณี</td></tr>
+    <tr><td>Unit Test ฟังก์ชัน</td><td></td><td class="c">■■</td><td></td><td></td><td>ทุกฟังก์ชันใน includes/ ผ่าน</td></tr>
+    <tr><td>ทดสอบผ่านหน้าเว็บ + ความปลอดภัย</td><td></td><td class="c">■</td><td class="c">■■</td><td></td><td>บันทึกผล + รายงานบั๊ก</td></tr>
+    <tr><td>แก้ไขบั๊กและทดสอบซ้ำ (Regression)</td><td></td><td></td><td class="c">■■</td><td class="c">■</td><td>บั๊ก Critical = 0</td></tr>
+    <tr><td>สรุปผลและประชุมตัดสินใจ</td><td></td><td></td><td></td><td class="c">■</td><td>รายงานสรุป + บันทึก Go / No Go</td></tr>
+  </table></div>
+
+  <h3 id="s1-1-2">1.1.2 การจัดสรรทรัพยากร เครื่องมือ และบุคคลในการทดสอบ <small style="color:var(--muted)">(PC ของ EoC 10302.02)</small></h3>
+  <div class="two-col">
+    <div class="table-wrap" style="margin:0"><table>
+      <tr><th>บุคคล (จำนวนคน)</th><th>หน้าที่</th></tr>
+      <tr><td>หัวหน้าทดสอบ (1)</td><td>วางแผน ติดตาม สรุปผล</td></tr>
+      <tr><td>ผู้ทดสอบ (2)</td><td>ทดสอบตาม Test Case บันทึกผล รายงานบั๊ก</td></tr>
+      <tr><td>นักพัฒนา (2)</td><td>เขียน Unit Test แก้ไขบั๊ก</td></tr>
+      <tr><td>ผู้ใช้ตัวแทน (ครู 1, นักเรียน 3)</td><td>ทดลองใช้และให้ความเห็น (UAT)</td></tr>
+    </table></div>
+    <div class="table-wrap" style="margin:0"><table>
+      <tr><th>ทรัพยากร / เครื่องมือ</th><th>ใช้ทำอะไร</th></tr>
+      <tr><td>คอมพิวเตอร์ + XAMPP</td><td>สภาพแวดล้อมทดสอบ</td></tr>
+      <tr><td>เบราว์เซอร์ 3 ตัว, มือถือ 2 เครื่อง</td><td>ทดสอบการแสดงผล</td></tr>
+      <tr><td>PHPUnit</td><td>Unit Test อัตโนมัติ</td></tr>
+      <tr><td>Postman / Thunder Client</td><td>ทดสอบ API และ JWT</td></tr>
+      <tr><td>DevTools, Lighthouse</td><td>ตรวจข้อผิดพลาด ความเร็ว การเข้าถึง</td></tr>
+      <tr><td>Google Sheets</td><td>บันทึกผลและติดตามบั๊ก</td></tr>
+    </table></div>
+  </div>
+
+  <h3 id="s1-2">1.2 การออกแบบกรณีทดสอบและเงื่อนไขการทำงาน <small style="color:var(--muted)">(UoC 10302 · EoC 10302.01)</small></h3>
+  <h3 id="s1-2-1">1.2.1 การวิเคราะห์จำนวนฟังก์ชันการทำงานทั้งหมดในระบบ <small style="color:var(--muted)">(PC ของ EoC 10302.01)</small></h3>
+  <p>ก่อนออกแบบกรณีทดสอบ ต้อง <b>ระบุฟังก์ชันการทำงานทั้งหมดของระบบ</b> (จากข้อกำหนดและตารางฟังก์ชันในหน่วยที่ 2) เพื่อให้แน่ใจว่าทดสอบครบทุกฟังก์ชัน และประมาณจำนวนกรณีทดสอบได้</p>
+  <div class="table-wrap"><table>
+    <tr><th>รหัส</th><th>โมดูล</th><th>ฟังก์ชันการทำงาน</th><th class="c">ความสำคัญ</th><th class="c">กรณีทดสอบ (ประมาณ)</th></tr>
+    <tr><td>F01</td><td>สมาชิก</td><td>สมัครสมาชิก</td><td class="c">สูง</td><td class="c">8</td></tr>
+    <tr><td>F02</td><td>สมาชิก</td><td>เข้าสู่ระบบ / ออกจากระบบ</td><td class="c">สูง</td><td class="c">8</td></tr>
+    <tr><td>F03</td><td>สมาชิก</td><td>ตรวจสิทธิ์หน้าสงวนสิทธิ์</td><td class="c">สูง</td><td class="c">6</td></tr>
+    <tr><td>F04</td><td>กิจกรรม</td><td>แสดงรายการ + ค้นหา</td><td class="c">กลาง</td><td class="c">5</td></tr>
+    <tr><td>F05</td><td>กิจกรรม</td><td>เพิ่ม / แก้ไข / ลบกิจกรรม (ครู)</td><td class="c">สูง</td><td class="c">12</td></tr>
+    <tr><td>F06</td><td>ลงทะเบียน</td><td>ลงทะเบียนกิจกรรม (ตรวจที่ว่าง, ห้ามซ้ำ)</td><td class="c">สูง</td><td class="c">10</td></tr>
+    <tr><td>F07</td><td>ลงทะเบียน</td><td>อัปโหลดรูปถ่าย</td><td class="c">กลาง</td><td class="c">7</td></tr>
+    <tr><td>F08</td><td>รายงาน</td><td>รายชื่อผู้ลงทะเบียน / นับตามแผนก</td><td class="c">กลาง</td><td class="c">4</td></tr>
+    <tr><th colspan="3">รวม 8 ฟังก์ชันหลัก</th><th></th><th class="c">60</th></tr>
+  </table></div>
+
+  <h3 id="s1-2-2">1.2.2 การตรวจสอบเงื่อนไขการทดสอบและผลลัพธ์ที่คาดหวัง <small style="color:var(--muted)">(PC ของ EoC 10302.01)</small></h3>
+  <p>เทคนิคการเลือกข้อมูลทดสอบที่นิยม 2 วิธี — ใช้ได้ทั้งกับฟอร์มและฟังก์ชัน ตัวอย่าง: ช่องอายุรับ <b>15–25 ปี</b></p>
+  <div class="two-col">
+    <div class="card"><h4 style="margin-top:0">🧺 แบ่งกลุ่มข้อมูล (Equivalence Partitioning)</h4><p>แบ่งข้อมูลเป็นกลุ่มที่ระบบควรทำงานเหมือนกัน แล้วเลือกตัวแทนกลุ่มละ 1 ค่า</p><ul><li>ต่ำกว่าช่วง (ไม่ถูกต้อง): <b>10</b></li><li>อยู่ในช่วง (ถูกต้อง): <b>18</b></li><li>สูงกว่าช่วง (ไม่ถูกต้อง): <b>40</b></li><li>ไม่ใช่ตัวเลข (ไม่ถูกต้อง): <b>"abc"</b></li></ul></div>
+    <div class="card"><h4 style="margin-top:0">📏 ค่าขอบเขต (Boundary Value Analysis)</h4><p>บั๊กมักเกิดที่ "ขอบ" (เช่น ใช้ <code>&gt;</code> แทน <code>&gt;=</code>) จึงทดสอบค่าที่ขอบและติดขอบ</p><ul><li><b>14</b> ✘, <b>15</b> ✔, <b>16</b> ✔</li><li><b>24</b> ✔, <b>25</b> ✔, <b>26</b> ✘</li></ul></div>
+  </div>
+  <p><b>แบบฟอร์มกรณีทดสอบ (Test Case)</b></p>
+  <div class="table-wrap"><table>
+    <tr><th>รหัส</th><th>ฟังก์ชัน</th><th>เงื่อนไขก่อนทดสอบ</th><th>ขั้นตอน / ข้อมูลทดสอบ</th><th>ผลลัพธ์ที่คาดหวัง</th></tr>
+    <tr><td>TC-F06-01</td><td>ลงทะเบียน</td><td>ล็อกอินเป็นนักเรียน, กิจกรรมยังว่าง</td><td>กดลงทะเบียน "ค่ายเว็บ"</td><td>แสดง "ลงทะเบียนสำเร็จ" และจำนวนที่ว่างลดลง 1</td></tr>
+    <tr><td>TC-F06-02</td><td>ลงทะเบียน</td><td>ลงทะเบียน "ค่ายเว็บ" ไปแล้ว</td><td>กดลงทะเบียนซ้ำ</td><td>แสดง "คุณลงทะเบียนกิจกรรมนี้แล้ว" ไม่บันทึกซ้ำ</td></tr>
+    <tr><td>TC-F06-03</td><td>ลงทะเบียน</td><td>กิจกรรมรับ 30 คน มีผู้ลงแล้ว 30 คน</td><td>กดลงทะเบียน</td><td>แสดง "กิจกรรมเต็มแล้ว"</td></tr>
+    <tr><td>TC-F02-04</td><td>เข้าสู่ระบบ</td><td>—</td><td>username: <code>admin' --</code></td><td>แสดง "ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง" (กัน SQL Injection)</td></tr>
+    <tr><td>TC-F03-01</td><td>ตรวจสิทธิ์</td><td>ล็อกอินเป็นนักเรียน</td><td>พิมพ์ URL <code>/admin/activities.php</code></td><td>แสดง "ไม่มีสิทธิ์เข้าถึง" (403)</td></tr>
+  </table></div>
+
+  <!-- ===================================================== -->
+  <h2 id="s2">2. การดำเนินการทดสอบหน่วยย่อยและบันทึกผลการทดสอบ</h2>
+  <h3 id="s2-1">2.1 ขั้นตอนการทดสอบการทำงานของหน่วยย่อยโปรแกรม</h3>
+  <h3 id="s2-1-1">2.1.1 การสร้างชุดข้อมูลทดสอบเพื่อป้อนเข้าสู่ระบบฟอร์มและฟังก์ชัน</h3>
+  <div class="table-wrap"><table>
+    <tr><th>ประเภทข้อมูลทดสอบ</th><th>ตัวอย่าง (ช่อง "ชื่อ-สกุล")</th><th>ตรวจอะไร</th></tr>
+    <tr><td>ข้อมูลปกติ</td><td>สมชาย ใจดี</td><td>ทำงานถูกต้องตามปกติ</td></tr>
+    <tr><td>ค่าว่าง / ช่องว่างล้วน</td><td>"" , "&nbsp;&nbsp;&nbsp;"</td><td>บังคับกรอก, ใช้ trim()</td></tr>
+    <tr><td>ค่าขอบเขต</td><td>2 ตัวอักษร, 50 ตัวอักษร, 51 ตัวอักษร</td><td>ความยาวต่ำสุด/สูงสุด</td></tr>
+    <tr><td>อักขระพิเศษ / ภาษาไทย / อีโมจิ</td><td>สมศรี ณ อยุธยา 😀, O'Brien</td><td>เก็บและแสดงผลได้ถูกต้อง (utf8mb4)</td></tr>
+    <tr><td>ข้อมูลโจมตี XSS</td><td><code>&lt;script&gt;alert(1)&lt;/script&gt;</code></td><td>แสดงผลเป็นตัวอักษร ไม่ทำงาน</td></tr>
+    <tr><td>ข้อมูลโจมตี SQL Injection</td><td><code>' OR '1'='1</code></td><td>ไม่ทำให้คำสั่ง SQL ผิดเพี้ยน</td></tr>
+  </table></div>
+  <h3 id="s2-1-2">2.1.2 การใช้อุปกรณ์และเครื่องมือตรวจสอบการทำงานของเว็บแอปพลิเคชัน</h3>
+  <p><b>การทดสอบหน่วยย่อย (Unit Test)</b> คือการทดสอบ <b>ฟังก์ชันแต่ละตัวแยกกัน</b> ด้วยข้อมูลหลายกรณี เครื่องมือมาตรฐานของ PHP คือ <b>PHPUnit</b> ซึ่งรันกรณีทดสอบทั้งหมดได้อัตโนมัติด้วยคำสั่งเดียว ลองใส่บั๊กแล้วสังเกตว่ากรณีทดสอบใดจับได้</p>
+  <div data-viz="unittest"></div>
+  <textarea class="code-src" data-lang="php">
+<?php
+// tests/GradeTest.php — ติดตั้งด้วย: composer require --dev phpunit/phpunit
+use PHPUnit\Framework\TestCase;
+require_once __DIR__ . "/../includes/grade.php";
+
+class GradeTest extends TestCase
+{
+    public function testNormalScore(): void {
+        $this->assertSame("A", calculateGrade(85));
+    }
+    public function testBoundaryA(): void {
+        $this->assertSame("A", calculateGrade(80));     // ค่าขอบเขต
+        $this->assertSame("B", calculateGrade(79));
+    }
+    public function testInvalidScore(): void {
+        $this->assertSame("invalid", calculateGrade(-5));
+        $this->assertSame("invalid", calculateGrade(101));
+    }
+}
+// รันทดสอบ: ./vendor/bin/phpunit tests
+</textarea>
+  <div class="callout tip"><div class="ct">🧰 เครื่องมืออื่นที่ใช้ในการทดสอบ</div><ul style="margin:0"><li><b>DevTools → Network</b> ตรวจรหัสสถานะ (200, 302, 403, 500) และเวลาตอบสนอง</li><li><b>Device Toolbar</b> และมือถือจริง ตรวจการแสดงผลทุกขนาดจอ</li><li><b>Postman / Thunder Client</b> ส่งคำขอทดสอบ API พร้อมโทเค็น JWT</li><li><b>Lighthouse</b> วัดคะแนนประสิทธิภาพ การเข้าถึง และแนวปฏิบัติที่ดี</li></ul></div>
+
+  <h3 id="s2-2">2.2 การบันทึกและจัดทำรายงานผลการทดสอบ</h3>
+  <h3 id="s2-2-1">2.2.1 การบันทึกผลการทดสอบจริงเปรียบเทียบกับผลลัพธ์ที่คาดหวัง</h3>
+  <div class="table-wrap"><table>
+    <tr><th>รหัส</th><th>ผลที่คาดหวัง</th><th>ผลจริง</th><th>สถานะ</th><th>ผู้ทดสอบ / วันที่</th><th>หมายเหตุ</th></tr>
+    <tr><td>TC-F06-01</td><td>ลงทะเบียนสำเร็จ ที่ว่างลด 1</td><td>ตามคาด</td><td class="yes">ผ่าน</td><td>แนน / 12 ม.ค.</td><td></td></tr>
+    <tr><td>TC-F06-02</td><td>แจ้งว่าลงทะเบียนแล้ว</td><td>บันทึกซ้ำได้ 2 แถว</td><td class="no">ไม่ผ่าน</td><td>แนน / 12 ม.ค.</td><td>BUG-007</td></tr>
+    <tr><td>TC-F03-01</td><td>403 ไม่มีสิทธิ์</td><td>เข้าหน้าครูได้</td><td class="no">ไม่ผ่าน</td><td>บอส / 12 ม.ค.</td><td>BUG-008</td></tr>
+    <tr><td>TC-F07-03</td><td>ปฏิเสธไฟล์ .php</td><td>ตามคาด</td><td class="yes">ผ่าน</td><td>บอส / 13 ม.ค.</td><td></td></tr>
+  </table></div>
+  <h3 id="s2-2-2">2.2.2 การรวบรวมข้อผิดพลาดที่พบพร้อมจัดทำรายงานสรุปผลการทดสอบ</h3>
+  <p>เมื่อพบข้อผิดพลาด ให้เขียน <b>รายงานข้อผิดพลาด (Bug Report)</b> ที่ละเอียดพอให้นักพัฒนาทำซ้ำได้</p>
+  <div class="two-col">
+    <div class="card" style="font-size:.92rem"><h4 style="margin-top:0">🐞 BUG-008: นักเรียนเข้าหน้าจัดการกิจกรรมของครูได้</h4>
+      <p><b>ความรุนแรง:</b> <span class="no">Critical</span> · <b>สถานะ:</b> เปิด · <b>พบใน:</b> TC-F03-01</p>
+      <p><b>ขั้นตอนทำซ้ำ:</b> 1) ล็อกอินด้วย somchai (นักเรียน) 2) พิมพ์ URL /admin/activities.php</p>
+      <p><b>ผลที่คาดหวัง:</b> แสดง "ไม่มีสิทธิ์เข้าถึง" · <b>ผลจริง:</b> เข้าได้และลบกิจกรรมได้</p>
+      <p><b>สาเหตุเบื้องต้น:</b> หน้า admin เรียก requireLogin() แทน requireRole("teacher")</p></div>
+    <div class="table-wrap" style="margin:0"><table>
+      <tr><th>ระดับความรุนแรง</th><th>ความหมาย / ตัวอย่าง</th></tr>
+      <tr><td class="no">Critical</td><td>ระบบล่ม ข้อมูลรั่ว/สูญหาย ข้ามสิทธิ์ได้</td></tr>
+      <tr><td style="color:var(--warn);font-weight:700">High</td><td>ฟังก์ชันหลักทำงานผิด ไม่มีวิธีเลี่ยง</td></tr>
+      <tr><td>Medium</td><td>ทำงานผิดบางกรณี มีวิธีเลี่ยง</td></tr>
+      <tr><td>Low</td><td>ตัวสะกดผิด จัดหน้าไม่สวย</td></tr>
+    </table></div>
+  </div>
+  <p><b>รายงานสรุปผลการทดสอบ (Test Summary Report)</b> ประกอบด้วย จำนวนกรณีทดสอบทั้งหมด / ผ่าน / ไม่ผ่าน / ยังไม่ได้ทดสอบ, อัตราการผ่าน (%), จำนวนบั๊กแยกตามความรุนแรงและสถานะ, ฟังก์ชันที่มีปัญหามากที่สุด และข้อเสนอแนะ</p>
+
+  <!-- ===================================================== -->
+  <h2 id="s3">3. การวิเคราะห์ผลการทดสอบและตัดสินใจเปิดให้บริการจริง</h2>
+  <h3 id="s3-1">3.1 การวิเคราะห์ความพร้อมและความเสี่ยงของระบบ</h3>
+  <h3 id="s3-1-1">3.1.1 การตรวจสอบความสมบูรณ์ของระบบกับเกณฑ์การยอมรับ</h3>
+  <p><b>เกณฑ์การยอมรับ (Acceptance Criteria)</b> ต้องกำหนดไว้ล่วงหน้าในแผนการทดสอบ (ไม่ใช่มาตั้งหลังเห็นผล) แล้วนำผลจริงมาเทียบทีละข้อ</p>
+  <div class="table-wrap"><table>
+    <tr><th>เกณฑ์</th><th>เป้าหมาย</th><th>ผลจริง</th><th>ผลการเทียบ</th></tr>
+    <tr><td>อัตราการผ่านกรณีทดสอบ</td><td>≥ 95%</td><td>57/60 = 95%</td><td class="yes">ผ่าน</td></tr>
+    <tr><td>บั๊ก Critical ที่ยังค้าง</td><td>0</td><td>0 (แก้ BUG-008 แล้ว)</td><td class="yes">ผ่าน</td></tr>
+    <tr><td>บั๊ก High ที่ยังค้าง</td><td>≤ 2</td><td>1 (BUG-007)</td><td class="yes">ผ่าน</td></tr>
+    <tr><td>เวลาโหลดหน้า</td><td>&lt; 2 วินาที</td><td>1.2 วินาที</td><td class="yes">ผ่าน</td></tr>
+    <tr><td>คู่มือผู้ใช้</td><td>เสร็จสมบูรณ์</td><td>ยังไม่เสร็จ</td><td class="no">ไม่ผ่าน</td></tr>
+  </table></div>
+  <h3 id="s3-1-2">3.1.2 การวิเคราะห์ผลกระทบของข้อผิดพลาดที่ยังค้างอยู่ในระบบ <small style="color:var(--muted)">(PC ของ EoC 10302.02)</small></h3>
+  <p>บั๊กที่ยังแก้ไม่เสร็จต้องวิเคราะห์ว่า <b>ร้ายแรงแค่ไหน</b> และ <b>มีโอกาสเกิดบ่อยแค่ไหน</b> แล้วจัดระดับความเสี่ยงด้วย <b>ตารางความเสี่ยง (Risk Matrix)</b></p>
+  <div class="table-wrap"><table>
+    <tr><th>ผลกระทบ \ โอกาสเกิด</th><th class="c">น้อย</th><th class="c">ปานกลาง</th><th class="c">บ่อย</th></tr>
+    <tr><th>รุนแรงมาก</th><td class="c" style="background:var(--warn-soft)">สูง</td><td class="c" style="background:var(--bad-soft)">สูงมาก</td><td class="c" style="background:var(--bad-soft)">สูงมาก</td></tr>
+    <tr><th>ปานกลาง</th><td class="c" style="background:var(--ok-soft)">ต่ำ</td><td class="c" style="background:var(--warn-soft)">ปานกลาง</td><td class="c" style="background:var(--warn-soft)">สูง</td></tr>
+    <tr><th>เล็กน้อย</th><td class="c" style="background:var(--ok-soft)">ต่ำ</td><td class="c" style="background:var(--ok-soft)">ต่ำ</td><td class="c" style="background:var(--warn-soft)">ปานกลาง</td></tr>
+  </table></div>
+  <p class="meta">ตัวอย่าง: BUG-007 (ลงทะเบียนซ้ำได้) ผลกระทบปานกลาง เกิดเมื่อกดปุ่มซ้ำเร็ว ๆ (โอกาสน้อย) → ความเสี่ยง <b>ต่ำ</b> มีวิธีเลี่ยงคือครูลบรายการซ้ำได้ จึงยอมรับให้เปิดระบบได้ แต่ต้องแก้ในรุ่นถัดไป</p>
+
+  <h3 id="s3-2">3.2 การตัดสินใจและการดำเนินงานตามผลการประเมิน</h3>
+  <h3 id="s3-2-1">3.2.1 การจัดทำสรุปผลการประเมินเพื่อเสนอแนะการเปิดให้บริการจริง <small style="color:var(--muted)">(PC ของ EoC 10302.02)</small></h3>
+  <p>ทดลองปรับผลการทดสอบและความพร้อมด้านต่าง ๆ แล้วดูว่าควรตัดสินใจอย่างไร พร้อมร่างบันทึกผลการตัดสินใจอัตโนมัติ</p>
+  <div data-viz="golive"></div>
+  <div class="table-wrap"><table>
+    <tr><th>ผลการตัดสินใจ</th><th>เมื่อไร</th></tr>
+    <tr><td class="yes">✅ Go Live</td><td>ผ่านเกณฑ์การยอมรับทุกข้อ</td></tr>
+    <tr><td style="color:var(--warn);font-weight:700">⚠️ Go Live แบบมีเงื่อนไข</td><td>ผ่านเกณฑ์สำคัญ แต่มีประเด็นความเสี่ยงต่ำค้างอยู่ ต้องมีแผนแก้ไขพร้อมกำหนดเวลา</td></tr>
+    <tr><td class="no">⛔ No Go Live</td><td>มีบั๊ก Critical, ความปลอดภัยไม่ผ่าน, ไม่มีแผนสำรองข้อมูล หรืออัตราผ่านต่ำกว่าเกณฑ์มาก</td></tr>
+  </table></div>
+
+  <h3 id="s3-2-2">3.2.2 การจัดทำบันทึกผลการตัดสินใจพร้อมแนวทางการส่งมอบหรือปรับปรุงระบบ</h3>
+  <div class="two-col">
+    <div class="card"><h4 style="margin-top:0">✅ ถ้า Go Live — รายการตรวจสอบก่อนขึ้นระบบจริง</h4><ul>
+      <li>สำรองฐานข้อมูลและไฟล์ทั้งหมด</li>
+      <li>ตั้งค่า <code>display_errors = Off</code> และ <code>debug = false</code></li>
+      <li>เปลี่ยนรหัสผ่านฐานข้อมูล ไม่ใช้บัญชี root</li>
+      <li>เปิดใช้ HTTPS และคุกกี้ Secure</li>
+      <li>ลบ <code>info.php</code> ไฟล์ทดสอบ และข้อมูลตัวอย่าง</li>
+      <li>เตรียมแผนย้อนกลับ (Rollback) และผู้รับผิดชอบเฝ้าระวังช่วงแรก</li>
+      <li>ส่งมอบคู่มือผู้ใช้ คู่มือผู้ดูแลระบบ และซอร์สโค้ด</li></ul></div>
+    <div class="card"><h4 style="margin-top:0">⛔ ถ้า No Go Live — แผนปรับปรุงระบบ</h4><ul>
+      <li>จัดลำดับบั๊กที่ต้องแก้ตามความรุนแรง</li>
+      <li>กำหนดผู้รับผิดชอบและวันที่แก้เสร็จ</li>
+      <li>ทดสอบซ้ำเฉพาะจุด (Re-test) และทดสอบถดถอย (Regression Test) ว่าการแก้ไม่ทำให้ส่วนอื่นพัง</li>
+      <li>นัดประชุมพิจารณา Go / No Go ครั้งถัดไป</li>
+      <li>แจ้งผู้เกี่ยวข้องถึงกำหนดการใหม่</li></ul></div>
+  </div>
+
+  <!-- ===================================================== -->
+  <h2 id="lab">ใบงานที่ 6: ทดสอบระบบและตัดสินใจเปิดใช้งานจริง (โครงงานสรุปรายวิชา)</h2>
+  <div class="lab">
+    <h4>🧩 คำสั่ง (ทำเป็นทีม 3–4 คน กับระบบลงทะเบียนกิจกรรมที่พัฒนามาตลอดภาคเรียน)</h4>
+    <ol>
+      <li><b>แผนการทดสอบ</b> ครบ 8 องค์ประกอบ ระบุช่วงเวลา จำนวนคน และทรัพยากร</li>
+      <li><b>ตารางวิเคราะห์ฟังก์ชัน</b> ของระบบ และ <b>กรณีทดสอบ</b> อย่างน้อย 40 กรณี ใช้เทคนิค Boundary Value อย่างน้อย 2 ฟังก์ชัน</li>
+      <li><b>Unit Test</b> ฟังก์ชันใน includes/ อย่างน้อย 3 ฟังก์ชัน ด้วย PHPUnit (หรือหน้าทดสอบ PHP)</li>
+      <li><b>ดำเนินการทดสอบ</b> บันทึกผลจริงเทียบผลที่คาดหวัง และเขียน Bug Report ทุกข้อผิดพลาดที่พบ</li>
+      <li><b>รายงานสรุปผล</b> + <b>บันทึกผลการตัดสินใจ Go / No Go</b> พร้อมเหตุผลและแผนดำเนินการ</li>
+      <li><b>นำเสนอ</b> ผลการทดสอบและการตัดสินใจต่อครูและเพื่อน 10 นาที</li>
+    </ol>
+    <h4>📊 เกณฑ์การประเมิน (30 คะแนน)</h4>
+    <div class="table-wrap rubric"><table>
+      <tr><th>รายการ</th><th class="c">ดีมาก (6)</th><th class="c">ดี (4)</th><th class="c">พอใช้ (2)</th><th class="c">ปรับปรุง (1)</th></tr>
+      <tr><td>แผนการทดสอบ (EoC 10302.02)</td><td>ครบทุกองค์ประกอบ timeline/คน/ทรัพยากรชัดเจน</td><td>ขาด 1–2 องค์ประกอบ</td><td>ขาดหลายองค์ประกอบ</td><td>ไม่มีแผน</td></tr>
+      <tr><td>วิเคราะห์ฟังก์ชันและกรณีทดสอบ (EoC 10302.01)</td><td>ครบทุกฟังก์ชัน ≥ 40 กรณี ใช้ Boundary</td><td>30–39 กรณี</td><td>ไม่ครอบคลุมทุกฟังก์ชัน</td><td>น้อยกว่า 15 กรณี</td></tr>
+      <tr><td>Unit Test และการบันทึกผล</td><td>รันได้ บันทึกครบ</td><td>บันทึกไม่ครบ</td><td>ทดสอบบางส่วน</td><td>ไม่ได้ทดสอบ</td></tr>
+      <tr><td>Bug Report และรายงานสรุป</td><td>ละเอียด ทำซ้ำได้ มีสถิติ</td><td>ขาดรายละเอียดบางส่วน</td><td>ไม่มีสถิติ</td><td>ไม่มี</td></tr>
+      <tr><td>การวิเคราะห์และตัดสินใจ Go / No Go + นำเสนอ</td><td>มีเหตุผลอิงเกณฑ์และความเสี่ยง นำเสนอชัดเจน</td><td>เหตุผลไม่ครบ</td><td>ไม่อิงเกณฑ์</td><td>ไม่ได้ตัดสินใจ</td></tr>
+    </table></div>
+  </div>
+
+  <!-- ===================================================== -->
+  <h2 id="quiz">แบบทดสอบท้ายหน่วยที่ 6</h2>
+  <div class="quiz">
+    <div class="q" data-a="2"><p>ข้อใดไม่ใช่องค์ประกอบของแผนการทดสอบ (Test Plan)</p><ol class="opts"><li>ขอบเขตการทดสอบ</li><li>สีประจำเว็บไซต์</li><li>ช่วงเวลาและบุคคลที่รับผิดชอบ</li><li>เกณฑ์การยอมรับ</li></ol><div class="explain">แผนการทดสอบระบุอะไร อย่างไร เมื่อไร ใคร ใช้อะไร และเกณฑ์ผ่าน</div></div>
+    <div class="q" data-a="4"><p>เหตุใดต้องวิเคราะห์จำนวนฟังก์ชันทั้งหมดของระบบก่อนออกแบบกรณีทดสอบ</p><ol class="opts"><li>เพื่อให้เขียนโค้ดเร็วขึ้น</li><li>เพื่อลดจำนวนผู้ทดสอบ</li><li>เพื่อเลือกสีของปุ่ม</li><li>เพื่อให้ทดสอบครอบคลุมทุกฟังก์ชันและประมาณจำนวนกรณีทดสอบได้</li></ol><div class="explain">ตามสมรรถนะ EoC 10302.01</div></div>
+    <div class="q" data-a="3"><p>ช่องคะแนนรับค่า 0–100 ข้อใดเป็นค่าขอบเขต (Boundary Value) ที่ควรทดสอบ</p><ol class="opts"><li>50</li><li>35, 65</li><li>-1, 0, 100, 101</li><li>"abc"</li></ol><div class="explain">ทดสอบที่ขอบและค่าติดขอบทั้งด้านล่างและด้านบน</div></div>
+    <div class="q" data-a="1"><p>การทดสอบฟังก์ชันแต่ละตัวแยกกันด้วยข้อมูลหลายกรณี เรียกว่าอะไร</p><ol class="opts"><li>Unit Test</li><li>UAT</li><li>Load Test</li><li>Go Live</li></ol><div class="explain">Unit Test ทดสอบหน่วยย่อยที่สุดของโปรแกรม</div></div>
+    <div class="q" data-a="2"><p>ใน Bug Report ข้อมูลใดสำคัญที่สุดที่ช่วยให้นักพัฒนาแก้ไขได้</p><ol class="opts"><li>ความรู้สึกของผู้ทดสอบ</li><li>ขั้นตอนการทำซ้ำ ผลที่คาดหวัง และผลจริง</li><li>ชื่อเล่นของนักพัฒนา</li><li>จำนวนบรรทัดของโค้ด</li></ol><div class="explain">นักพัฒนาต้องทำให้เกิดปัญหาซ้ำได้จึงจะแก้ได้</div></div>
+    <div class="q" data-a="4"><p>นักเรียนเข้าหน้าจัดการของครูและลบข้อมูลได้ ควรจัดความรุนแรงระดับใด</p><ol class="opts"><li>Low</li><li>Medium</li><li>ไม่ใช่บั๊ก</li><li>Critical</li></ol><div class="explain">การข้ามสิทธิ์และทำให้ข้อมูลเสียหายเป็นปัญหาร้ายแรงที่สุด</div></div>
+    <div class="q" data-a="3"><p>ควรกำหนดเกณฑ์การยอมรับ (Acceptance Criteria) เมื่อใด</p><ol class="opts"><li>หลังเห็นผลการทดสอบ</li><li>หลังเปิดระบบจริงแล้ว</li><li>ตั้งแต่ตอนวางแผนการทดสอบ</li><li>ไม่จำเป็นต้องกำหนด</li></ol><div class="explain">ต้องกำหนดไว้ล่วงหน้าเพื่อความยุติธรรมและเป็นกลาง</div></div>
+    <div class="q" data-a="1"><p>ผลทดสอบผ่าน 98% แต่ยังมีบั๊ก Critical ค้าง 1 รายการ ควรตัดสินใจอย่างไร</p><ol class="opts"><li>No Go Live จนกว่าจะแก้บั๊ก Critical</li><li>Go Live ทันทีเพราะผ่านเกือบหมด</li><li>Go Live แล้วค่อยแก้</li><li>ยกเลิกโครงการ</li></ol><div class="explain">บั๊ก Critical เป็นเงื่อนไขที่ยอมรับไม่ได้ แม้อัตราผ่านจะสูง</div></div>
+    <div class="q" data-a="2"><p>การทดสอบซ้ำเพื่อตรวจว่าการแก้บั๊กไม่ทำให้ส่วนอื่นของระบบเสียหาย เรียกว่าอะไร</p><ol class="opts"><li>Unit Test</li><li>Regression Test</li><li>Boundary Test</li><li>Smoke Test</li></ol><div class="explain">Regression Test ป้องกันบั๊กใหม่ที่เกิดจากการแก้ไข</div></div>
+    <div class="q" data-a="3"><p>ข้อใดควรทำก่อนเปิดระบบให้บริการจริง</p><ol class="opts"><li>เปิด display_errors เพื่อหาบั๊ก</li><li>ใช้รหัสผ่านฐานข้อมูลว่างไว้ก่อน</li><li>สำรองข้อมูลและลบไฟล์ทดสอบ เช่น info.php</li><li>อัปโหลด config.php ขึ้น GitHub</li></ol><div class="explain">ต้องสำรองข้อมูล ปิดการแสดงข้อผิดพลาด และลบไฟล์ที่เปิดเผยข้อมูลระบบ</div></div>
+  </div>
+
+  <nav class="pager">
+    <a href="unit-5.html"><small>← ก่อนหน้า</small>หน่วยที่ 5 Cookies, Session และ JWT</a>
+    <a class="next" href="index.html"><small>กลับ →</small>หน้ารายวิชา</a>
+  </nav>
+</main>
+</div>
+<script src="../../assets/js/engine.js"></script>
+<script src="../../assets/js/web-langs.js"></script>
+<script src="../../assets/js/viz-web.js"></script>
+<script src="../../assets/js/viz-web-state.js"></script>
+<script src="../../assets/js/site.js"></script>
+</body>
+</html>

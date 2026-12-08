@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>หน่วยที่ 5 Cookies, Session และ JWT</title>
+<meta name="description" content="หน่วยที่ 5 พัฒนาระบบจัดการสถานะการใช้งานด้วย Cookies, Session และ JSON Web Token">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="btn-menu" aria-label="เปิดสารบัญ">☰</button>
+  <a class="brand" href="../../index.html"><span class="brand-logo">IT</span><span>IT Tech Class</span></a>
+  <nav class="crumbs">› <a href="index.html">21901-2003</a> › <span>หน่วยที่ 5</span></nav>
+  <div class="top-actions">
+    <button class="icon-btn hide-sm" id="btn-present" title="โหมดนำเสนอ (ซ่อนสารบัญ)">🖥️ นำเสนอ</button>
+    <button class="icon-btn" id="btn-font" title="ปรับขนาดตัวอักษร">A±</button>
+    <button class="icon-btn" id="btn-theme" title="สลับธีมมืด/สว่าง">🌙</button>
+  </div>
+</header>
+
+<div class="layout">
+<aside class="toc">
+  <h4>หน่วยที่ 5</h4>
+  <nav id="toc-list"></nav>
+  <div class="unit-nav">
+    <h4>หน่วยอื่น</h4>
+    <a href="unit-0.html">0 ทบทวน HTML/CSS</a><a href="unit-1.html">1 โครงสร้างและส่วนติดต่อผู้ใช้</a><a href="unit-2.html">2 โมดูลฟังก์ชัน</a>
+    <a href="unit-3.html">3 ฟอร์มและการตรวจสอบ</a><a href="unit-4.html">4 ฐานข้อมูล</a><a href="unit-6.html">6 ทดสอบและเปิดใช้งานจริง</a>
+  </div>
+</aside>
+
+<main class="content">
+  <section class="hero" style="background:linear-gradient(135deg,#0f766e 0%,#2a62d6 100%)">
+    <div class="kicker">หน่วยที่ 5 · 21901-2003</div>
+    <h1>พัฒนาระบบจัดการสถานะการใช้งานด้วย Cookies, Session และ JWT</h1>
+    <p>ผลลัพธ์การเรียนรู้: ประยุกต์ใช้คุกกี้ เซสชัน และโทเค็นเพื่อยืนยันตัวตนและจัดการสถานะของผู้ใช้งานในระบบ</p>
+    <div class="chips"><span class="chip">HTTP Stateless</span><span class="chip">Cookie</span><span class="chip">Session</span><span class="chip">Login / Logout</span><span class="chip">JWT</span><span class="chip">API</span></div>
+    <a class="dl-btn" href="docs/21901-2003-unit-5.pdf" download="เอกสารประกอบการเรียน-เว็บ-หน่วยที่5.pdf">📄 ดาวน์โหลดเอกสารประกอบการเรียน (PDF)</a>
+  </section>
+
+  <div class="unit-box">
+    <div class="card"><h4>🎯 หัวข้อหลักของหน่วย</h4><ol>
+      <li>เขียนคำสั่งสร้างและจัดการคุกกี้ (Cookies) ในเว็บแอปพลิเคชัน</li>
+      <li>เขียนคำสั่งสร้างและจัดการเซสชัน (Session) สำหรับยืนยันตัวตน</li>
+      <li>เขียนคำสั่งสร้างและตรวจสอบ JSON Web Token (JWT)</li></ol></div>
+    <div class="card"><h4>🧩 ชิ้นงานประจำหน่วย</h4>
+      <p style="margin:0">ระบบสมาชิกของระบบลงทะเบียนกิจกรรม: สมัคร เข้าสู่ระบบ ออกจากระบบ หน้าสงวนสิทธิ์ตามบทบาท และ API ที่ยืนยันตัวตนด้วย JWT</p>
+      <p class="meta" style="margin-top:8px">ดูรายละเอียดในหัวข้อ <a href="#lab">ใบงาน</a></p></div>
+  </div>
+
+  <div class="callout key"><div class="ct">❓ ทำไมต้องมีคุกกี้และเซสชัน</div>
+    <p>โปรโตคอล HTTP เป็นแบบ <b>ไร้สถานะ (Stateless)</b> — เซิร์ฟเวอร์ <b>จำไม่ได้</b> ว่าคำขอแต่ละครั้งมาจากใคร เหมือนพนักงานร้านที่ความจำสั้น ลูกค้าต้องแนะนำตัวใหม่ทุกครั้งที่สั่ง เราจึงต้องมีวิธี "ให้บัตรประจำตัว" กับผู้ใช้ เพื่อให้ระบบจำได้ว่าใครล็อกอินอยู่ ตะกร้าสินค้ามีอะไร หรือเลือกภาษาอะไรไว้</p>
+  </div>
+
+  <!-- ===================================================== -->
+  <h2 id="s1">1. การเขียนคำสั่งสร้างและจัดการคุกกี้ในเว็บแอปพลิเคชัน</h2>
+  <h3 id="s1-1">1.1 หลักการทำงานและโครงสร้างของคุกกี้ในโปรโตคอล</h3>
+  <p><b>คุกกี้ (Cookie)</b> คือ ข้อมูลขนาดเล็ก (ไม่เกิน 4 KB) ที่ <b>เซิร์ฟเวอร์สั่งให้เบราว์เซอร์เก็บไว้</b> ผ่านส่วนหัว <code>Set-Cookie</code> แล้ว <b>เบราว์เซอร์จะแนบคุกกี้กลับมาทุกครั้ง</b> ที่ขอหน้าเว็บจากเว็บไซต์เดิม ผ่านส่วนหัว <code>Cookie</code></p>
+  <div data-viz="cookie"></div>
+  <h3 id="s1-1-1">1.1.1 ฟังก์ชันการสร้างคุกกี้และการกำหนดพารามิเตอร์เวลาหมดอายุ</h3>
+  <textarea class="code-src" data-lang="php">
+<?php
+// ต้องเรียก setcookie() ก่อนแสดงผล HTML ใดๆ (เพราะคุกกี้อยู่ในส่วนหัว HTTP)
+setcookie("lang", "th", time() + 60 * 60 * 24 * 30);   // หมดอายุใน 30 วัน (วินาที)
+setcookie("visited", "yes");                           // ไม่กำหนดเวลา = Session Cookie หายเมื่อปิดเบราว์เซอร์
+
+// อ่านค่าคุกกี้ (มีผลตั้งแต่คำขอครั้งถัดไป)
+$lang = $_COOKIE["lang"] ?? "th";
+
+// ลบคุกกี้ = ตั้งเวลาหมดอายุย้อนไปในอดีต
+setcookie("lang", "", time() - 3600);
+</textarea>
+  <div class="table-wrap"><table>
+    <tr><th>ค่า expires</th><th>ผลลัพธ์</th></tr>
+    <tr><td><code>time() + 3600</code></td><td>หมดอายุในอีก 1 ชั่วโมง</td></tr>
+    <tr><td><code>time() + 86400 * 30</code></td><td>หมดอายุในอีก 30 วัน (86400 วินาที = 1 วัน)</td></tr>
+    <tr><td><code>0</code> หรือไม่ระบุ</td><td>Session Cookie — หายเมื่อปิดเบราว์เซอร์</td></tr>
+    <tr><td><code>time() - 3600</code></td><td>ลบคุกกี้ทันที</td></tr>
+  </table></div>
+
+  <h3 id="s1-1-2">1.1.2 การกำหนดพารามิเตอร์ความปลอดภัยและการอ่านค่าคุกกี้</h3>
+  <textarea class="code-src" data-lang="php">
+<?php
+setcookie("theme", "dark", [
+    "expires"  => time() + 86400 * 30,
+    "path"     => "/",          // ใช้ได้ทุกหน้าของเว็บไซต์
+    "secure"   => true,         // ส่งเฉพาะผ่าน HTTPS
+    "httponly" => true,         // JavaScript อ่านไม่ได้ (กันขโมยด้วย XSS)
+    "samesite" => "Lax",        // ไม่แนบคุกกี้เมื่อถูกส่งมาจากเว็บอื่น (กัน CSRF)
+]);
+</textarea>
+  <div class="table-wrap"><table>
+    <tr><th>พารามิเตอร์</th><th>ป้องกันอะไร</th></tr>
+    <tr><td><code>HttpOnly</code></td><td>สคริปต์ XSS ใช้ <code>document.cookie</code> ขโมยคุกกี้ไม่ได้</td></tr>
+    <tr><td><code>Secure</code></td><td>คุกกี้ไม่ถูกส่งผ่านการเชื่อมต่อที่ไม่เข้ารหัส (HTTP) จึงไม่ถูกดักอ่านกลางทาง</td></tr>
+    <tr><td><code>SameSite=Lax/Strict</code></td><td>เว็บอื่นหลอกให้เบราว์เซอร์ส่งคำขอพร้อมคุกกี้ของเราไม่ได้ (CSRF)</td></tr>
+  </table></div>
+  <div class="callout warn"><div class="ct">⚠️ ห้ามเก็บข้อมูลสำคัญในคุกกี้</div><p>ผู้ใช้ <b>เปิดดูและแก้ไขคุกกี้ได้เอง</b> (DevTools → Application → Cookies) ถ้าเก็บ <code>role=admin</code> หรือ <code>user_id=5</code> ในคุกกี้ ผู้ใช้แก้เป็นคนอื่นได้ทันที — คุกกี้เหมาะกับค่าตั้งที่ไม่สำคัญ เช่น ธีม ภาษา ส่วนข้อมูลผู้ใช้ต้องเก็บใน <b>เซสชัน</b></p></div>
+
+  <!-- ===================================================== -->
+  <h2 id="s2">2. การเขียนคำสั่งสร้างและจัดการเซสชันสำหรับยืนยันตัวตน</h2>
+  <h3 id="s2-1">2.1 การเริ่มต้นใช้งานและการจัดการข้อมูลเซสชัน</h3>
+  <p><b>เซสชัน (Session)</b> เก็บข้อมูลผู้ใช้ไว้ <b>บนเซิร์ฟเวอร์</b> แล้วให้เบราว์เซอร์ถือเพียง <b>รหัสเซสชัน</b> (คุกกี้ชื่อ <code>PHPSESSID</code>) เหมือน <b>บัตรรับฝากของ</b> — ลูกค้าถือบัตรหมายเลข ของจริงอยู่ที่เคาน์เตอร์ ผู้ใช้จึงแก้ไขข้อมูลในเซสชันเองไม่ได้</p>
+  <div data-viz="session"></div>
+  <h3 id="s2-1-1">2.1.1 คำสั่งเริ่มต้นใช้งานเซสชันและการบันทึกข้อมูลสถานะผู้ใช้</h3>
+  <textarea class="code-src" data-lang="php">
+<?php
+// login.php
+session_start();                                     // ต้องอยู่บนสุด ก่อนแสดงผลใดๆ
+require_once __DIR__ . "/includes/db.php";
+
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    $stmt = db()->prepare("SELECT id, name, password_hash, role FROM users WHERE username = ?");
+    $stmt->execute([trim($_POST["username"] ?? "")]);
+    $user = $stmt->fetch();
+
+    if ($user && password_verify($_POST["password"] ?? "", $user["password_hash"])) {
+        session_regenerate_id(true);                 // เปลี่ยนรหัสเซสชันใหม่ กันการขโมยเซสชัน
+        $_SESSION["user_id"] = $user["id"];
+        $_SESSION["name"]    = $user["name"];
+        $_SESSION["role"]    = $user["role"];
+        header("Location: dashboard.php");
+        exit;
+    }
+    $error = "ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง";
+}
+</textarea>
+  <div class="callout key"><div class="ct">🔒 การเก็บรหัสผ่านที่ถูกต้อง</div><p>ห้ามเก็บรหัสผ่านเป็นข้อความธรรมดาในฐานข้อมูล ให้ใช้ <code>password_hash($password, PASSWORD_DEFAULT)</code> ตอนสมัครสมาชิก ซึ่งเข้ารหัสแบบทางเดียว (ถอดกลับไม่ได้) และใช้ <code>password_verify()</code> ตรวจตอนล็อกอิน ถ้าฐานข้อมูลรั่ว แฮกเกอร์ก็ไม่ได้รหัสผ่านจริง</p></div>
+  <textarea class="code-src" data-lang="php">
+<?php
+// register-user.php — สมัครสมาชิก
+$hash = password_hash($_POST["password"], PASSWORD_DEFAULT);   // ได้ค่า $2y$10$Hn3... ยาว 60 ตัว
+$stmt = db()->prepare("INSERT INTO users (username, name, password_hash, role) VALUES (?, ?, ?, 'student')");
+$stmt->execute([trim($_POST["username"]), trim($_POST["name"]), $hash]);
+</textarea>
+
+  <h3 id="s2-1-2">2.1.2 การเขียนโค้ดตรวจสอบสิทธิ์ผู้ใช้ก่อนอนุญาตให้เข้าถึงหน้าสงวนสิทธิ์</h3>
+  <textarea class="code-src" data-lang="php">
+<?php
+// includes/auth.php — ฟังก์ชันตรวจสิทธิ์ (เรียกใช้บนสุดของทุกหน้าที่ต้องล็อกอิน)
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
+function requireLogin(): void {
+    if (!isset($_SESSION["user_id"])) {
+        header("Location: login.php");
+        exit;                                        // สำคัญ! ไม่อย่างนั้นโค้ดด้านล่างยังทำงานต่อ
+    }
+}
+
+function requireRole(string $role): void {
+    requireLogin();
+    if (($_SESSION["role"] ?? "") !== $role) {
+        http_response_code(403);
+        exit("คุณไม่มีสิทธิ์เข้าถึงหน้านี้");
+    }
+}
+</textarea>
+  <div class="two-col">
+    <textarea class="code-src" data-lang="php">
+<?php
+// admin/activities.php — เฉพาะครู
+require_once __DIR__ . "/../includes/auth.php";
+requireRole("teacher");
+echo "ยินดีต้อนรับครู " . htmlspecialchars($_SESSION["name"]);
+</textarea>
+    <textarea class="code-src" data-lang="php">
+<?php
+// logout.php — ออกจากระบบ
+session_start();
+$_SESSION = [];
+session_destroy();
+setcookie(session_name(), "", time() - 3600, "/");
+header("Location: login.php");
+exit;
+</textarea>
+  </div>
+
+  <!-- ===================================================== -->
+  <h2 id="s3">3. การเขียนคำสั่งสร้างและตรวจสอบ JSON Web Token</h2>
+  <p>เซสชันเหมาะกับเว็บทั่วไป แต่ระบบสมัยใหม่ที่มี <b>แอปมือถือ</b> หรือ <b>หลายเซิร์ฟเวอร์</b> เรียกใช้ข้อมูลผ่าน <b>API</b> นิยมใช้ <b>JWT (JSON Web Token)</b> แทน — เซิร์ฟเวอร์ไม่ต้องเก็บอะไรไว้เลย เพราะข้อมูลอยู่ในโทเค็นที่ <b>ลงลายเซ็นดิจิทัล</b> ป้องกันการปลอมแปลง เหมือน <b>บัตรนักเรียนที่มีตราประทับของวิทยาลัย</b></p>
+  <h3 id="s3-1">3.1 โครงสร้างและหลักการเข้ารหัสโทเค็นความปลอดภัย</h3>
+  <h3 id="s3-1-1">3.1.1 โครงสร้างส่วนหัว ข้อมูล และลายเซ็นดิจิทัลของโทเค็น</h3>
+  <p>JWT มี 3 ส่วนคั่นด้วยจุด <code><span class="j1">Header</span>.<span class="j2">Payload</span>.<span class="j3">Signature</span></code></p>
+  <ul>
+    <li><b class="j1">Header</b> — บอกชนิดโทเค็นและอัลกอริทึมการลงลายเซ็น เช่น HS256</li>
+    <li><b class="j2">Payload</b> — ข้อมูล (Claims) เช่น <code>sub</code> (รหัสผู้ใช้), <code>role</code>, <code>iat</code> (เวลาที่ออก), <code>exp</code> (เวลาหมดอายุ) — <b>เข้ารหัสแค่ Base64URL ใครก็อ่านได้</b></li>
+    <li><b class="j3">Signature</b> — <code>HMAC-SHA256(header.payload, secret)</code> สร้างได้เฉพาะผู้ที่รู้ secret ถ้าแก้ข้อมูลแม้ 1 ตัวอักษร ลายเซ็นจะไม่ตรงทันที</li>
+  </ul>
+  <p>ทดลองแก้ Payload แล้วดูโทเค็นเปลี่ยน จากนั้นลองเป็นแฮกเกอร์แก้ role เป็น admin โดยไม่รู้ secret:</p>
+  <div data-viz="jwt"></div>
+
+  <h3 id="s3-1-2">3.1.2 การใช้ไลบรารีภายนอกในการสร้างและถอดรหัสโทเค็น</h3>
+  <p>ไม่ควรเขียนการเข้ารหัสเอง ให้ใช้ไลบรารีที่ผ่านการตรวจสอบแล้ว เช่น <b>firebase/php-jwt</b> ติดตั้งด้วย <b>Composer</b> (ตัวจัดการไลบรารีของ PHP)</p>
+  <textarea class="code-src" data-lang="bash">
+cd C:\xampp\htdocs\activity-app
+composer require firebase/php-jwt      # ไลบรารีจะอยู่ในโฟลเดอร์ vendor/
+</textarea>
+  <textarea class="code-src" data-lang="php">
+<?php
+// api/login.php — ล็อกอินแล้วออกโทเค็นให้แอป
+require_once __DIR__ . "/../vendor/autoload.php";
+require_once __DIR__ . "/../includes/db.php";
+use Firebase\JWT\JWT;
+
+header("Content-Type: application/json; charset=utf-8");
+$config = require __DIR__ . "/../config/config.php";
+$input = json_decode(file_get_contents("php://input"), true);   // รับข้อมูล JSON
+
+$stmt = db()->prepare("SELECT id, role, password_hash FROM users WHERE username = ?");
+$stmt->execute([$input["username"] ?? ""]);
+$user = $stmt->fetch();
+
+if (!$user || !password_verify($input["password"] ?? "", $user["password_hash"])) {
+    http_response_code(401);
+    echo json_encode(["error" => "ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง"]);
+    exit;
+}
+$payload = ["sub" => $user["id"], "role" => $user["role"], "iat" => time(), "exp" => time() + 3600];
+echo json_encode(["token" => JWT::encode($payload, $config["jwt_secret"], "HS256")]);
+</textarea>
+
+  <h3 id="s3-2">3.2 การตรวจสอบความถูกต้องและการจัดการข้อผิดพลาดโทเค็น</h3>
+  <h3 id="s3-2-1">3.2.1 การเขียนคำสั่งรับโทเค็นจากส่วนหัวการร้องขอของโปรโตคอล</h3>
+  <p>ผู้ใช้ส่งโทเค็นกลับมาทุกคำขอผ่านส่วนหัว <code>Authorization: Bearer &lt;token&gt;</code></p>
+  <textarea class="code-src" data-lang="php">
+<?php
+// includes/jwt-auth.php — อ่านโทเค็นจากส่วนหัว
+function getBearerToken(): ?string {
+    $header = $_SERVER["HTTP_AUTHORIZATION"] ?? $_SERVER["REDIRECT_HTTP_AUTHORIZATION"] ?? "";
+    if (preg_match('/^Bearer\s+(\S+)$/', $header, $m)) {
+        return $m[1];
+    }
+    return null;
+}
+</textarea>
+  <textarea class="code-src" data-lang="js">
+// ฝั่งผู้ใช้ (JavaScript): เรียก API พร้อมแนบโทเค็น
+const token = localStorage.getItem("token");
+fetch("api/my-activities.php", {
+  headers: { "Authorization": "Bearer " + token }
+})
+  .then(res => res.json())
+  .then(data => console.log(data));
+</textarea>
+  <h3 id="s3-2-2">3.2.2 การดักจับข้อผิดพลาดกรณีโทเค็นหมดอายุหรือถูกแก้ไข</h3>
+  <textarea class="code-src" data-lang="php">
+<?php
+// api/my-activities.php — API ที่ต้องมีโทเค็น
+require_once __DIR__ . "/../vendor/autoload.php";
+require_once __DIR__ . "/../includes/jwt-auth.php";
+use Firebase\JWT\JWT;
+use Firebase\JWT\Key;
+use Firebase\JWT\ExpiredException;
+use Firebase\JWT\SignatureInvalidException;
+
+header("Content-Type: application/json; charset=utf-8");
+$config = require __DIR__ . "/../config/config.php";
+
+function fail(int $code, string $msg): never {
+    http_response_code($code);
+    echo json_encode(["error" => $msg]);
+    exit;
+}
+
+$token = getBearerToken() ?? fail(401, "ไม่พบโทเค็น กรุณาเข้าสู่ระบบ");
+try {
+    $data = JWT::decode($token, new Key($config["jwt_secret"], "HS256"));
+} catch (ExpiredException $e) {
+    fail(401, "โทเค็นหมดอายุ กรุณาเข้าสู่ระบบใหม่");
+} catch (SignatureInvalidException $e) {
+    fail(401, "โทเค็นไม่ถูกต้อง (ถูกแก้ไข)");
+} catch (Exception $e) {
+    fail(401, "โทเค็นไม่ถูกต้อง");
+}
+echo json_encode(["user_id" => $data->sub, "activities" => []]);
+</textarea>
+
+  <h3 id="s3-3" data-toc="สรุป: เปรียบเทียบ Cookie, Session และ JWT">สรุป: เปรียบเทียบ Cookie, Session และ JWT</h3>
+  <div class="table-wrap"><table>
+    <tr><th>หัวข้อ</th><th>Cookie</th><th>Session</th><th>JWT</th></tr>
+    <tr><td>ข้อมูลเก็บที่</td><td>เบราว์เซอร์</td><td>เซิร์ฟเวอร์ (เบราว์เซอร์ถือแค่รหัส)</td><td>ในโทเค็นที่ผู้ใช้ถือ</td></tr>
+    <tr><td>ผู้ใช้แก้ไขได้</td><td class="no">ได้</td><td class="yes">ไม่ได้</td><td class="yes">แก้ได้แต่ลายเซ็นจะไม่ตรง</td></tr>
+    <tr><td>ผู้ใช้อ่านได้</td><td>ได้</td><td>ไม่ได้</td><td>ได้ (ห้ามใส่ความลับ)</td></tr>
+    <tr><td>เหมาะกับ</td><td>ค่าตั้ง เช่น ธีม ภาษา</td><td>ระบบล็อกอินของเว็บทั่วไป</td><td>API, แอปมือถือ, หลายเซิร์ฟเวอร์</td></tr>
+    <tr><td>ยกเลิกการเข้าสู่ระบบ</td><td>ลบคุกกี้</td><td>ทำได้ทันที (session_destroy)</td><td>ยากกว่า ต้องรอหมดอายุหรือทำบัญชีดำ</td></tr>
+  </table></div>
+
+  <!-- ===================================================== -->
+  <h2 id="lab">ใบงานที่ 5: ระบบสมาชิกและยืนยันตัวตน</h2>
+  <div class="lab">
+    <h4>🧩 คำสั่ง</h4>
+    <ol>
+      <li>สร้างตาราง <code>users</code> (id, username, name, password_hash, role) และหน้าสมัครสมาชิกที่ใช้ <code>password_hash()</code></li>
+      <li>หน้า <code>login.php</code> / <code>logout.php</code> ด้วย Session (มี <code>session_regenerate_id</code>)</li>
+      <li><code>includes/auth.php</code> มี <code>requireLogin()</code> และ <code>requireRole()</code> — นักเรียนเห็นหน้า "กิจกรรมของฉัน" ส่วนครูเข้าหน้าจัดการกิจกรรม (จากใบงานที่ 4) ได้เท่านั้น</li>
+      <li>ใช้คุกกี้จำค่าตั้ง "ธีมมืด/สว่าง" ของผู้ใช้ 30 วัน พร้อม HttpOnly และ SameSite</li>
+      <li>(ขั้นสูง) สร้าง <code>api/login.php</code> และ <code>api/my-activities.php</code> ที่ใช้ JWT ทดสอบด้วยโปรแกรม Postman หรือ Thunder Client ใน VS Code ทั้งกรณีโทเค็นถูกต้อง หมดอายุ และถูกแก้ไข</li>
+    </ol>
+    <h4>📊 เกณฑ์การประเมิน (20 คะแนน)</h4>
+    <div class="table-wrap rubric"><table>
+      <tr><th>รายการ</th><th class="c">4</th><th class="c">3</th><th class="c">2</th><th class="c">1</th></tr>
+      <tr><td>สมัครสมาชิกและเก็บรหัสผ่าน</td><td>password_hash ตรวจข้อมูลครบ</td><td>ตรวจข้อมูลไม่ครบ</td><td>เก็บรหัสผ่านแบบอื่น</td><td>เก็บเป็นข้อความธรรมดา</td></tr>
+      <tr><td>Login / Logout ด้วย Session</td><td>ครบ ปลอดภัย</td><td>ไม่ regenerate id</td><td>logout ไม่สมบูรณ์</td><td>ทำงานไม่ได้</td></tr>
+      <tr><td>ตรวจสิทธิ์ตามบทบาท</td><td>ทุกหน้าสงวนสิทธิ์ถูกต้อง</td><td>ขาด 1 หน้า</td><td>ตรวจเฉพาะการล็อกอิน</td><td>ไม่ตรวจ</td></tr>
+      <tr><td>คุกกี้ค่าตั้ง</td><td>มีพารามิเตอร์ความปลอดภัยครบ</td><td>ขาดพารามิเตอร์</td><td>ทำงานไม่ถูกต้อง</td><td>ไม่มี</td></tr>
+      <tr><td>JWT API (ขั้นสูง) / การทดสอบ</td><td>ครบ 3 กรณีทดสอบ</td><td>ทดสอบ 2 กรณี</td><td>สร้างโทเค็นได้</td><td>ไม่มี</td></tr>
+    </table></div>
+  </div>
+
+  <!-- ===================================================== -->
+  <h2 id="quiz">แบบทดสอบท้ายหน่วยที่ 5</h2>
+  <div class="quiz">
+    <div class="q" data-a="3"><p>เหตุใดเว็บแอปพลิเคชันจึงต้องใช้คุกกี้หรือเซสชัน</p><ol class="opts"><li>เพื่อให้เว็บโหลดเร็วขึ้น</li><li>เพื่อเข้ารหัสฐานข้อมูล</li><li>เพราะ HTTP จำสถานะผู้ใช้ระหว่างคำขอไม่ได้</li><li>เพราะ HTML ต้องการ</li></ol><div class="explain">HTTP เป็นแบบไร้สถานะ (Stateless)</div></div>
+    <div class="q" data-a="1"><p>เซิร์ฟเวอร์สั่งให้เบราว์เซอร์เก็บคุกกี้ผ่านส่วนหัว HTTP ใด</p><ol class="opts"><li>Set-Cookie</li><li>Cookie</li><li>Location</li><li>Authorization</li></ol><div class="explain">เซิร์ฟเวอร์ส่ง Set-Cookie ส่วนเบราว์เซอร์ส่ง Cookie กลับมา</div></div>
+    <div class="q" data-a="4"><p>คำสั่งใดใช้ลบคุกกี้ชื่อ theme</p><ol class="opts"><li>unset("theme")</li><li>delete_cookie("theme")</li><li>setcookie("theme", "dark")</li><li>setcookie("theme", "", time() - 3600)</li></ol><div class="explain">ตั้งเวลาหมดอายุเป็นอดีต เบราว์เซอร์จะลบคุกกี้ทิ้ง</div></div>
+    <div class="q" data-a="2"><p>พารามิเตอร์ HttpOnly ของคุกกี้ช่วยป้องกันอะไร</p><ol class="opts"><li>ป้องกันคุกกี้หมดอายุ</li><li>ป้องกัน JavaScript อ่านคุกกี้ (ลดความเสียหายจาก XSS)</li><li>ทำให้คุกกี้ใหญ่ขึ้น</li><li>ทำให้คุกกี้ใช้ได้ทุกเว็บไซต์</li></ol><div class="explain">สคริปต์ที่ถูกฝังจะใช้ document.cookie ขโมยไม่ได้</div></div>
+    <div class="q" data-a="3"><p>ข้อมูลใน $_SESSION ถูกเก็บไว้ที่ใด</p><ol class="opts"><li>ในคุกกี้ของเบราว์เซอร์ทั้งหมด</li><li>ใน URL</li><li>บนเซิร์ฟเวอร์ (เบราว์เซอร์ถือแค่รหัสเซสชัน)</li><li>ในไฟล์ HTML</li></ol><div class="explain">ผู้ใช้จึงแก้ไขข้อมูลเซสชันเองไม่ได้</div></div>
+    <div class="q" data-a="1"><p>ฟังก์ชันใดเหมาะสำหรับเก็บรหัสผ่านลงฐานข้อมูล</p><ol class="opts"><li>password_hash()</li><li>md5()</li><li>base64_encode()</li><li>htmlspecialchars()</li></ol><div class="explain">password_hash เข้ารหัสแบบทางเดียวที่ปลอดภัยและมี salt ในตัว</div></div>
+    <div class="q" data-a="4"><p>ในฟังก์ชัน requireLogin() เหตุใดต้องมีคำสั่ง exit หลัง header("Location: ...")</p><ol class="opts"><li>เพื่อให้หน้าเว็บโหลดเร็ว</li><li>เพราะ header ต้องการ</li><li>เพื่อลบเซสชัน</li><li>เพื่อหยุดไม่ให้โค้ดส่วนที่เหลือ (ข้อมูลสงวนสิทธิ์) ทำงานต่อ</li></ol><div class="explain">header เพียงบอกให้เบราว์เซอร์ย้ายหน้า แต่สคริปต์ยังทำงานต่อถ้าไม่ exit</div></div>
+    <div class="q" data-a="2"><p>JWT ประกอบด้วย 3 ส่วนใด</p><ol class="opts"><li>Username.Password.Role</li><li>Header.Payload.Signature</li><li>Cookie.Session.Token</li><li>Request.Response.Body</li></ol><div class="explain">ส่วนหัว ข้อมูล และลายเซ็นดิจิทัล</div></div>
+    <div class="q" data-a="3"><p>ข้อใดถูกต้องเกี่ยวกับ Payload ของ JWT</p><ol class="opts"><li>เข้ารหัสลับ ไม่มีใครอ่านได้</li><li>ควรเก็บรหัสผ่านไว้</li><li>ใครก็ถอดอ่านได้ ห้ามใส่ข้อมูลลับ</li><li>แก้ไขได้โดยลายเซ็นยังถูกต้อง</li></ol><div class="explain">Payload เป็นเพียง Base64URL ส่วนลายเซ็นป้องกันการแก้ไข ไม่ได้ป้องกันการอ่าน</div></div>
+    <div class="q" data-a="1"><p>เมื่อตรวจสอบ JWT แล้วพบว่าหมดอายุ API ควรตอบกลับด้วยรหัสสถานะใด</p><ol class="opts"><li>401 Unauthorized</li><li>200 OK</li><li>404 Not Found</li><li>302 Found</li></ol><div class="explain">401 หมายถึงยังไม่ได้ยืนยันตัวตนหรือข้อมูลยืนยันตัวตนไม่ถูกต้อง</div></div>
+  </div>
+
+  <nav class="pager">
+    <a href="unit-4.html"><small>← ก่อนหน้า</small>หน่วยที่ 4 ฐานข้อมูลและ CRUD</a>
+    <a class="next" href="unit-6.html"><small>ถัดไป →</small>หน่วยที่ 6 ทดสอบและประเมินผลระบบ</a>
+  </nav>
+</main>
+</div>
+<script src="../../assets/js/engine.js"></script>
+<script src="../../assets/js/web-langs.js"></script>
+<script src="../../assets/js/viz-web.js"></script>
+<script src="../../assets/js/viz-web-state.js"></script>
+<script src="../../assets/js/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>หน่วยที่ 1 โครงสร้างและส่วนติดต่อผู้ใช้</title>
+<meta name="description" content="หน่วยที่ 1 พัฒนาโครงสร้างและส่วนติดต่อผู้ใช้เว็บแอปพลิเคชัน: Client-Server, โครงสร้างโปรเจกต์, XAMPP, PHP เบื้องต้น, Bootstrap, Git">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="btn-menu" aria-label="เปิดสารบัญ">☰</button>
+  <a class="brand" href="../../index.html"><span class="brand-logo">IT</span><span>IT Tech Class</span></a>
+  <nav class="crumbs">› <a href="index.html">21901-2003</a> › <span>หน่วยที่ 1</span></nav>
+  <div class="top-actions">
+    <button class="icon-btn hide-sm" id="btn-present" title="โหมดนำเสนอ (ซ่อนสารบัญ)">🖥️ นำเสนอ</button>
+    <button class="icon-btn" id="btn-font" title="ปรับขนาดตัวอักษร">A±</button>
+    <button class="icon-btn" id="btn-theme" title="สลับธีมมืด/สว่าง">🌙</button>
+  </div>
+</header>
+
+<div class="layout">
+<aside class="toc">
+  <h4>หน่วยที่ 1</h4>
+  <nav id="toc-list"></nav>
+  <div class="unit-nav">
+    <h4>หน่วยอื่น</h4>
+    <a href="unit-0.html">0 ทบทวน HTML/CSS</a><a href="unit-2.html">2 โมดูลฟังก์ชัน</a><a href="unit-3.html">3 ฟอร์มและการตรวจสอบ</a>
+    <a href="unit-4.html">4 ฐานข้อมูล</a><a href="unit-5.html">5 Cookies / Session / JWT</a><a href="unit-6.html">6 ทดสอบและเปิดใช้งานจริง</a>
+  </div>
+</aside>
+
+<main class="content">
+  <section class="hero" style="background:linear-gradient(135deg,#0f766e 0%,#2a62d6 100%)">
+    <div class="kicker">หน่วยที่ 1 · 21901-2003</div>
+    <h1>พัฒนาโครงสร้างและส่วนติดต่อผู้ใช้เว็บแอปพลิเคชัน</h1>
+    <p>ผลลัพธ์การเรียนรู้: ออกแบบโครงสร้างแฟ้มข้อมูลและสร้างหน้าจอส่วนติดต่อผู้ใช้ของเว็บแอปพลิเคชันให้พร้อมใช้งานจริง</p>
+    <div class="chips"><span class="chip">Client-Server</span><span class="chip">XAMPP</span><span class="chip">PHP เบื้องต้น</span><span class="chip">Bootstrap</span><span class="chip">Responsive</span><span class="chip">Git</span></div>
+    <a class="dl-btn" href="docs/21901-2003-unit-1.pdf" download="เอกสารประกอบการเรียน-เว็บ-หน่วยที่1.pdf">📄 ดาวน์โหลดเอกสารประกอบการเรียน (PDF)</a>
+  </section>
+
+  <div class="unit-box">
+    <div class="card"><h4>🎯 หัวข้อหลักของหน่วย</h4><ol>
+      <li>วิเคราะห์และวางโครงสร้างแฟ้มข้อมูลโปรแกรมเว็บแอปพลิเคชัน</li>
+      <li>เขียนคำสั่งแสดงผลและสร้างส่วนติดต่อผู้ใช้</li>
+      <li>ดูแลรักษาซอร์สโค้ดและสภาพแวดล้อมการพัฒนา</li></ol></div>
+    <div class="card"><h4>🧩 ชิ้นงานประจำหน่วย</h4>
+      <p style="margin:0">โครงสร้างโปรเจกต์ "ระบบลงทะเบียนกิจกรรม" พร้อมหน้าแรกที่ใช้ header/footer ร่วมกัน รองรับมือถือ และเก็บบน GitHub</p>
+      <p class="meta" style="margin-top:8px">ดูรายละเอียดในหัวข้อ <a href="#lab">ใบงาน</a></p></div>
+  </div>
+
+  <div class="callout tip no-print"><div class="ct">🐍 เคยเรียน Python มาแล้ว?</div><p>PHP มีแนวคิดเหมือน Python เกือบทั้งหมด (ตัวแปร if loop function) ต่างกันที่การเขียน — ดูตารางเทียบในหัวข้อ 2.1.2 และกดปุ่ม <b>🇹🇭 แปลเป็นภาษาไทย</b> ที่โค้ดทุกจุดได้</p></div>
+
+  <!-- ===================================================== -->
+  <h2 id="s1">1. สถาปัตยกรรมและโครงสร้างแฟ้มข้อมูลโปรแกรมเว็บแอปพลิเคชัน</h2>
+  <h3 id="s1-1">1.1 ความรู้พื้นฐานเกี่ยวกับสถาปัตยกรรมระบบเว็บแอปพลิเคชัน</h3>
+  <h3 id="s1-1-1">1.1.1 หลักการทำงานของระบบเว็บแอปพลิเคชันแบบไคลเอนต์เซิร์ฟเวอร์</h3>
+  <p><b>เว็บแอปพลิเคชัน (Web Application)</b> คือ โปรแกรมที่ใช้งานผ่านเว็บเบราว์เซอร์ เช่น ระบบลงทะเบียนเรียน ระบบร้านค้าออนไลน์ ทำงานแบบ <b>ไคลเอนต์–เซิร์ฟเวอร์ (Client–Server)</b></p>
+  <ul>
+    <li><b>ไคลเอนต์ (Client)</b> — เครื่องของผู้ใช้ที่เปิดเว็บเบราว์เซอร์ ทำหน้าที่ <b>ส่งคำขอ (Request)</b> และแสดงผล</li>
+    <li><b>เซิร์ฟเวอร์ (Server)</b> — เครื่องที่ติดตั้งเว็บเซิร์ฟเวอร์ (เช่น Apache) ทำหน้าที่ <b>ประมวลผลและส่งคำตอบ (Response)</b></li>
+    <li>ทั้งสองฝั่งสื่อสารกันด้วยโปรโตคอล <b>HTTP</b> (หรือ HTTPS ที่เข้ารหัสแล้ว)</li>
+  </ul>
+  <div class="callout analogy"><div class="ct">🍜 เปรียบเหมือนร้านอาหาร</div><p>ลูกค้า (Client) สั่งอาหารผ่านพนักงาน (Request) → ห้องครัว (Server) ปรุงอาหารตามสั่ง อาจไปหยิบวัตถุดิบในคลัง (Database) → พนักงานนำอาหารมาเสิร์ฟ (Response) ลูกค้าไม่เห็นว่าในครัวทำอะไร เห็นแค่อาหารที่เสร็จแล้ว (HTML)</p></div>
+  <div data-viz="clientserver"></div>
+
+  <h3 id="s1-1-2">1.1.2 ความแตกต่างระหว่างเว็บไซต์แบบสถิตและเว็บแอปพลิเคชันแบบพลวัต</h3>
+  <div class="table-wrap"><table>
+    <tr><th>หัวข้อ</th><th>เว็บไซต์แบบสถิต (Static)</th><th>เว็บแอปพลิเคชันแบบพลวัต (Dynamic)</th></tr>
+    <tr><td>ไฟล์</td><td>.html .css .js</td><td>.php (มีโค้ดที่ประมวลผลบนเซิร์ฟเวอร์)</td></tr>
+    <tr><td>เนื้อหา</td><td>เหมือนเดิมทุกครั้ง ทุกคนเห็นเหมือนกัน</td><td>สร้างใหม่ทุกครั้ง เปลี่ยนตามผู้ใช้ เวลา หรือข้อมูล</td></tr>
+    <tr><td>ฐานข้อมูล</td><td>ไม่มี</td><td>มี (MySQL ฯลฯ)</td></tr>
+    <tr><td>การแก้ไขเนื้อหา</td><td>ต้องแก้ไฟล์ด้วยโปรแกรมเมอร์</td><td>ผู้ดูแลแก้ผ่านหน้าเว็บได้เลย</td></tr>
+    <tr><td>ตัวอย่าง</td><td>หน้าแนะนำร้าน, เว็บพอร์ตโฟลิโอ</td><td>Facebook, ระบบลงทะเบียน, ร้านค้าออนไลน์</td></tr>
+  </table></div>
+
+  <h3 id="s1-2">1.2 โครงสร้างและการจัดหมวดหมู่แฟ้มข้อมูลในโครงการ</h3>
+  <h3 id="s1-2-1">1.2.1 แนวทางการจัดวางแฟ้มข้อมูลเพื่อความสะดวกในการบำรุงรักษา</h3>
+  <p>โปรเจกต์ที่ดีต้อง <b>แยกไฟล์ตามหน้าที่</b> ทำให้หาไฟล์ง่าย แก้ไขจุดเดียวมีผลทั้งระบบ และทำงานเป็นทีมได้ไม่ชนกัน นี่คือโครงสร้างของโครงงานในวิชานี้</p>
+  <div class="two-col">
+    <div class="ftree"><ul><li>📁 <b>activity-app/</b>
+      <ul>
+        <li>📄 index.php <span style="color:var(--muted)">— หน้าแรก</span></li>
+        <li>📄 activity.php · register.php · login.php</li>
+        <li>📁 includes/ <span style="color:var(--muted)">— ไฟล์ที่ใช้ร่วมกัน</span>
+          <ul><li>📄 header.php · footer.php</li><li>📄 functions.php · db.php</li></ul></li>
+        <li>📁 config/
+          <ul><li>📄 config.php <span style="color:var(--bad)">— รหัสผ่าน (ห้ามขึ้น Git)</span></li></ul></li>
+        <li>📁 assets/
+          <ul><li>📁 css/ · 📁 js/ · 📁 images/</li></ul></li>
+        <li>📁 uploads/ <span style="color:var(--muted)">— ไฟล์ที่ผู้ใช้อัปโหลด</span></li>
+        <li>📁 tests/ <span style="color:var(--muted)">— ไฟล์ทดสอบ (หน่วย 6)</span></li>
+        <li>📄 README.md · .gitignore</li>
+      </ul></li></ul></div>
+    <div>
+      <p><b>หลักการ</b></p>
+      <ul>
+        <li>ส่วนที่ซ้ำทุกหน้า (เมนู ส่วนท้าย) แยกไว้ใน <code>includes/</code> แล้วดึงมาใช้ด้วย <code>require</code></li>
+        <li>ไฟล์ตั้งค่าที่มีรหัสผ่านอยู่ใน <code>config/</code> และ <b>ห้ามอัปโหลดขึ้น Git</b></li>
+        <li>ไฟล์ CSS, JS, รูปภาพ แยกไว้ใน <code>assets/</code></li>
+        <li>ไฟล์ที่ผู้ใช้อัปโหลดแยกไว้ใน <code>uploads/</code> และห้ามรันเป็นโค้ด</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 id="s1-2-2">1.2.2 เกณฑ์การตั้งชื่อไฟล์และไดเรกทอรีตามมาตรฐานสากล</h3>
+  <div class="table-wrap"><table>
+    <tr><th>กฎ</th><th class="yes">✔ ควร</th><th class="no">✘ ไม่ควร</th></tr>
+    <tr><td>ใช้ตัวพิมพ์เล็กภาษาอังกฤษทั้งหมด (เซิร์ฟเวอร์ Linux แยกตัวพิมพ์ใหญ่-เล็ก)</td><td><code>about.php</code></td><td><code>About.PHP</code></td></tr>
+    <tr><td>ห้ามเว้นวรรค ใช้ขีด <code>-</code> หรือขีดล่าง <code>_</code> แทน</td><td><code>activity-list.php</code></td><td><code>activity list.php</code></td></tr>
+    <tr><td>ห้ามใช้ภาษาไทยหรืออักขระพิเศษ</td><td><code>register.php</code></td><td><code>ลงทะเบียน.php</code>, <code>reg@1.php</code></td></tr>
+    <tr><td>ตั้งชื่อสื่อความหมาย</td><td><code>login.php</code></td><td><code>page2.php</code>, <code>new_final2.php</code></td></tr>
+    <tr><td>หน้าแรกของโฟลเดอร์ชื่อ <code>index</code></td><td><code>index.php</code></td><td><code>home_page.php</code></td></tr>
+  </table></div>
+
+  <h3 id="s1-3">1.3 การเตรียมสภาพแวดล้อมสำหรับการพัฒนาเว็บแอปพลิเคชัน</h3>
+  <h3 id="s1-3-1">1.3.1 การติดตั้งและตั้งค่าซอฟต์แวร์เครื่องมือพัฒนาโปรแกรม</h3>
+  <ol>
+    <li>ติดตั้ง <b>Visual Studio Code</b> จาก code.visualstudio.com</li>
+    <li>ติดตั้งส่วนขยาย (Extensions): <b>PHP Intelephense</b> (เติมคำ ตรวจข้อผิดพลาด), <b>Prettier</b> (จัดรูปแบบโค้ด), <b>Thai Language Pack</b> (ถ้าต้องการเมนูภาษาไทย)</li>
+    <li>ตั้งค่า <code>Files: Encoding</code> เป็น <b>UTF-8</b> เพื่อให้ภาษาไทยไม่เพี้ยน</li>
+    <li>ติดตั้ง <b>Git</b> จาก git-scm.com แล้วตั้งชื่อผู้ใช้ด้วยคำสั่ง <code>git config --global user.name "ชื่อของเรา"</code></li>
+  </ol>
+  <h3 id="s1-3-2">1.3.2 การติดตั้งและกำหนดค่าเว็บเซิร์ฟเวอร์จำลองเพื่อทดสอบระบบ</h3>
+  <p><b>XAMPP</b> คือชุดโปรแกรมที่จำลองเครื่องของเราให้เป็นเซิร์ฟเวอร์ ประกอบด้วย <b>A</b>pache (เว็บเซิร์ฟเวอร์), <b>M</b>ariaDB/MySQL (ฐานข้อมูล), <b>P</b>HP และ <b>P</b>erl</p>
+  <div data-viz="steps" data-title="ขั้นตอนติดตั้งและทดสอบ XAMPP">
+    <div class="step" data-title="ดาวน์โหลดและติดตั้ง"><p>ดาวน์โหลด XAMPP เวอร์ชันที่มี <b>PHP 8.2 ขึ้นไป</b> จาก apachefriends.org แล้วติดตั้งที่ <code>C:\xampp</code> (ค่าเริ่มต้น) — ไม่ควรติดตั้งใน Program Files เพราะติดเรื่องสิทธิ์การเขียนไฟล์</p></div>
+    <div class="step" data-title="เปิด XAMPP Control Panel"><p>กดปุ่ม <b>Start</b> ที่ <b>Apache</b> และ <b>MySQL</b> ถ้าขึ้นสีเขียวแสดงว่าทำงานแล้ว</p><p class="meta">ถ้า Apache เปิดไม่ได้ มักเกิดจากพอร์ต 80 ถูกโปรแกรมอื่นใช้ (เช่น Skype, IIS) ให้กด Config → httpd.conf เปลี่ยน <code>Listen 80</code> เป็น <code>Listen 8080</code> แล้วเข้าเว็บด้วย <code>localhost:8080</code></p></div>
+    <div class="step" data-title="สร้างโฟลเดอร์โปรเจกต์ใน htdocs"><p>ไฟล์เว็บทั้งหมดต้องอยู่ใน <code>C:\xampp\htdocs\</code> ให้สร้างโฟลเดอร์ <code>activity-app</code> แล้วเปิดโฟลเดอร์นี้ด้วย VS Code</p></div>
+    <div class="step" data-title="ทดสอบไฟล์ PHP แรก"><p>สร้างไฟล์ <code>index.php</code> พิมพ์ <code>&lt;?php echo "XAMPP พร้อมใช้งาน"; ?&gt;</code> แล้วเปิดเบราว์เซอร์ไปที่ <code>http://localhost/activity-app/</code></p><p class="meta">ห้ามเปิดไฟล์ .php ด้วยการดับเบิลคลิก (file:///...) เพราะเบราว์เซอร์ประมวลผล PHP ไม่ได้ ต้องเปิดผ่าน localhost เสมอ</p></div>
+    <div class="step" data-title="ตรวจสอบเวอร์ชันและการตั้งค่า"><p>สร้างไฟล์ <code>info.php</code> ที่มีคำสั่ง <code>&lt;?php phpinfo(); ?&gt;</code> เพื่อดูเวอร์ชัน PHP และค่าต่าง ๆ — <b>ลบไฟล์นี้ทิ้งก่อนนำขึ้นเซิร์ฟเวอร์จริง</b> เพราะเปิดเผยข้อมูลระบบ</p></div>
+    <div class="step" data-title="เปิด phpMyAdmin"><p>เข้า <code>http://localhost/phpmyadmin</code> เพื่อจัดการฐานข้อมูลผ่านหน้าเว็บ (ใช้ในหน่วยที่ 4)</p></div>
+  </div>
+
+  <!-- ===================================================== -->
+  <h2 id="s2">2. องค์ประกอบการแสดงผลและส่วนติดต่อผู้ใช้เว็บแอปพลิเคชัน</h2>
+  <h3 id="s2-1">2.1 รูปแบบคำสั่งและไวยากรณ์ภาษาคอมพิวเตอร์สำหรับการแสดงผล</h3>
+  <h3 id="s2-1-1">2.1.1 โครงสร้างคำสั่งพื้นฐานในการแสดงข้อความและสื่อมัลติมีเดีย</h3>
+  <p>โค้ด PHP เขียนอยู่ระหว่าง <code>&lt;?php</code> และ <code>?&gt;</code> คำสั่งแสดงผลหลักคือ <code>echo</code> ซึ่ง <b>เขียนข้อความหรือ HTML ส่งออกไปที่เบราว์เซอร์</b></p>
+  <div data-viz="phptrace" data-ex="echo"></div>
+  <textarea class="code-src" data-lang="php">
+<?php
+$title = "ค่ายพัฒนาเว็บไซต์";
+$image = "assets/images/camp.jpg";
+$video = "assets/videos/intro.mp4";
+
+echo "<h2>$title</h2>";                                   // ข้อความ
+echo "<img src='$image' alt='$title' width='400'>";        // รูปภาพ
+echo "<video src='$video' controls width='400'></video>";  // วิดีโอ
+echo "<audio src='assets/sound/bell.mp3' controls></audio>"; // เสียง
+print "<p>print ใช้แสดงผลได้เหมือน echo</p>";
+?>
+</textarea>
+  <div class="callout key"><div class="ct">🔑 เครื่องหมายคำพูดเดี่ยว ' ' กับคู่ " "</div><p>ใน <code>" "</code> ตัวแปรจะถูกแทนค่า เช่น <code>"สวัสดี $name"</code> → สวัสดี สมชาย ส่วนใน <code>' '</code> จะแสดงตามตัวอักษร เช่น <code>'สวัสดี $name'</code> → สวัสดี $name</p></div>
+
+  <h3 id="s2-1-2">2.1.2 เทคนิคการแทรกโค้ดภาษาคอมพิวเตอร์ในไฟล์โครงสร้างหน้าเว็บ</h3>
+  <p>ไฟล์ .php สามารถเขียน HTML ปกติ แล้ว <b>แทรก PHP เฉพาะจุดที่ต้องการข้อมูล</b> ได้ — วิธีนี้อ่านง่ายกว่าการ echo HTML ทั้งหน้า</p>
+  <textarea class="code-src" data-lang="php">
+<?php
+$activities = ["ค่ายพัฒนาเว็บไซต์", "แข่งขันเขียนโปรแกรม", "อบรมความปลอดภัยไซเบอร์"];
+$today = date("d/m/Y");
+?>
+<!DOCTYPE html>
+<html lang="th">
+<body>
+  <h1>กิจกรรมประจำวันที่ <?= $today ?></h1>
+  <ul>
+    <?php foreach ($activities as $a): ?>
+      <li><?= htmlspecialchars($a) ?></li>
+    <?php endforeach; ?>
+  </ul>
+  <p>มีทั้งหมด <?= count($activities) ?> กิจกรรม</p>
+</body>
+</html>
+</textarea>
+  <ul>
+    <li><code>&lt;?= $x ?&gt;</code> คือรูปแบบย่อของ <code>&lt;?php echo $x; ?&gt;</code></li>
+    <li><code>foreach (...):</code> ... <code>endforeach;</code> คือรูปแบบที่อ่านง่ายเมื่อแทรกใน HTML (ใช้ได้กับ <code>if: ... endif;</code> ด้วย)</li>
+    <li>ใช้ <code>require "includes/header.php";</code> ดึงส่วนหัวที่ใช้ร่วมกันมาใส่ทุกหน้า</li>
+  </ul>
+  <div data-viz="phptrace" data-ex="loop"></div>
+  <p><b>ตารางเทียบ PHP กับ Python</b> (สำหรับนักเรียนที่เรียน Python มาแล้ว)</p>
+  <div class="table-wrap"><table>
+    <tr><th>เรื่อง</th><th>Python</th><th>PHP</th></tr>
+    <tr><td>ตัวแปร</td><td><code>name = "ก้อง"</code></td><td><code>$name = "ก้อง";</code> (มี $ และ ;)</td></tr>
+    <tr><td>แสดงผล</td><td><code>print("สวัสดี", name)</code></td><td><code>echo "สวัสดี " . $name;</code></td></tr>
+    <tr><td>ต่อข้อความ</td><td><code>"a" + "b"</code></td><td><code>"a" . "b"</code></td></tr>
+    <tr><td>เงื่อนไข</td><td><code>if x &gt; 5:</code> + ย่อหน้า</td><td><code>if ($x &gt; 5) { ... }</code></td></tr>
+    <tr><td>ลูป</td><td><code>for i in range(1, 6):</code></td><td><code>for ($i = 1; $i &lt;= 5; $i++) { }</code></td></tr>
+    <tr><td>ลิสต์/อาร์เรย์</td><td><code>a = [1, 2]</code>, <code>d = {"k": 1}</code></td><td><code>$a = [1, 2];</code>, <code>$d = ["k" =&gt; 1];</code></td></tr>
+    <tr><td>ฟังก์ชัน</td><td><code>def f(x): return x</code></td><td><code>function f($x) { return $x; }</code></td></tr>
+  </table></div>
+
+  <h3 id="s2-2">2.2 การออกแบบส่วนติดต่อผู้ใช้ที่เน้นประสบการณ์ผู้ใช้</h3>
+  <h3 id="s2-2-1">2.2.1 หลักการออกแบบส่วนติดต่อผู้ใช้และการจัดวางเลย์เอาต์หน้าเว็บ</h3>
+  <div class="grid">
+    <div class="card"><h4 style="margin-top:0">🧭 สม่ำเสมอ (Consistency)</h4><p>เมนู ปุ่ม สี และตำแหน่งเหมือนกันทุกหน้า ผู้ใช้ไม่ต้องเรียนรู้ใหม่</p></div>
+    <div class="card"><h4 style="margin-top:0">📐 ลำดับความสำคัญ (Hierarchy)</h4><p>สิ่งสำคัญใหญ่และเด่นกว่า เช่น หัวข้อ ปุ่มลงทะเบียน</p></div>
+    <div class="card"><h4 style="margin-top:0">🌬️ พื้นที่ว่าง (Whitespace)</h4><p>เว้นระยะให้ตาได้พัก ไม่อัดเนื้อหาแน่นเกินไป</p></div>
+    <div class="card"><h4 style="margin-top:0">🎨 ความต่างของสี (Contrast)</h4><p>ตัวอักษรกับพื้นหลังต่างกันชัดเจน อ่านง่าย</p></div>
+    <div class="card"><h4 style="margin-top:0">💬 บอกผลการกระทำ (Feedback)</h4><p>กดแล้วต้องรู้ว่าเกิดอะไรขึ้น เช่น "บันทึกสำเร็จ" หรือแจ้งข้อผิดพลาดชัดเจน</p></div>
+    <div class="card"><h4 style="margin-top:0">📱 มือถือมาก่อน (Mobile First)</h4><p>ผู้ใช้ส่วนใหญ่เข้าเว็บจากมือถือ ออกแบบจอเล็กก่อนแล้วขยาย</p></div>
+  </div>
+  <h3 id="s2-2-2">2.2.2 การประยุกต์ใช้เฟรมเวิร์กภาษาจัดรูปแบบหน้าเว็บเพื่อความสมบูรณ์</h3>
+  <p><b>Bootstrap</b> คือ เฟรมเวิร์ก CSS ที่มีส่วนประกอบสำเร็จรูป (ปุ่ม เมนู การ์ด ฟอร์ม ตาราง) และระบบ <b>Grid 12 คอลัมน์</b> สำหรับจัดเลย์เอาต์ที่รองรับทุกขนาดจอ ใช้งานโดยเพิ่มลิงก์ CDN แล้วใส่ <code>class</code> ที่กำหนด (ห้องทดลองนี้ต้องต่ออินเทอร์เน็ต)</p>
+  <div data-viz="playground" data-title="หน้าแรกของระบบด้วย Bootstrap 5 (ลองกด 📱 มือถือ)" data-height="420"><textarea class="pg-src">
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar navbar-dark bg-success px-3">
+    <span class="navbar-brand">🎯 ระบบลงทะเบียนกิจกรรม</span>
+    <a class="btn btn-light btn-sm" href="#">เข้าสู่ระบบ</a>
+  </nav>
+  <div class="container py-3">
+    <h4 class="mb-3">กิจกรรมที่เปิดรับสมัคร</h4>
+    <div class="row g-3">
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="card h-100"><div class="card-body">
+          <h5 class="card-title">ค่ายพัฒนาเว็บไซต์</h5>
+          <p class="card-text text-muted">10 ม.ค. · เหลือ 12 ที่</p>
+          <a href="#" class="btn btn-primary">ลงทะเบียน</a>
+        </div></div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="card h-100"><div class="card-body">
+          <h5 class="card-title">แข่งขันเขียนโปรแกรม</h5>
+          <p class="card-text text-muted">15 ม.ค. · เหลือ 3 ที่</p>
+          <a href="#" class="btn btn-primary">ลงทะเบียน</a>
+        </div></div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="card h-100"><div class="card-body">
+          <h5 class="card-title">อบรมความปลอดภัยไซเบอร์</h5>
+          <p class="card-text text-muted">20 ม.ค. · เต็มแล้ว</p>
+          <a href="#" class="btn btn-secondary disabled">เต็ม</a>
+        </div></div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
+</textarea></div>
+  <div class="table-wrap"><table>
+    <tr><th>class ของ Grid</th><th>ความหมาย</th></tr>
+    <tr><td><code>container</code></td><td>กล่องหลักจัดกึ่งกลาง มีระยะขอบ</td></tr>
+    <tr><td><code>row</code></td><td>แถว (ต้องครอบคอลัมน์เสมอ)</td></tr>
+    <tr><td><code>col-12</code></td><td>บนมือถือ กว้าง 12/12 = เต็มแถว</td></tr>
+    <tr><td><code>col-md-6</code></td><td>จอแท็บเล็ตขึ้นไป (≥ 768px) กว้าง 6/12 = ครึ่งแถว</td></tr>
+    <tr><td><code>col-lg-4</code></td><td>จอคอมพิวเตอร์ (≥ 992px) กว้าง 4/12 = 1 ใน 3 แถว</td></tr>
+  </table></div>
+
+  <h3 id="s2-3">2.3 การทดสอบและการแสดงผลบนเว็บบราวเซอร์ที่หลากหลาย</h3>
+  <h3 id="s2-3-1">2.3.1 การตรวจสอบการแสดงผลหน้าเว็บด้วยเครื่องมือตรวจสอบรหัส</h3>
+  <ul>
+    <li><b>W3C Markup Validator</b> (validator.w3.org) — ตรวจว่า HTML เขียนถูกต้องตามมาตรฐาน เช่น ลืมปิดแท็ก ใช้แท็กซ้อนผิด ใส่ id ซ้ำ</li>
+    <li><b>DevTools</b> (<kbd>F12</kbd>) — แท็บ Console ดูข้อผิดพลาด แท็บ Elements ตรวจ CSS ที่ถูกใช้จริง</li>
+    <li><b>Lighthouse</b> (ใน DevTools) — ให้คะแนนความเร็ว การเข้าถึง (Accessibility) และแนวปฏิบัติที่ดี</li>
+    <li>ทดสอบบนเบราว์เซอร์อย่างน้อย 2 ตัว (Chrome, Edge/Firefox) และบนมือถือจริง</li>
+  </ul>
+  <h3 id="s2-3-2">2.3.2 แนวทางการปรับแก้โค้ดเพื่อให้รองรับการแสดงผลทุกขนาดหน้าจอ</h3>
+  <p><b>Responsive Web Design</b> คือ การออกแบบให้หน้าเว็บปรับตัวตามขนาดจอ ต้องมี 3 อย่าง: แท็ก <code>viewport</code>, หน่วยที่ยืดหยุ่น (<code>%</code>, <code>rem</code>, <code>fr</code>) และ <b>Media Query</b> — ลองกดปุ่มขนาดจอเพื่อดูการเปลี่ยนแปลง</p>
+  <div data-viz="playground" data-title="Media Query — เปลี่ยนเลย์เอาต์ตามขนาดจอ" data-height="320"><textarea class="pg-src">
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  body { font-family: sans-serif; margin: 0; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; padding: 10px; }
+  .item { background: #dbeafe; padding: 20px; border-radius: 8px; text-align: center; }
+  .note { background: #fef3c7; padding: 8px; text-align: center; }
+  .note::after { content: "จอใหญ่: 3 คอลัมน์"; }
+
+  @media (max-width: 768px) {
+    .grid { grid-template-columns: 1fr 1fr; }
+    .note::after { content: "แท็บเล็ต: 2 คอลัมน์"; }
+  }
+  @media (max-width: 480px) {
+    .grid { grid-template-columns: 1fr; }
+    .note::after { content: "มือถือ: 1 คอลัมน์"; }
+  }
+</style>
+</head>
+<body>
+  <div class="note"></div>
+  <div class="grid">
+    <div class="item">1</div><div class="item">2</div><div class="item">3</div>
+    <div class="item">4</div><div class="item">5</div><div class="item">6</div>
+  </div>
+</body>
+</html>
+</textarea></div>
+  <div class="callout warn"><div class="ct">⚠️ อย่าลืมแท็ก viewport</div><p>ถ้าไม่มี <code>&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;</code> มือถือจะย่อหน้าเว็บทั้งหน้าให้เล็กลงแทนการใช้ Media Query</p></div>
+
+  <!-- ===================================================== -->
+  <h2 id="s3">3. การดูแลรักษาซอร์สโค้ดและสภาพแวดล้อมการพัฒนา</h2>
+  <h3 id="s3-1">3.1 หลักการทำงานของระบบควบคุมเวอร์ชันซอร์สโค้ด</h3>
+  <h3 id="s3-1-1">3.1.1 ความสำคัญและประโยชน์ของการใช้งานระบบควบคุมเวอร์ชัน</h3>
+  <ul>
+    <li><b>ย้อนกลับได้</b> — แก้แล้วพัง กลับไปเวอร์ชันที่ทำงานได้ (ไม่ต้องมีไฟล์ <code>index_final_จริง2.php</code> อีกต่อไป)</li>
+    <li><b>รู้ว่าใครแก้อะไร เมื่อไร</b> — ตรวจสอบย้อนหลังได้ทุกบรรทัด</li>
+    <li><b>ทำงานเป็นทีม</b> — หลายคนแก้โปรเจกต์เดียวกันพร้อมกันได้ด้วย branch</li>
+    <li><b>สำรองข้อมูล</b> — โค้ดอยู่บน GitHub แม้คอมพิวเตอร์เสียก็ไม่หาย</li>
+  </ul>
+  <h3 id="s3-1-2">3.1.2 คำสั่งพื้นฐานในการติดตามและบันทึกความเปลี่ยนแปลงของโค้ด</h3>
+  <div data-viz="git"></div>
+  <textarea class="code-src" data-lang="bash">
+git init                          # เริ่มใช้ Git ในโฟลเดอร์โปรเจกต์
+git status                        # ดูว่าไฟล์ใดถูกแก้ไข
+git add .                         # เตรียมบันทึกทุกไฟล์ที่แก้
+git commit -m "เพิ่มหน้าแรกและเมนู"   # บันทึกเวอร์ชัน
+git log --oneline                 # ดูประวัติ
+git diff                          # ดูว่าแก้บรรทัดไหนบ้าง
+</textarea>
+
+  <h3 id="s3-2">3.2 การจัดการคลังเก็บโค้ดบนระบบส่วนกลางหรือคลาวด์</h3>
+  <h3 id="s3-2-1">3.2.1 ขั้นตอนการสร้างและจัดการคลังเก็บโค้ดโครงการเว็บแอปพลิเคชัน</h3>
+  <ol>
+    <li>เข้า github.com → <b>New repository</b> → ตั้งชื่อ <code>activity-app</code> → เลือก <b>Private</b> (ถ้ายังไม่ต้องการเผยแพร่)</li>
+    <li>เชื่อมโปรเจกต์ในเครื่องกับ GitHub แล้วส่งขึ้นครั้งแรก</li>
+  </ol>
+  <textarea class="code-src" data-lang="bash">
+git remote add origin https://github.com/ชื่อผู้ใช้/activity-app.git
+git branch -M main
+git push -u origin main           # ส่งขึ้นครั้งแรก
+git pull                          # ดึงงานล่าสุดของเพื่อนก่อนเริ่มงาน
+git clone https://github.com/ชื่อผู้ใช้/activity-app.git   # คัดลอกโปรเจกต์ไปเครื่องอื่น
+</textarea>
+
+  <h3 id="s3-2-2">3.2.2 ข้อควรระวังในการอัปโหลดข้อมูลความลับขึ้นสู่คลังเก็บโค้ด</h3>
+  <div class="callout warn"><div class="ct">🚨 ห้ามอัปโหลดสิ่งเหล่านี้ขึ้น Git เด็ดขาด</div>
+    <p>รหัสผ่านฐานข้อมูล, Secret Key ของ JWT, API Key, ไฟล์ข้อมูลส่วนตัวของผู้ใช้ — มีโปรแกรมของแฮกเกอร์คอยสแกน GitHub หารหัสผ่านตลอดเวลา แม้จะลบในภายหลัง ประวัติใน Git ก็ยังเก็บไว้!</p></div>
+  <p><b>วิธีป้องกัน:</b> แยกค่าลับไว้ในไฟล์ <code>config/config.php</code> แล้วใส่ชื่อไฟล์ใน <code>.gitignore</code> และสร้างไฟล์ตัวอย่าง <code>config.example.php</code> (ไม่มีรหัสจริง) ให้เพื่อนในทีมคัดลอกไปใช้</p>
+  <textarea class="code-src" data-lang="php">
+<?php
+// config/config.example.php — ไฟล์ตัวอย่าง (อัปโหลดขึ้น Git ได้)
+// วิธีใช้: คัดลอกเป็น config.php แล้วใส่ค่าจริง
+return [
+    "db_host" => "localhost",
+    "db_name" => "activity_db",
+    "db_user" => "root",
+    "db_pass" => "ใส่รหัสผ่านจริงในไฟล์ config.php",
+    "jwt_secret" => "ใส่ข้อความลับยาว ๆ",
+];
+</textarea>
+  <p class="meta">ถ้าเผลออัปโหลดรหัสผ่านขึ้นไปแล้ว ให้ <b>เปลี่ยนรหัสผ่านนั้นทันที</b> เพราะถือว่ารหัสรั่วไหลแล้ว</p>
+
+  <h3 id="s3-3">3.3 การบำรุงรักษาซอร์สโค้ดและการจัดการไฟล์ในโครงการ</h3>
+  <h3 id="s3-3-1">3.3.1 การทำความสะอาดและกำจัดไฟล์ขยะหรือไฟล์ชั่วคราวของโปรแกรม</h3>
+  <p>ไฟล์ที่ระบบปฏิบัติการหรือโปรแกรมสร้างขึ้นเอง ไม่ควรอยู่ในโปรเจกต์ ใช้ไฟล์ <code>.gitignore</code> บอก Git ให้ข้ามไฟล์เหล่านี้</p>
+  <textarea class="code-src" data-lang="text">
+# .gitignore ของโปรเจกต์ activity-app
+config/config.php        # ไฟล์รหัสผ่าน
+.env
+vendor/                  # ไลบรารีจาก Composer (ติดตั้งใหม่ได้)
+uploads/*                # ไฟล์ที่ผู้ใช้อัปโหลด
+!uploads/.gitkeep
+*.log                    # ไฟล์บันทึกข้อผิดพลาด
+.DS_Store                # ไฟล์ขยะของ macOS
+Thumbs.db                # ไฟล์ขยะของ Windows
+.vscode/                 # ค่าตั้งของโปรแกรมแต่ละคน
+info.php                 # ไฟล์ทดสอบ
+</textarea>
+  <p>นอกจากนี้ควรลบไฟล์ทดสอบ ไฟล์สำรองเก่า (<code>index_old.php</code>, <code>backup.zip</code>) และโค้ดที่คอมเมนต์ทิ้งไว้แต่ไม่ใช้แล้ว เพราะทำให้สับสนและอาจเปิดเผยข้อมูลระบบ</p>
+  <h3 id="s3-3-2">3.3.2 การจัดทำเอกสารคู่มืออธิบายโครงสร้างโครงการเพื่อการพัฒนาต่อยอด</h3>
+  <p>ไฟล์ <code>README.md</code> คือ "หน้าแรก" ของโปรเจกต์บน GitHub ช่วยให้คนอื่น (และตัวเราในอนาคต) เข้าใจและติดตั้งระบบได้</p>
+  <textarea class="code-src" data-lang="text">
+# ระบบลงทะเบียนเข้าร่วมกิจกรรมวิทยาลัย
+
+ระบบสำหรับให้นักเรียนลงทะเบียนกิจกรรม และให้ครูจัดการรายชื่อผู้เข้าร่วม
+
+## ความต้องการของระบบ
+- PHP 8.2 ขึ้นไป, MySQL/MariaDB (แนะนำ XAMPP)
+
+## วิธีติดตั้ง
+1. คัดลอกโฟลเดอร์ไปไว้ใน `C:\xampp\htdocs\`
+2. นำเข้าไฟล์ `database/activity_db.sql` ผ่าน phpMyAdmin
+3. คัดลอก `config/config.example.php` เป็น `config/config.php` แล้วแก้รหัสผ่าน
+4. เปิด http://localhost/activity-app/
+
+## โครงสร้างโฟลเดอร์
+- `includes/` ไฟล์ที่ใช้ร่วมกัน (header, footer, ฟังก์ชัน, การเชื่อมต่อฐานข้อมูล)
+- `assets/` CSS, JavaScript และรูปภาพ
+
+## ผู้พัฒนา
+- นายสมชาย ใจดี (ฟอร์มและฐานข้อมูล)
+</textarea>
+
+  <!-- ===================================================== -->
+  <h2 id="lab">ใบงานที่ 1: โครงสร้างโปรเจกต์และหน้าแรกของระบบ</h2>
+  <div class="lab">
+    <h4>🧩 คำสั่ง</h4>
+    <ol>
+      <li>สร้างโฟลเดอร์ <code>activity-app</code> ใน htdocs ตามโครงสร้างในหัวข้อ 1.2.1 ตั้งชื่อไฟล์ตามมาตรฐาน</li>
+      <li>สร้าง <code>includes/header.php</code> (มี Bootstrap และเมนู) และ <code>includes/footer.php</code> แล้วใช้ <code>require</code> ในทุกหน้า</li>
+      <li>หน้า <code>index.php</code> เก็บรายการกิจกรรมไว้ในอาร์เรย์ PHP แล้วใช้ <code>foreach</code> แสดงเป็นการ์ด Bootstrap ที่รองรับมือถือ (1 / 2 / 3 คอลัมน์ตามขนาดจอ)</li>
+      <li>ตรวจ HTML ผลลัพธ์ด้วย W3C Validator ให้ไม่มี Error</li>
+      <li>สร้าง Git repository, <code>.gitignore</code>, <code>README.md</code> และ push ขึ้น GitHub อย่างน้อย 3 commit</li>
+    </ol>
+    <textarea class="code-src" data-lang="php">
+<?php
+// index.php — โค้ดเริ่มต้น
+$pageTitle = "หน้าแรก";
+require "includes/header.php";
+
+$activities = [
+    ["name" => "ค่ายพัฒนาเว็บไซต์", "date" => "10 ม.ค.", "seats" => 12],
+    ["name" => "แข่งขันเขียนโปรแกรม", "date" => "15 ม.ค.", "seats" => 3],
+];
+?>
+<div class="row g-3">
+  <?php foreach ($activities as $a): ?>
+    <!-- TODO: สร้างการ์ดแสดง $a["name"], $a["date"], $a["seats"] -->
+  <?php endforeach; ?>
+</div>
+<?php require "includes/footer.php"; ?>
+</textarea>
+    <h4>📊 เกณฑ์การประเมิน (20 คะแนน)</h4>
+    <div class="table-wrap rubric"><table>
+      <tr><th>รายการ</th><th class="c">4</th><th class="c">3</th><th class="c">2</th><th class="c">1</th></tr>
+      <tr><td>โครงสร้างโฟลเดอร์และการตั้งชื่อ</td><td>ถูกต้องครบตามมาตรฐาน</td><td>ผิด 1–2 จุด</td><td>ผิดหลายจุด</td><td>ไม่จัดโครงสร้าง</td></tr>
+      <tr><td>การแยก header/footer และแทรก PHP</td><td>ใช้ require ทุกหน้า แสดงข้อมูลด้วย foreach</td><td>ใช้ require บางหน้า</td><td>ไม่ใช้ foreach</td><td>ไม่มี PHP</td></tr>
+      <tr><td>ส่วนติดต่อผู้ใช้และ Responsive</td><td>สวยงาม รองรับ 3 ขนาดจอ</td><td>รองรับ 2 ขนาดจอ</td><td>ไม่รองรับมือถือ</td><td>ไม่เรียบร้อย</td></tr>
+      <tr><td>ความถูกต้องของ HTML (Validator)</td><td>ไม่มี Error</td><td>Error 1–3</td><td>Error 4–6</td><td>ไม่ได้ตรวจ</td></tr>
+      <tr><td>Git, .gitignore และ README</td><td>≥ 3 commit ครบทุกไฟล์</td><td>ขาด 1 อย่าง</td><td>ขาด 2 อย่าง</td><td>ไม่ใช้ Git</td></tr>
+    </table></div>
+  </div>
+
+  <!-- ===================================================== -->
+  <h2 id="quiz">แบบทดสอบท้ายหน่วยที่ 1</h2>
+  <div class="quiz">
+    <div class="q" data-a="2"><p>ในระบบไคลเอนต์–เซิร์ฟเวอร์ ฝั่งใดทำหน้าที่ประมวลผลโค้ด PHP</p><ol class="opts"><li>เบราว์เซอร์ของผู้ใช้</li><li>เว็บเซิร์ฟเวอร์</li><li>เราเตอร์</li><li>ทั้งสองฝั่งพร้อมกัน</li></ol><div class="explain">PHP ประมวลผลบนเซิร์ฟเวอร์ แล้วส่งผลลัพธ์เป็น HTML ให้เบราว์เซอร์</div></div>
+    <div class="q" data-a="4"><p>เมื่อผู้ใช้กด "ดูซอร์สโค้ด" (View Source) หน้า .php จะเห็นอะไร</p><ol class="opts"><li>โค้ด PHP ทั้งหมด</li><li>รหัสผ่านฐานข้อมูล</li><li>ไม่เห็นอะไรเลย</li><li>เฉพาะ HTML ที่ PHP สร้างขึ้น</li></ol><div class="explain">โค้ด PHP ถูกประมวลผลที่เซิร์ฟเวอร์แล้ว ผู้ใช้เห็นเฉพาะผลลัพธ์</div></div>
+    <div class="q" data-a="1"><p>ข้อใดเป็นลักษณะของเว็บแอปพลิเคชันแบบพลวัต (Dynamic)</p><ol class="opts"><li>เนื้อหาสร้างใหม่จากฐานข้อมูลทุกครั้ง</li><li>เนื้อหาเหมือนกันทุกคน</li><li>มีแต่ไฟล์ .html</li><li>แก้เนื้อหาต้องแก้ไฟล์โดยตรง</li></ol><div class="explain">เว็บแบบพลวัตสร้างเนื้อหาตามข้อมูลและผู้ใช้</div></div>
+    <div class="q" data-a="3"><p>ชื่อไฟล์ใดถูกต้องตามมาตรฐานที่สุด</p><ol class="opts"><li>Activity List.php</li><li>รายการกิจกรรม.php</li><li>activity-list.php</li><li>ACTIVITY@LIST.PHP</li></ol><div class="explain">ใช้ตัวพิมพ์เล็ก ไม่เว้นวรรค ไม่ใช้ภาษาไทยหรืออักขระพิเศษ</div></div>
+    <div class="q" data-a="2"><p>ไฟล์เว็บของ XAMPP ต้องเก็บไว้ในโฟลเดอร์ใด</p><ol class="opts"><li>C:\xampp\php</li><li>C:\xampp\htdocs</li><li>C:\xampp\mysql</li><li>Desktop</li></ol><div class="explain">Apache ให้บริการไฟล์จากโฟลเดอร์ htdocs</div></div>
+    <div class="q" data-a="4"><p><code>$name = "ก้อง";</code> แล้ว <code>echo 'สวัสดี $name';</code> จะแสดงผลอย่างไร</p><ol class="opts"><li>สวัสดี ก้อง</li><li>เกิดข้อผิดพลาด</li><li>สวัสดี</li><li>สวัสดี $name</li></ol><div class="explain">เครื่องหมายคำพูดเดี่ยวไม่แทนค่าตัวแปร ต้องใช้ " " หรือต่อด้วยจุด</div></div>
+    <div class="q" data-a="1"><p><code>&lt;?= $title ?&gt;</code> มีความหมายเหมือนข้อใด</p><ol class="opts"><li>&lt;?php echo $title; ?&gt;</li><li>&lt;?php $title = ""; ?&gt;</li><li>&lt;?php return $title; ?&gt;</li><li>&lt;?php include $title; ?&gt;</li></ol><div class="explain">&lt;?= คือรูปแบบย่อของ echo</div></div>
+    <div class="q" data-a="3"><p>ใน Bootstrap class <code>col-md-6</code> หมายความว่าอย่างไร</p><ol class="opts"><li>กว้าง 6 พิกเซล</li><li>กว้างครึ่งแถวทุกขนาดจอ</li><li>จอตั้งแต่ขนาดกลางขึ้นไปกว้าง 6 ใน 12 คอลัมน์</li><li>มี 6 คอลัมน์ในแถว</li></ol><div class="explain">md = ≥ 768px และ 6/12 = ครึ่งแถว</div></div>
+    <div class="q" data-a="2"><p>แท็กใดจำเป็นต้องมีเพื่อให้ Media Query ทำงานถูกต้องบนมือถือ</p><ol class="opts"><li>&lt;meta charset="UTF-8"&gt;</li><li>&lt;meta name="viewport" ...&gt;</li><li>&lt;link rel="icon"&gt;</li><li>&lt;title&gt;</li></ol><div class="explain">viewport บอกให้มือถือใช้ความกว้างจริงของจอ</div></div>
+    <div class="q" data-a="4"><p>ไฟล์ใดไม่ควรอัปโหลดขึ้น GitHub</p><ol class="opts"><li>index.php</li><li>README.md</li><li>assets/css/style.css</li><li>config/config.php ที่มีรหัสผ่านฐานข้อมูล</li></ol><div class="explain">ไฟล์ที่มีความลับต้องใส่ใน .gitignore</div></div>
+  </div>
+
+  <nav class="pager">
+    <a href="unit-0.html"><small>← ก่อนหน้า</small>หน่วยที่ 0 ทบทวน HTML และ CSS</a>
+    <a class="next" href="unit-2.html"><small>ถัดไป →</small>หน่วยที่ 2 โมดูลฟังก์ชันและประมวลผลข้อมูล</a>
+  </nav>
+</main>
+</div>
+<script src="../../assets/js/engine.js"></script>
+<script src="../../assets/js/web-langs.js"></script>
+<script src="../../assets/js/viz-web.js"></script>
+<script src="../../assets/js/viz-linear.js"></script>
+<script src="../../assets/js/site.js"></script>
+</body>
+</html>

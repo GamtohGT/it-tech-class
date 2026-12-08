@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>หน่วยที่ 0 ทบทวน HTML และ CSS</title>
+<meta name="description" content="หน่วยที่ 0 ทบทวน HTML และ CSS ก่อนเรียนการพัฒนาเว็บแอปพลิเคชัน">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="btn-menu" aria-label="เปิดสารบัญ">☰</button>
+  <a class="brand" href="../../index.html"><span class="brand-logo">IT</span><span>IT Tech Class</span></a>
+  <nav class="crumbs">› <a href="index.html">21901-2003</a> › <span>หน่วยที่ 0</span></nav>
+  <div class="top-actions">
+    <button class="icon-btn hide-sm" id="btn-present" title="โหมดนำเสนอ (ซ่อนสารบัญ)">🖥️ นำเสนอ</button>
+    <button class="icon-btn" id="btn-font" title="ปรับขนาดตัวอักษร">A±</button>
+    <button class="icon-btn" id="btn-theme" title="สลับธีมมืด/สว่าง">🌙</button>
+  </div>
+</header>
+
+<div class="layout">
+<aside class="toc">
+  <h4>หน่วยที่ 0</h4>
+  <nav id="toc-list"></nav>
+  <div class="unit-nav">
+    <h4>หน่วยอื่น</h4>
+    <a href="unit-1.html">1 โครงสร้างและส่วนติดต่อผู้ใช้</a><a href="unit-2.html">2 โมดูลฟังก์ชัน</a><a href="unit-3.html">3 ฟอร์มและการตรวจสอบ</a>
+    <a href="unit-4.html">4 ฐานข้อมูล</a><a href="unit-5.html">5 Cookies / Session / JWT</a><a href="unit-6.html">6 ทดสอบและเปิดใช้งานจริง</a>
+  </div>
+</aside>
+
+<main class="content">
+  <section class="hero" style="background:linear-gradient(135deg,#0f766e 0%,#2a62d6 100%)">
+    <div class="kicker">หน่วยที่ 0 · ทบทวนก่อนเรียน · 21901-2003</div>
+    <h1>ทบทวน HTML และ CSS</h1>
+    <p>ทบทวนพื้นฐานการสร้างหน้าเว็บที่จำเป็นต้องใช้ตลอดวิชานี้ ทุกตัวอย่างแก้โค้ดได้และเห็นผลทันทีในห้องทดลอง</p>
+    <div class="chips"><span class="chip">HTML</span><span class="chip">ตาราง</span><span class="chip">ฟอร์ม</span><span class="chip">CSS</span><span class="chip">Box Model</span><span class="chip">Flexbox</span></div>
+    <a class="dl-btn" href="docs/21901-2003-unit-0.pdf" download="เอกสารประกอบการเรียน-เว็บ-หน่วยที่0.pdf">📄 ดาวน์โหลดเอกสารประกอบการเรียน (PDF)</a>
+  </section>
+
+  <div class="unit-box">
+    <div class="card"><h4>🎯 เมื่อเรียนจบหน่วยนี้ นักเรียนจะสามารถ</h4><ol>
+      <li>อธิบายหน้าที่ของ HTML, CSS, JavaScript และภาษาฝั่งเซิร์ฟเวอร์ได้</li>
+      <li>เขียนโครงสร้างเอกสาร HTML และใช้แท็กพื้นฐานได้ถูกต้อง</li>
+      <li>สร้างตารางและฟอร์มเบื้องต้นได้</li>
+      <li>ใช้ CSS กำหนดรูปแบบ และจัดวางเลย์เอาต์ด้วย Flexbox ได้</li></ol></div>
+    <div class="card"><h4>✏️ วิธีใช้ห้องทดลองโค้ด</h4>
+      <p style="margin:0">แก้โค้ดในกล่องด้านซ้าย ผลลัพธ์ด้านขวาจะเปลี่ยนเองภายในครึ่งวินาที ปุ่ม <b>📱 มือถือ</b> ใช้ดูหน้าเว็บบนจอเล็ก และถ้ามีฟอร์ม ลองกดส่งดูได้ ระบบจะแสดงข้อมูลที่ถูกส่งไปให้เห็น</p>
+      <p class="meta" style="margin-top:8px">กด <b>🇹🇭 แปลเป็นภาษาไทย</b> ที่บล็อกโค้ด เพื่อดูความหมายของแต่ละบรรทัด</p></div>
+  </div>
+
+  <!-- ===================================================== -->
+  <h2 id="s1">1. หน้าเว็บประกอบด้วยอะไรบ้าง</h2>
+  <div class="callout analogy"><div class="ct">🏠 เปรียบหน้าเว็บเหมือนบ้าน</div>
+    <p><b>HTML</b> คือ <b>โครงบ้าน</b> (เสา ผนัง ห้อง) · <b>CSS</b> คือ <b>การตกแต่ง</b> (สีทา ผ้าม่าน) · <b>JavaScript</b> คือ <b>ระบบไฟฟ้า</b> ที่ทำให้กดสวิตช์แล้วมีอะไรเกิดขึ้น · ส่วน <b>PHP + ฐานข้อมูล</b> คือ <b>ครัวหลังบ้าน</b> ที่ลูกค้ามองไม่เห็น แต่เป็นที่ปรุงอาหาร (ข้อมูล) ส่งออกมา</p>
+  </div>
+  <div class="table-wrap"><table>
+    <tr><th>ภาษา</th><th>หน้าที่</th><th>ทำงานที่</th><th>เรียนในวิชานี้</th></tr>
+    <tr><td><b>HTML</b></td><td>โครงสร้างและเนื้อหาของหน้าเว็บ</td><td>เบราว์เซอร์</td><td>ทบทวน (หน่วย 0)</td></tr>
+    <tr><td><b>CSS</b></td><td>รูปแบบ สี ขนาด การจัดวาง</td><td>เบราว์เซอร์</td><td>ทบทวน (หน่วย 0–1)</td></tr>
+    <tr><td><b>JavaScript</b></td><td>การโต้ตอบกับผู้ใช้บนหน้าเว็บ</td><td>เบราว์เซอร์</td><td>เฉพาะการตรวจสอบฟอร์ม (หน่วย 3)</td></tr>
+    <tr><td><b>PHP</b></td><td>ประมวลผล รับฟอร์ม ติดต่อฐานข้อมูล</td><td>เซิร์ฟเวอร์</td><td>ภาษาหลัก (หน่วย 1–6)</td></tr>
+    <tr><td><b>SQL</b></td><td>จัดการข้อมูลในฐานข้อมูล</td><td>เซิร์ฟเวอร์ฐานข้อมูล</td><td>หน่วย 4</td></tr>
+  </table></div>
+
+  <!-- ===================================================== -->
+  <h2 id="s2">2. โครงสร้างเอกสาร HTML</h2>
+  <p>HTML ประกอบด้วย <b>แท็ก (Tag)</b> ที่อยู่ในเครื่องหมาย <code>&lt; &gt;</code> ส่วนใหญ่มีแท็กเปิดและแท็กปิด เช่น <code>&lt;p&gt;ข้อความ&lt;/p&gt;</code> แท็กอาจมี <b>แอตทริบิวต์ (Attribute)</b> บอกข้อมูลเพิ่มเติม เช่น <code>&lt;a href="..."&gt;</code></p>
+  <div data-viz="playground" data-title="โครงสร้างพื้นฐานของหน้าเว็บ" data-height="300"><textarea class="pg-src">
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>หน้าแรกของฉัน</title>
+</head>
+<body>
+  <h1>สวัสดีชาว IT</h1>
+  <p>นี่คือ <b>ย่อหน้า</b> แรกของฉัน</p>
+  <p>ลองแก้ข้อความนี้ดูสิ</p>
+</body>
+</html>
+</textarea></div>
+  <ul>
+    <li><code>&lt;!DOCTYPE html&gt;</code> บอกว่าเป็นเอกสาร HTML5</li>
+    <li><code>&lt;head&gt;</code> ข้อมูลกำกับหน้า (ไม่แสดงบนจอ) เช่น ชื่อแท็บ, ชุดอักขระ <code>UTF-8</code> (ต้องมีเพื่อให้ภาษาไทยแสดงถูกต้อง)</li>
+    <li><code>&lt;body&gt;</code> เนื้อหาทั้งหมดที่แสดงบนหน้าเว็บ</li>
+  </ul>
+
+  <!-- ===================================================== -->
+  <h2 id="s3">3. แท็กที่ใช้บ่อย</h2>
+  <div class="table-wrap"><table>
+    <tr><th>แท็ก</th><th>ความหมาย</th><th>แท็ก</th><th>ความหมาย</th></tr>
+    <tr><td><code>h1</code> – <code>h6</code></td><td>หัวข้อ (h1 ใหญ่สุด)</td><td><code>a</code></td><td>ลิงก์ <code>href="ปลายทาง"</code></td></tr>
+    <tr><td><code>p</code></td><td>ย่อหน้า</td><td><code>img</code></td><td>รูปภาพ <code>src</code>, <code>alt</code></td></tr>
+    <tr><td><code>b</code> / <code>strong</code></td><td>ตัวหนา</td><td><code>ul</code> / <code>ol</code> / <code>li</code></td><td>รายการแบบจุด / ตัวเลข / รายการ</td></tr>
+    <tr><td><code>br</code> / <code>hr</code></td><td>ขึ้นบรรทัดใหม่ / เส้นคั่น</td><td><code>div</code> / <code>span</code></td><td>กล่องจัดกลุ่ม (บล็อก / ในบรรทัด)</td></tr>
+    <tr><td><code>header</code> <code>nav</code> <code>main</code> <code>footer</code></td><td>แท็กบอกความหมายของส่วนต่าง ๆ (Semantic)</td><td><code>table</code> / <code>form</code></td><td>ตาราง / ฟอร์ม</td></tr>
+  </table></div>
+  <div data-viz="playground" data-title="ลิงก์ รูปภาพ และรายการ" data-height="320"><textarea class="pg-src">
+<!DOCTYPE html>
+<html lang="th">
+<body>
+  <h2>กิจกรรมเดือนนี้</h2>
+  <img src="https://picsum.photos/320/120" alt="ภาพกิจกรรม">
+  <ul>
+    <li>ค่ายพัฒนาเว็บไซต์</li>
+    <li>แข่งขันเขียนโปรแกรม</li>
+  </ul>
+  <ol>
+    <li>ลงทะเบียน</li>
+    <li>รอประกาศผล</li>
+  </ol>
+  <p>อ่านต่อที่ <a href="https://www.vec.go.th" target="_blank">เว็บไซต์ สอศ.</a></p>
+</body>
+</html>
+</textarea></div>
+
+  <!-- ===================================================== -->
+  <h2 id="s4">4. ตาราง</h2>
+  <p>ตารางใช้แสดงข้อมูลเป็นแถวและคอลัมน์ — ในหน่วยที่ 4 เราจะใช้ PHP ดึงข้อมูลจากฐานข้อมูลมาสร้างตารางแบบนี้อัตโนมัติ</p>
+  <div data-viz="playground" data-title="ตารางรายชื่อผู้ลงทะเบียน" data-height="300"><textarea class="pg-src">
+<!DOCTYPE html>
+<html lang="th">
+<body>
+  <table border="1" cellpadding="8">
+    <tr>
+      <th>ลำดับ</th>
+      <th>ชื่อ-สกุล</th>
+      <th>แผนก</th>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>สมชาย ใจดี</td>
+      <td>เทคโนโลยีสารสนเทศ</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>สมหญิง รักเรียน</td>
+      <td>การบัญชี</td>
+    </tr>
+  </table>
+</body>
+</html>
+</textarea></div>
+  <p><code>&lt;tr&gt;</code> = แถว (table row), <code>&lt;th&gt;</code> = ช่องหัวตาราง (table header), <code>&lt;td&gt;</code> = ช่องข้อมูล (table data)</p>
+
+  <!-- ===================================================== -->
+  <h2 id="s5">5. ฟอร์มเบื้องต้น</h2>
+  <p><b>ฟอร์ม (Form)</b> ใช้รับข้อมูลจากผู้ใช้ส่งไปให้เซิร์ฟเวอร์ ช่องกรอกทุกช่องต้องมีแอตทริบิวต์ <code>name</code> เพราะ PHP จะใช้ชื่อนี้อ่านค่า (เรียนละเอียดในหน่วยที่ 3) — ลองกรอกแล้วกดส่งดู</p>
+  <div data-viz="playground" data-title="ฟอร์มลงทะเบียนอย่างง่าย" data-height="320"><textarea class="pg-src">
+<!DOCTYPE html>
+<html lang="th">
+<body>
+  <form action="register.php" method="post">
+    <label>ชื่อ: <input type="text" name="fullname"></label><br><br>
+    <label>อีเมล: <input type="email" name="email"></label><br><br>
+    <label>แผนก:
+      <select name="dept">
+        <option>เทคโนโลยีสารสนเทศ</option>
+        <option>การบัญชี</option>
+      </select>
+    </label><br><br>
+    <button type="submit">ลงทะเบียน</button>
+  </form>
+</body>
+</html>
+</textarea></div>
+
+  <!-- ===================================================== -->
+  <h2 id="s6">6. CSS — การกำหนดรูปแบบ</h2>
+  <p><b>CSS</b> ประกอบด้วย <b>ตัวเลือก (Selector)</b> บอกว่าจะตกแต่งส่วนใด และ <b>คุณสมบัติ: ค่า;</b> บอกว่าตกแต่งอย่างไร เขียนได้ 3 ที่ คือ ในแท็ก (<code>style="..."</code>), ในแท็ก <code>&lt;style&gt;</code> และ <b>ไฟล์ .css แยก</b> (แนะนำ เพราะใช้ร่วมกันได้ทุกหน้า)</p>
+  <div class="table-wrap"><table>
+    <tr><th>ตัวเลือก</th><th>ตัวอย่าง</th><th>เลือกอะไร</th></tr>
+    <tr><td>แท็ก</td><td><code>p { }</code></td><td>ทุกย่อหน้า</td></tr>
+    <tr><td>class (ใช้ซ้ำได้หลายที่)</td><td><code>.card { }</code></td><td>ทุกแท็กที่มี <code>class="card"</code></td></tr>
+    <tr><td>id (ไม่ซ้ำในหน้า)</td><td><code>#logo { }</code></td><td>แท็กที่มี <code>id="logo"</code></td></tr>
+  </table></div>
+  <div data-viz="playground" data-title="ตกแต่งการ์ดกิจกรรมด้วย CSS" data-height="330"><textarea class="pg-src">
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<style>
+  body { font-family: sans-serif; background: #f2f5fa; }
+  .card {
+    background: white;
+    padding: 16px;
+    border-radius: 12px;
+    border-left: 6px solid #2a62d6;
+    margin-bottom: 12px;
+  }
+  .card h3 { color: #2a62d6; margin: 0 0 6px; }
+  #hot { border-left-color: crimson; }
+</style>
+</head>
+<body>
+  <div class="card"><h3>ค่ายเว็บไซต์</h3>วันที่ 10 ม.ค.</div>
+  <div class="card" id="hot"><h3>แข่งเขียนโปรแกรม 🔥</h3>วันที่ 15 ม.ค.</div>
+</body>
+</html>
+</textarea></div>
+
+  <h3 id="s6-1">6.1 Box Model</h3>
+  <p>ทุกแท็กบนหน้าเว็บคือ <b>กล่อง</b> ประกอบด้วย 4 ชั้นจากในออกนอก คือ <b>เนื้อหา (content) → padding → border → margin</b> ลองเลื่อนแถบปรับค่าเพื่อดูผล</p>
+  <div data-viz="boxmodel"></div>
+  <div class="callout tip"><div class="ct">💡 เคล็ดลับ</div><p>นักพัฒนาเว็บส่วนใหญ่ใส่ <code>* { box-sizing: border-box; }</code> ไว้บนสุดของไฟล์ CSS เพื่อให้ความกว้างที่กำหนดรวม padding และ border แล้ว คำนวณขนาดง่ายขึ้นมาก</p></div>
+
+  <!-- ===================================================== -->
+  <h2 id="s7">7. จัดวางเลย์เอาต์ด้วย Flexbox</h2>
+  <p><b>Flexbox</b> ช่วยจัดกล่องให้เรียงแนวนอนหรือแนวตั้ง กระจายระยะห่าง และจัดกึ่งกลางได้ง่าย ใช้ <code>display: flex</code> กับกล่องแม่ ลองกดปุ่ม 📱 มือถือ จะเห็นว่าการ์ดขึ้นบรรทัดใหม่เองเพราะใช้ <code>flex-wrap: wrap</code></p>
+  <div data-viz="playground" data-title="เลย์เอาต์หน้าเว็บด้วยแท็ก Semantic และ Flexbox" data-height="360"><textarea class="pg-src">
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: sans-serif; }
+  header { background: #0f766e; color: white; padding: 12px 16px; }
+  nav { display: flex; gap: 16px; background: #134e4a; padding: 8px 16px; }
+  nav a { color: white; text-decoration: none; }
+  main { display: flex; flex-wrap: wrap; gap: 12px; padding: 16px; }
+  .box { flex: 1 1 180px; background: #e6f4f1; padding: 16px; border-radius: 10px; }
+  footer { text-align: center; color: #666; padding: 10px; }
+</style>
+</head>
+<body>
+  <header><b>ระบบลงทะเบียนกิจกรรม</b></header>
+  <nav><a href="#">หน้าแรก</a><a href="#">กิจกรรม</a><a href="#">เข้าสู่ระบบ</a></nav>
+  <main>
+    <div class="box">กิจกรรมที่ 1</div>
+    <div class="box">กิจกรรมที่ 2</div>
+    <div class="box">กิจกรรมที่ 3</div>
+  </main>
+  <footer>© วิทยาลัยของเรา</footer>
+</body>
+</html>
+</textarea></div>
+  <div class="table-wrap"><table>
+    <tr><th>คุณสมบัติ (ใส่ที่กล่องแม่)</th><th>หน้าที่</th></tr>
+    <tr><td><code>display: flex</code></td><td>เริ่มใช้ Flexbox (ลูกเรียงแนวนอน)</td></tr>
+    <tr><td><code>flex-direction: column</code></td><td>เปลี่ยนเป็นเรียงแนวตั้ง</td></tr>
+    <tr><td><code>justify-content: center | space-between</code></td><td>จัดตำแหน่งตามแนวหลัก</td></tr>
+    <tr><td><code>align-items: center</code></td><td>จัดกึ่งกลางอีกแนวหนึ่ง</td></tr>
+    <tr><td><code>gap: 12px</code></td><td>ระยะห่างระหว่างกล่อง</td></tr>
+    <tr><td><code>flex-wrap: wrap</code></td><td>ให้กล่องขึ้นบรรทัดใหม่เมื่อพื้นที่ไม่พอ</td></tr>
+  </table></div>
+
+  <h2 id="s8">8. เครื่องมือนักพัฒนาในเบราว์เซอร์ (DevTools)</h2>
+  <p>กด <kbd>F12</kbd> หรือคลิกขวาที่หน้าเว็บ → <b>ตรวจสอบ (Inspect)</b> เพื่อเปิด DevTools ใช้บ่อยมากตลอดวิชานี้</p>
+  <ul>
+    <li><b>Elements</b> — ดู HTML/CSS ของหน้า และลองแก้ CSS สด ๆ</li>
+    <li><b>Console</b> — ดูข้อผิดพลาดของ JavaScript</li>
+    <li><b>Network</b> — ดูคำขอ (Request) และคำตอบ (Response) ที่รับส่งกับเซิร์ฟเวอร์ (ใช้มากในหน่วยที่ 3 และ 5)</li>
+    <li><b>Application</b> — ดูคุกกี้และข้อมูลที่เก็บในเบราว์เซอร์ (หน่วยที่ 5)</li>
+    <li>ปุ่ม <b>Toggle device toolbar</b> (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd>) — จำลองการแสดงผลบนมือถือ</li>
+  </ul>
+
+  <!-- ===================================================== -->
+  <h2 id="lab">ใบงานที่ 0: หน้าแนะนำตัวเอง</h2>
+  <div class="lab">
+    <h4>🧩 คำสั่ง</h4>
+    <p>สร้างไฟล์ <code>profile.html</code> และ <code>style.css</code> ที่มีส่วนประกอบต่อไปนี้</p>
+    <ol>
+      <li>ส่วนหัว (<code>header</code>) แสดงชื่อ-สกุล และเมนู (<code>nav</code>) อย่างน้อย 3 ลิงก์</li>
+      <li>รูปภาพของตนเองหรือรูปที่ชอบ พร้อมข้อความ <code>alt</code></li>
+      <li>รายการ "สิ่งที่อยากเรียนรู้ในวิชานี้" อย่างน้อย 3 ข้อ</li>
+      <li>ตารางตารางเรียน 1 วัน (อย่างน้อย 3 แถว)</li>
+      <li>ใช้ CSS ไฟล์แยก มี class อย่างน้อย 2 ตัว และจัดการ์ดด้วย Flexbox</li>
+    </ol>
+    <h4>📊 เกณฑ์การประเมิน (10 คะแนน)</h4>
+    <div class="table-wrap rubric"><table>
+      <tr><th>รายการ</th><th class="c">ดี (2)</th><th class="c">พอใช้ (1)</th><th class="c">ปรับปรุง (0)</th></tr>
+      <tr><td>โครงสร้าง HTML ถูกต้อง</td><td>ครบ ถูกต้อง ย่อหน้าโค้ดเรียบร้อย</td><td>มีข้อผิดพลาดเล็กน้อย</td><td>โครงสร้างไม่ถูกต้อง</td></tr>
+      <tr><td>ใช้แท็กครบตามคำสั่ง</td><td>ครบทุกข้อ</td><td>ขาด 1–2 ข้อ</td><td>ขาดมากกว่า 2 ข้อ</td></tr>
+      <tr><td>ใช้ CSS ไฟล์แยกและ class</td><td>ครบ</td><td>ใช้ CSS ในแท็ก</td><td>ไม่มี CSS</td></tr>
+      <tr><td>Flexbox และแสดงผลบนมือถือ</td><td>แสดงผลดีทั้ง 2 ขนาดจอ</td><td>มือถือแสดงผลไม่ดี</td><td>ไม่ใช้ Flexbox</td></tr>
+      <tr><td>ความเรียบร้อยและส่งตรงเวลา</td><td>สวยงาม ตรงเวลา</td><td>ส่งช้า</td><td>ไม่ส่ง</td></tr>
+    </table></div>
+  </div>
+
+  <!-- ===================================================== -->
+  <h2 id="quiz">แบบทดสอบท้ายหน่วยที่ 0</h2>
+  <div class="quiz">
+    <div class="q" data-a="2"><p>ภาษาใดทำหน้าที่กำหนดโครงสร้างและเนื้อหาของหน้าเว็บ</p><ol class="opts"><li>CSS</li><li>HTML</li><li>PHP</li><li>SQL</li></ol><div class="explain">HTML คือโครงสร้าง ส่วน CSS คือการตกแต่ง</div></div>
+    <div class="q" data-a="3"><p>ภาษาใดทำงานที่ฝั่งเซิร์ฟเวอร์</p><ol class="opts"><li>HTML</li><li>CSS</li><li>PHP</li><li>JavaScript (บนหน้าเว็บ)</li></ol><div class="explain">PHP ประมวลผลที่เซิร์ฟเวอร์ แล้วส่งผลลัพธ์เป็น HTML มาให้เบราว์เซอร์</div></div>
+    <div class="q" data-a="1"><p>ส่วนใดของเอกสาร HTML ที่เนื้อหาจะแสดงบนหน้าเว็บ</p><ol class="opts"><li>&lt;body&gt;</li><li>&lt;head&gt;</li><li>&lt;title&gt;</li><li>&lt;meta&gt;</li></ol><div class="explain">เนื้อหาที่แสดงบนจออยู่ใน body ส่วน head เป็นข้อมูลกำกับ</div></div>
+    <div class="q" data-a="4"><p>แท็กใดใช้สร้างช่องข้อมูลในตาราง</p><ol class="opts"><li>&lt;tr&gt;</li><li>&lt;table&gt;</li><li>&lt;th&gt;</li><li>&lt;td&gt;</li></ol><div class="explain">td = table data คือช่องข้อมูล ส่วน tr คือแถว และ th คือหัวตาราง</div></div>
+    <div class="q" data-a="2"><p>แอตทริบิวต์ใดของช่องกรอกที่ PHP ใช้อ่านค่าเมื่อส่งฟอร์ม</p><ol class="opts"><li>id</li><li>name</li><li>class</li><li>placeholder</li></ol><div class="explain">ข้อมูลฟอร์มจะส่งไปในรูป name=ค่า เช่น $_POST["email"]</div></div>
+    <div class="q" data-a="3"><p>ตัวเลือก CSS <code>.card</code> หมายถึงอะไร</p><ol class="opts"><li>แท็กชื่อ card</li><li>แท็กที่มี id="card"</li><li>แท็กที่มี class="card"</li><li>ไฟล์ชื่อ card.css</li></ol><div class="explain">จุด (.) นำหน้าคือ class ส่วน # นำหน้าคือ id</div></div>
+    <div class="q" data-a="1"><p>ใน Box Model ระยะห่าง <b>ระหว่างเนื้อหากับเส้นขอบ</b> เรียกว่าอะไร</p><ol class="opts"><li>padding</li><li>margin</li><li>border</li><li>gap</li></ol><div class="explain">padding อยู่ภายในเส้นขอบ ส่วน margin อยู่นอกเส้นขอบ</div></div>
+    <div class="q" data-a="4"><p>กล่องกว้าง 200px มี padding 10px และ border 2px (box-sizing: content-box) ความกว้างที่เห็นจริงคือเท่าใด</p><ol class="opts"><li>200px</li><li>212px</li><li>220px</li><li>224px</li></ol><div class="explain">200 + 10×2 + 2×2 = 224px</div></div>
+    <div class="q" data-a="2"><p>คุณสมบัติใดทำให้กล่องลูกใน Flexbox ขึ้นบรรทัดใหม่เมื่อพื้นที่ไม่พอ</p><ol class="opts"><li>gap</li><li>flex-wrap: wrap</li><li>align-items: center</li><li>display: block</li></ol><div class="explain">flex-wrap: wrap ช่วยให้หน้าเว็บรองรับจอเล็กได้</div></div>
+    <div class="q" data-a="3"><p>ต้องการดูคำขอและคำตอบที่เบราว์เซอร์รับส่งกับเซิร์ฟเวอร์ ควรใช้แท็บใดใน DevTools</p><ol class="opts"><li>Elements</li><li>Console</li><li>Network</li><li>Sources</li></ol><div class="explain">แท็บ Network แสดงคำขอ HTTP ทั้งหมด</div></div>
+  </div>
+
+  <nav class="pager">
+    <a href="index.html"><small>← กลับ</small>หน้ารายวิชา</a>
+    <a class="next" href="unit-1.html"><small>ถัดไป →</small>หน่วยที่ 1 โครงสร้างและส่วนติดต่อผู้ใช้</a>
+  </nav>
+</main>
+</div>
+<script src="../../assets/js/engine.js"></script>
+<script src="../../assets/js/web-langs.js"></script>
+<script src="../../assets/js/viz-web.js"></script>
+<script src="../../assets/js/site.js"></script>
+</body>
+</html>

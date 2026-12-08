@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>หน่วยที่ 2 ต้นไม้และกราฟ</title>
+<meta name="description" content="หน่วยที่ 2 เขียนโปรแกรมจัดการโครงสร้างข้อมูลแบบไม่เชิงเส้น: Tree, BST, Recursion, Traversal, Graph, BFS, DFS">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="btn-menu" aria-label="เปิดสารบัญ">☰</button>
+  <a class="brand" href="../../index.html"><span class="brand-logo">IT</span><span>IT Tech Class</span></a>
+  <nav class="crumbs">› <a href="index.html">21900-1002</a> › <span>หน่วยที่ 2</span></nav>
+  <div class="top-actions">
+    <button class="icon-btn hide-sm" id="btn-present" title="โหมดนำเสนอ (ซ่อนสารบัญ)">🖥️ นำเสนอ</button>
+    <button class="icon-btn" id="btn-font" title="ปรับขนาดตัวอักษร">A±</button>
+    <button class="icon-btn" id="btn-theme" title="สลับธีมมืด/สว่าง">🌙</button>
+  </div>
+</header>
+
+<div class="layout">
+<aside class="toc">
+  <h4>หน่วยที่ 2</h4>
+  <nav id="toc-list"></nav>
+  <div class="unit-nav">
+    <h4>หน่วยอื่น</h4>
+    <a href="unit-0.html">หน่วยที่ 0 พื้นฐาน Python</a>
+    <a href="unit-1.html">หน่วยที่ 1 เชิงเส้น</a>
+    <a href="unit-3.html">หน่วยที่ 3 จัดเรียงและค้นหา</a>
+    <a href="unit-4.html">หน่วยที่ 4 โปรแกรมประยุกต์</a>
+  </div>
+</aside>
+
+<main class="content">
+  <section class="hero">
+    <div class="kicker">หน่วยที่ 2 · 21900-1002</div>
+    <h1>เขียนโปรแกรมจัดการโครงสร้างข้อมูลแบบไม่เชิงเส้น</h1>
+    <p>ผลลัพธ์การเรียนรู้: สร้างโปรแกรมจัดการข้อมูลด้วยโครงสร้างแบบต้นไม้และกราฟเพื่อแก้ปัญหาการค้นหาเส้นทางและการจัดเก็บข้อมูลในระบบงานจริง</p>
+    <div class="chips"><span class="chip">Tree</span><span class="chip">BST</span><span class="chip">Recursion</span><span class="chip">Traversal</span><span class="chip">Graph</span><span class="chip">BFS</span><span class="chip">DFS</span></div>
+    <a class="dl-btn" href="docs/21900-1002-unit-2.pdf" download="เอกสารประกอบการเรียน-หน่วยที่2.pdf">📄 ดาวน์โหลดเอกสารประกอบการเรียน (PDF)</a>
+  </section>
+
+  <div class="unit-box">
+    <div class="card"><h4>🎯 สมรรถนะประจำหน่วย</h4><ol>
+      <li>แสดงความรู้เกี่ยวกับหลักการทำงานของโครงสร้างข้อมูลแบบไม่เชิงเส้น</li>
+      <li>ออกแบบและเขียนโปรแกรมจัดการโครงสร้างข้อมูลแบบต้นไม้ตามขั้นตอนที่กำหนด</li>
+      <li>เขียนโปรแกรมแทนค่าและท่องไปในโครงสร้างข้อมูลแบบกราฟตามขั้นตอนที่กำหนด</li>
+      <li>ประยุกต์ใช้การเขียนโปรแกรมจัดการโครงสร้างข้อมูลแบบไม่เชิงเส้นเพื่อแก้ปัญหาในระบบงานจริงตามสถานการณ์ที่กำหนด</li>
+    </ol></div>
+    <div class="card"><h4>🧩 ชิ้นงานประจำหน่วย</h4>
+      <p style="margin:0">โปรแกรมระบบโครงสร้างต้นไม้และกราฟสำหรับค้นหาเส้นทาง</p>
+      <p class="meta" style="margin-top:8px">ดูรายละเอียดในหัวข้อ <a href="#lab">ใบงาน</a></p>
+    </div>
+  </div>
+
+  <div class="callout tip no-print"><div class="ct">🐍 ยังไม่คล่อง Python?</div><p>ทบทวน <a href="unit-0.html">หน่วยที่ 0 พื้นฐาน Python</a> ได้ตลอด และกดปุ่ม <b>🇹🇭 แปลเป็นภาษาไทย</b> ที่บล็อกโค้ดหรือในแอนิเมชัน เพื่อดูความหมายของโค้ดทีละบรรทัด</p></div>
+
+  <!-- ===================================================== -->
+  <h2 id="s1">1. แนวคิดโครงสร้างข้อมูลแบบไม่เชิงเส้น</h2>
+  <h3 id="s1-1">1.1 องค์ประกอบของโครงสร้างข้อมูลไม่เชิงเส้น</h3>
+  <p>ในหน่วยที่ 1 ข้อมูลเรียงกันเป็นแถวเดียว (เชิงเส้น) แต่ข้อมูลในโลกจริงหลายอย่าง <b>มีความสัมพันธ์แบบแตกแขนง</b> เช่น แผนผังองค์กร โฟลเดอร์ในคอมพิวเตอร์ หรือเส้นทางรถไฟฟ้า — เราจึงต้องใช้ <b>โครงสร้างข้อมูลแบบไม่เชิงเส้น (Non-Linear Data Structure)</b> ซึ่งข้อมูลหนึ่งตัวเชื่อมโยงกับข้อมูลอื่นได้หลายตัว</p>
+  <div class="two-col">
+    <div class="card"><h4 style="margin-top:0">🌳 ต้นไม้ (Tree)</h4><p>ความสัมพันธ์แบบ <b>ลำดับชั้น (Hierarchy)</b> มีจุดเริ่มต้นจุดเดียว แต่ละโหนดมีแม่ได้เพียง 1 โหนด และไม่มีวงวน</p><p class="meta">เช่น แผนผังครอบครัว, โฟลเดอร์, สารบัญหนังสือ</p></div>
+    <div class="card"><h4 style="margin-top:0">🕸️ กราฟ (Graph)</h4><p>ความสัมพันธ์แบบ <b>เครือข่าย (Network)</b> จุดใดจะเชื่อมกับจุดใดก็ได้ และอาจมีวงวน</p><p class="meta">เช่น แผนที่ถนน, เพื่อนบนโซเชียลมีเดีย, เครือข่ายคอมพิวเตอร์</p></div>
+  </div>
+
+  <h3 id="s1-1-1">1.1.1 นิยามและส่วนประกอบของ Tree (Root, Leaf Node, Height)</h3>
+  <p><b>ต้นไม้ (Tree)</b> คือ โครงสร้างข้อมูลที่ประกอบด้วย <b>โหนด (Node)</b> และ <b>เส้นเชื่อม (Edge)</b> โดยมีโหนดบนสุดหนึ่งโหนดเรียกว่า <b>ราก (Root)</b> ต้นไม้ในคอมพิวเตอร์จะวาดแบบ <b>กลับหัว</b> คือรากอยู่ด้านบน</p>
+  <div data-viz="treeterms"></div>
+  <div class="table-wrap"><table>
+    <tr><th>คำศัพท์</th><th>ความหมาย</th></tr>
+    <tr><td><b>Root (ราก)</b></td><td>โหนดบนสุด ไม่มีโหนดแม่</td></tr>
+    <tr><td><b>Parent / Child</b></td><td>โหนดแม่ / โหนดลูก ที่เชื่อมกันโดยตรง</td></tr>
+    <tr><td><b>Sibling</b></td><td>โหนดที่มีแม่เดียวกัน</td></tr>
+    <tr><td><b>Leaf Node (ใบ)</b></td><td>โหนดที่ไม่มีลูก</td></tr>
+    <tr><td><b>Level (ระดับ)</b></td><td>ระยะห่างจากราก โดยรากอยู่ระดับ 0</td></tr>
+    <tr><td><b>Height (ความสูง)</b></td><td>จำนวนเส้นเชื่อมจากรากถึงใบที่ลึกที่สุด</td></tr>
+    <tr><td><b>Binary Tree</b></td><td>ต้นไม้ที่แต่ละโหนดมีลูกได้ <b>ไม่เกิน 2</b> โหนด (ลูกซ้าย และ ลูกขวา)</td></tr>
+  </table></div>
+
+  <h3 id="s1-1-2">1.1.2 ความแตกต่างระหว่าง Directed Graph และ Undirected Graph</h3>
+  <p><b>กราฟ (Graph)</b> ประกอบด้วย <b>จุดยอด (Vertex)</b> และ <b>เส้นเชื่อม (Edge)</b> เขียนแทนด้วย G = (V, E)</p>
+  <ul>
+    <li><b>กราฟไม่มีทิศทาง (Undirected Graph)</b> — เส้นเชื่อมไปได้ทั้งสองทาง เช่น ถนนสองเลน, การเป็นเพื่อนบน Facebook (เป็นเพื่อนกันทั้งคู่)</li>
+    <li><b>กราฟมีทิศทาง (Directed Graph / Digraph)</b> — เส้นเชื่อมมีลูกศรกำหนดทิศ เช่น ถนนวันเวย์, การกด Follow บน Instagram (A ติดตาม B แต่ B อาจไม่ติดตาม A)</li>
+    <li><b>กราฟมีน้ำหนัก (Weighted Graph)</b> — เส้นเชื่อมมีค่ากำกับ เช่น ระยะทาง เวลา หรือค่าโดยสาร</li>
+  </ul>
+  <div data-viz="graphtypes"></div>
+
+  <!-- ===================================================== -->
+  <h2 id="s2">2. การจัดการโครงสร้างข้อมูลแบบต้นไม้</h2>
+  <h3 id="s2-1">2.1 การจัดการ Binary Search Tree (BST)</h3>
+  <h3 id="s2-1-1">2.1.1 คุณสมบัติการจัดเก็บข้อมูลใน Binary Search Tree</h3>
+  <p><b>Binary Search Tree (BST)</b> หรือ ต้นไม้ค้นหาแบบทวิภาค คือ Binary Tree ที่มีกฎการจัดเก็บดังนี้</p>
+  <div class="callout key"><div class="ct">📏 กฎของ BST</div>
+    <ol><li>ทุกค่าใน <b>ต้นไม้ย่อยด้านซ้าย น้อยกว่า</b> ค่าของโหนดแม่</li><li>ทุกค่าใน <b>ต้นไม้ย่อยด้านขวา มากกว่า</b> ค่าของโหนดแม่</li><li>ต้นไม้ย่อยทุกต้นต้องเป็น BST ด้วย และ <b>ไม่เก็บค่าซ้ำ</b></li></ol>
+  </div>
+  <p>ด้วยกฎนี้ ทุกครั้งที่เปรียบเทียบเราจะ <b>ตัดข้อมูลทิ้งได้ครึ่งหนึ่ง</b> (เลือกไปซ้ายหรือขวา) การค้นหาจึงเร็วมาก — ต้นไม้ที่สมดุลซึ่งมีข้อมูล 1,000,000 ตัว ใช้การเปรียบเทียบเพียงประมาณ 20 ครั้ง</p>
+  <div data-viz="bst"></div>
+  <div class="callout warn"><div class="ct">⚠️ ต้นไม้เบี้ยว (Skewed Tree)</div><p>ถ้าเพิ่มข้อมูลที่เรียงลำดับแล้ว เช่น 10, 20, 30, 40, 50 ต้นไม้จะเอียงไปด้านเดียวเหมือนลิงก์ลิสต์ การค้นหาจะช้าลงเป็น O(n) — ลองกด "ล้าง" แล้วเพิ่มค่าเรียงกันดูในแอนิเมชัน</p></div>
+<pre class="code" data-lang="python"><code>class Node:
+    def __init__(self, key):
+        self.key = key
+        self.left = None      # ลูกซ้าย (ค่าน้อยกว่า)
+        self.right = None     # ลูกขวา (ค่ามากกว่า)
+
+def insert(root, key):
+    if root is None:
+        return Node(key)
+    if key &lt; root.key:
+        root.left = insert(root.left, key)
+    elif key &gt; root.key:
+        root.right = insert(root.right, key)
+    return root
+
+def search(root, key):
+    cur = root
+    while cur is not None:
+        if key == cur.key:
+            return True
+        cur = cur.left if key &lt; cur.key else cur.right
+    return False
+
+def find_min(root):            # ค่าน้อยสุดอยู่ซ้ายสุดเสมอ
+    while root.left is not None:
+        root = root.left
+    return root.key
+
+root = None
+for k in [50, 30, 70, 20, 40, 60, 80]:
+    root = insert(root, k)
+print(search(root, 60))   # True
+print(find_min(root))     # 20</code></pre>
+
+  <h3 id="s2-1-2">2.1.2 การประยุกต์ใช้โครงสร้างต้นไม้ในระบบแฟ้มข้อมูล</h3>
+  <p>ระบบแฟ้มข้อมูล (File System) ของ Windows, macOS และ Linux จัดเก็บโฟลเดอร์และไฟล์เป็นโครงสร้างต้นไม้ — ไดรฟ์หรือ <code>/</code> คือราก, โฟลเดอร์คือโหนดภายใน (Internal Node), ไฟล์คือใบ (Leaf)</p>
+  <div class="two-col">
+    <div class="ftree"><ul>
+      <li>💽 D:\ <i style="color:var(--muted)">(Root)</i>
+        <ul>
+          <li>📁 งานเรียน
+            <ul>
+              <li>📁 โครงสร้างข้อมูล
+                <ul><li>📄 stack.py</li><li>📄 queue.py</li></ul></li>
+              <li>📄 รายงาน.docx</li>
+            </ul></li>
+          <li>📁 รูปภาพ
+            <ul><li>🖼️ ทัศนศึกษา.jpg</li></ul></li>
+        </ul></li>
+    </ul></div>
+    <div>
+      <p><b>ตัวอย่างการใช้งาน</b></p>
+      <ul>
+        <li><b>Path</b> ของไฟล์ เช่น <code>D:\งานเรียน\โครงสร้างข้อมูล\stack.py</code> ก็คือเส้นทางจากรากถึงใบ</li>
+        <li>การ <b>คำนวณขนาดโฟลเดอร์</b> ต้องรวมขนาดของลูกทั้งหมดก่อน จึงใช้การท่องแบบ <b>Postorder</b></li>
+        <li>การ <b>แสดงรายการโฟลเดอร์</b> แบบมีย่อหน้า (เหมือนคำสั่ง <code>tree</code>) ใช้การท่องแบบ <b>Preorder</b></li>
+        <li>อื่น ๆ: โครงสร้าง HTML (DOM), สารบัญหนังสือ, ฐานข้อมูลใช้ B-Tree ทำดัชนี</li>
+      </ul>
+    </div>
+  </div>
+<pre class="code" data-lang="python"><code>import os
+
+def show_tree(path, level=0):
+    """แสดงโครงสร้างโฟลเดอร์แบบต้นไม้ (Preorder)"""
+    print("    " * level + "📁 " + os.path.basename(path))
+    for name in sorted(os.listdir(path)):
+        full = os.path.join(path, name)
+        if os.path.isdir(full):
+            show_tree(full, level + 1)      # เรียกตัวเองกับโฟลเดอร์ย่อย
+        else:
+            print("    " * (level + 1) + "📄 " + name)
+
+show_tree(".")</code></pre>
+
+  <h3 id="s2-2">2.2 งานเขียนโปรแกรมต้นไม้</h3>
+  <h3 id="s2-2-1">2.2.1 การใช้ฟังก์ชันสร้างการเรียกตัวเอง (Recursive Function)</h3>
+  <p><b>ฟังก์ชันเรียกตัวเอง (Recursive Function)</b> คือ ฟังก์ชันที่ภายในมีการเรียกใช้ตัวเองซ้ำ เพื่อแก้ปัญหาที่ใหญ่ด้วยการแบ่งเป็นปัญหาเดียวกันที่เล็กลง เหมาะกับต้นไม้มาก เพราะต้นไม้ย่อยก็คือต้นไม้ขนาดเล็กลงนั่นเอง</p>
+  <div class="callout key"><div class="ct">🔑 ฟังก์ชันเรียกตัวเองต้องมี 2 ส่วนเสมอ</div>
+    <ol><li><b>Base Case (กรณีพื้นฐาน)</b> — เงื่อนไขหยุด ไม่เรียกตัวเองอีก ถ้าไม่มีจะเรียกไม่สิ้นสุดจนเกิด <code>RecursionError</code></li><li><b>Recursive Case</b> — เรียกตัวเองด้วยปัญหาที่เล็กลง จนเข้าใกล้ Base Case</li></ol>
+  </div>
+  <div class="callout analogy"><div class="ct">🪆 เปรียบเหมือนตุ๊กตาแม่ลูกดก (Matryoshka)</div><p>เปิดตุ๊กตาตัวใหญ่ เจอตัวที่เล็กลง เปิดต่อไปเรื่อย ๆ จนเจอตัวเล็กที่สุดที่เปิดไม่ได้แล้ว (Base Case) แล้วค่อยปิดกลับทีละตัว</p></div>
+  <div data-viz="recursion"></div>
+<pre class="code" data-lang="python"><code>def count_nodes(node):
+    """นับจำนวนโหนดในต้นไม้"""
+    if node is None:              # Base case: ต้นไม้ว่าง
+        return 0
+    return 1 + count_nodes(node.left) + count_nodes(node.right)
+
+def height(node):
+    """ความสูงของต้นไม้ (นับเป็นจำนวนเส้นเชื่อม)"""
+    if node is None:
+        return -1
+    return 1 + max(height(node.left), height(node.right))</code></pre>
+
+  <h3 id="s2-2-2">2.2.2 การท่องไปในต้นไม้แบบ Preorder, Inorder และ Postorder</h3>
+  <p><b>การท่องต้นไม้ (Tree Traversal)</b> คือ การเยี่ยมทุกโหนดในต้นไม้ครบทุกโหนด โหนดละ 1 ครั้ง มี 3 รูปแบบหลักที่ต่างกันที่ <b>"จังหวะการเยี่ยมราก"</b></p>
+  <div class="table-wrap"><table>
+    <tr><th>แบบ</th><th>ลำดับ</th><th>ผลกับต้นไม้ตัวอย่าง</th><th>การใช้งาน</th></tr>
+    <tr><td><b>Preorder</b></td><td>Root → Left → Right</td><td><code>50 30 20 40 70 60 80</code></td><td>คัดลอกต้นไม้, แสดงโครงสร้างโฟลเดอร์</td></tr>
+    <tr><td><b>Inorder</b></td><td>Left → Root → Right</td><td><code>20 30 40 50 60 70 80</code></td><td>แสดงข้อมูลใน BST เรียงจากน้อยไปมาก</td></tr>
+    <tr><td><b>Postorder</b></td><td>Left → Right → Root</td><td><code>20 40 30 60 80 70 50</code></td><td>ลบต้นไม้, คำนวณขนาดโฟลเดอร์</td></tr>
+  </table></div>
+  <div class="callout tip"><div class="ct">🧠 เทคนิคจำ</div><p>ดูคำนำหน้า: <b>Pre</b> = เยี่ยมรากก่อน, <b>In</b> = เยี่ยมรากตรงกลาง, <b>Post</b> = เยี่ยมรากทีหลัง ส่วนซ้ายมาก่อนขวาเสมอ</p></div>
+  <div data-viz="traversal"></div>
+
+  <!-- ===================================================== -->
+  <h2 id="s3">3. การจัดการโครงสร้างข้อมูลแบบกราฟ</h2>
+  <h3 id="s3-1">3.1 รูปแบบการจัดเก็บกราฟ</h3>
+  <p>คอมพิวเตอร์มองเห็นรูปกราฟไม่ได้ เราจึงต้องแปลงกราฟให้อยู่ในรูปข้อมูลที่เก็บในหน่วยความจำได้ นิยมใช้ 2 วิธี</p>
+  <h3 id="s3-1-1">3.1.1 การแทนค่ากราฟด้วย Adjacency Matrix</h3>
+  <p><b>เมทริกซ์ประชิด (Adjacency Matrix)</b> คือ ตาราง 2 มิติขนาด V × V โดย <code>matrix[i][j] = 1</code> เมื่อมีเส้นเชื่อมจากจุดยอด i ไป j และเป็น 0 เมื่อไม่มี (กราฟมีน้ำหนักจะเก็บค่าน้ำหนักแทน 1)</p>
+  <ul><li class="yes">✔ ตรวจว่า i กับ j เชื่อมกันหรือไม่ได้ทันที O(1)</li><li class="no">✘ เปลืองหน่วยความจำ V² ช่องเสมอ แม้มีเส้นเชื่อมน้อย</li></ul>
+  <h3 id="s3-1-2">3.1.2 การแทนค่ากราฟด้วย Adjacency List</h3>
+  <p><b>รายการประชิด (Adjacency List)</b> คือ การเก็บรายชื่อเพื่อนบ้าน (จุดยอดที่เชื่อมถึง) ของแต่ละจุดยอดเป็นลิสต์ ใน Python ใช้ <code>dict</code> ของ <code>list</code> ได้สะดวก</p>
+  <ul><li class="yes">✔ ประหยัดหน่วยความจำ เก็บเฉพาะเส้นเชื่อมที่มีจริง</li><li class="yes">✔ หาเพื่อนบ้านทั้งหมดได้เร็ว (เหมาะกับ BFS/DFS)</li><li class="no">✘ ตรวจว่า i กับ j เชื่อมกันหรือไม่ ต้องไล่ดูในลิสต์</li></ul>
+  <div data-viz="graphrep"></div>
+<pre class="code" data-lang="python"><code># กราฟเดียวกัน 2 รูปแบบ
+V = ["A", "B", "C", "D", "E"]
+
+#            A  B  C  D  E
+matrix = [ [0, 1, 0, 0, 1],   # A
+           [1, 0, 1, 1, 0],   # B
+           [0, 1, 0, 1, 0],   # C
+           [0, 1, 1, 0, 1],   # D
+           [1, 0, 0, 1, 0] ]  # E
+
+graph = {
+    "A": ["B", "E"],
+    "B": ["A", "C", "D"],
+    "C": ["B", "D"],
+    "D": ["B", "C", "E"],
+    "E": ["A", "D"],
+}
+print(matrix[0][1] == 1)   # A เชื่อม B หรือไม่ → True
+print(graph["B"])          # เพื่อนบ้านของ B → ['A', 'C', 'D']</code></pre>
+
+  <h3 id="s3-2">3.2 งานเขียนโปรแกรมท่องไปในกราฟ</h3>
+  <h3 id="s3-2-1">3.2.1 อัลกอริทึมการค้นหาแบบ BFS ด้วย Queue</h3>
+  <p><b>BFS (Breadth-First Search)</b> หรือ การค้นหาตามแนวกว้าง จะเยี่ยม <b>เพื่อนบ้านที่อยู่ใกล้ที่สุดทั้งหมดก่อน</b> แล้วจึงขยายออกไปทีละชั้น เหมือน <b>คลื่นน้ำที่กระจายออกเป็นวง</b> เมื่อโยนก้อนหินลงน้ำ ใช้ <b>คิว (Queue)</b> เก็บจุดที่รอเยี่ยม</p>
+  <div class="callout tip"><div class="ct">🗺️ BFS กับการหาเส้นทาง</div><p>ในกราฟที่ไม่มีน้ำหนัก BFS จะพบ <b>เส้นทางที่ผ่านจุดน้อยที่สุด</b> เสมอ เช่น หาว่าต้องต่อรถไฟฟ้ากี่สถานีถึงจะถึงปลายทาง</p></div>
+  <h3 id="s3-2-2">3.2.2 อัลกอริทึมการค้นหาแบบ DFS ด้วย Stack หรือ Recursion</h3>
+  <p><b>DFS (Depth-First Search)</b> หรือ การค้นหาตามแนวลึก จะ <b>เดินลึกไปทางใดทางหนึ่งจนสุดก่อน</b> แล้วจึงถอยกลับมาลองทางอื่น เหมือน <b>การเดินในเขาวงกต</b> ใช้ <b>สแต็ก (Stack)</b> หรือ <b>ฟังก์ชันเรียกตัวเอง</b> (ซึ่งใช้ Call Stack อยู่แล้ว)</p>
+  <p>ทดลองเลือก BFS และ DFS จากจุดเริ่มต้นเดียวกัน แล้วเปรียบเทียบลำดับการเยี่ยมและเส้นทางที่ได้</p>
+  <div data-viz="graphsearch"></div>
+<pre class="code" data-lang="python"><code>from collections import deque
+
+graph = {
+    "A": ["B", "C"], "B": ["A", "D", "E"], "C": ["A", "D", "F"],
+    "D": ["B", "C", "E", "F"], "E": ["B", "D", "G", "H"],
+    "F": ["C", "D", "G"], "G": ["E", "F", "H"], "H": ["E", "G"],
+}
+
+def bfs_path(graph, start, goal):
+    """หาเส้นทางที่ผ่านจุดน้อยที่สุดด้วย BFS"""
+    visited = {start}
+    queue = deque([start])
+    parent = {start: None}
+    while queue:
+        u = queue.popleft()
+        if u == goal:
+            break
+        for v in graph[u]:
+            if v not in visited:
+                visited.add(v)
+                parent[v] = u
+                queue.append(v)
+    if goal not in parent:
+        return None
+    path = []                     # ย้อนรอยจากปลายทางกลับไปต้นทาง
+    while goal is not None:
+        path.append(goal)
+        goal = parent[goal]
+    return path[::-1]
+
+def dfs(graph, u, visited=None):
+    """ท่องกราฟแบบ DFS ด้วยฟังก์ชันเรียกตัวเอง"""
+    if visited is None:
+        visited = []
+    visited.append(u)
+    for v in graph[u]:
+        if v not in visited:
+            dfs(graph, v, visited)
+    return visited
+
+print(bfs_path(graph, "A", "H"))   # ['A', 'B', 'E', 'H']
+print(dfs(graph, "A"))             # ['A', 'B', 'D', 'C', 'F', 'G', 'E', 'H']</code></pre>
+  <div class="table-wrap"><table>
+    <tr><th>หัวข้อ</th><th>BFS</th><th>DFS</th></tr>
+    <tr><td>โครงสร้างข้อมูลที่ใช้</td><td>Queue (FIFO)</td><td>Stack (LIFO) / Recursion</td></tr>
+    <tr><td>ลักษณะการเดิน</td><td>กว้างทีละชั้น</td><td>ลึกสุดก่อนแล้วถอยกลับ</td></tr>
+    <tr><td>หาเส้นทางสั้นสุด (ไม่มีน้ำหนัก)</td><td class="yes">ได้</td><td class="no">ไม่รับประกัน</td></tr>
+    <tr><td>การใช้งาน</td><td>หาเส้นทาง, แนะนำเพื่อนที่อยู่ใกล้</td><td>แก้เขาวงกต, ตรวจหาวงวน, เกมปริศนา</td></tr>
+  </table></div>
+
+  <!-- ===================================================== -->
+  <h2 id="s4">4. การทดสอบประสิทธิภาพโครงสร้างข้อมูลไม่เชิงเส้น</h2>
+  <h3 id="s4-1">4.1 การวิเคราะห์และปรับแต่งประสิทธิภาพ</h3>
+  <h3 id="s4-1-1">4.1.1 การประเมินความซับซ้อนเชิงเวลาเบื้องต้น</h3>
+  <p><b>ความซับซ้อนเชิงเวลา (Time Complexity)</b> คือ การประเมินว่าเมื่อข้อมูลมีขนาด n แล้วอัลกอริทึมต้องทำงานกี่ขั้นตอน เขียนด้วยสัญลักษณ์ <b>Big-O</b> เราไม่ได้วัดเป็นวินาที เพราะเครื่องแต่ละเครื่องเร็วไม่เท่ากัน แต่ดูว่า <b>"เมื่อข้อมูลเพิ่มขึ้น งานเพิ่มขึ้นเร็วแค่ไหน"</b></p>
+  <div data-viz="bigo"></div>
+  <div class="table-wrap"><table>
+    <tr><th>การทำงาน</th><th class="c">เฉลี่ย (ต้นไม้สมดุล)</th><th class="c">แย่สุด (ต้นไม้เบี้ยว)</th></tr>
+    <tr><td>ค้นหา / เพิ่ม / ลบ ใน BST</td><td class="c yes">O(log n)</td><td class="c no">O(n)</td></tr>
+    <tr><td>ท่องต้นไม้ (Pre/In/Postorder)</td><td class="c">O(n)</td><td class="c">O(n)</td></tr>
+    <tr><td>BFS / DFS ด้วย Adjacency List</td><td class="c">O(V + E)</td><td class="c">O(V + E)</td></tr>
+    <tr><td>BFS / DFS ด้วย Adjacency Matrix</td><td class="c">O(V²)</td><td class="c">O(V²)</td></tr>
+  </table></div>
+  <h3 id="s4-1-2">4.1.2 การสร้างชุดข้อมูลทดสอบกรณีขอบเขต (Edge Cases)</h3>
+  <p><b>กรณีขอบเขต (Edge Case)</b> คือ ข้อมูลทดสอบที่อยู่ "ขอบ" หรือผิดปกติ ซึ่งมักทำให้โปรแกรมพัง โปรแกรมเมอร์ที่ดีต้องทดสอบกรณีเหล่านี้เสมอ ไม่ใช่ทดสอบเฉพาะกรณีปกติ</p>
+  <div class="table-wrap"><table>
+    <tr><th>โครงสร้าง</th><th>กรณีขอบเขตที่ควรทดสอบ</th></tr>
+    <tr><td>BST</td><td>ต้นไม้ว่าง, มีโหนดเดียว, เพิ่มค่าซ้ำ, ลบรากที่มีลูก 2 ตัว, ลบค่าที่ไม่มี, ข้อมูลเรียงลำดับ (ต้นไม้เบี้ยว)</td></tr>
+    <tr><td>Traversal</td><td>ต้นไม้ว่าง (ต้องไม่ error), ต้นไม้ที่มีแต่ลูกซ้าย</td></tr>
+    <tr><td>Graph / BFS / DFS</td><td>จุดเริ่ม = ปลายทาง, ปลายทางที่ไปไม่ถึง (กราฟไม่ต่อเนื่อง), จุดที่ไม่มีเพื่อนบ้าน, กราฟที่มีวงวน, ชื่อจุดที่ไม่มีอยู่</td></tr>
+  </table></div>
+<pre class="code" data-lang="python"><code># ทดสอบด้วยคำสั่ง assert — ถ้าเงื่อนไขเป็นเท็จ โปรแกรมจะแจ้ง AssertionError
+assert search(None, 5) == False                   # ต้นไม้ว่าง
+assert bfs_path(graph, "A", "A") == ["A"]         # เริ่ม = ปลายทาง
+g2 = {"A": ["B"], "B": ["A"], "X": []}
+assert bfs_path(g2, "A", "X") is None             # ไปไม่ถึง
+print("ผ่านการทดสอบทั้งหมด ✅")</code></pre>
+
+  <!-- ===================================================== -->
+  <h2 id="lab">ใบงานที่ 2: โปรแกรมค้นหาเส้นทางในวิทยาลัย</h2>
+  <div class="lab">
+    <h4>🧩 สถานการณ์</h4>
+    <p>นักเรียนใหม่มักหลงทางในวิทยาลัย ให้นักเรียนพัฒนาโปรแกรม Python ที่มี 2 ส่วน</p>
+    <ol>
+      <li><b>ระบบทะเบียนรหัสนักศึกษา (BST)</b> — เพิ่มรหัสนักศึกษา, ค้นหา, ลบ และแสดงรหัสทั้งหมดเรียงลำดับด้วย Inorder</li>
+      <li><b>ระบบค้นหาเส้นทาง (Graph)</b> — สร้างกราฟอาคารในวิทยาลัยอย่างน้อย 8 จุด (เช่น ประตูหน้า, อาคาร 1, โรงอาหาร, ห้องสมุด, แผนก IT) ด้วย Adjacency List แล้วให้ผู้ใช้เลือกจุดเริ่มต้นและปลายทาง โปรแกรมแสดงเส้นทางที่สั้นที่สุดด้วย BFS และลำดับการเยี่ยมด้วย DFS</li>
+    </ol>
+    <h4>📋 สิ่งที่ต้องส่ง</h4>
+    <ul>
+      <li>ภาพแผนผังกราฟที่วาดเอง (มือหรือโปรแกรม) พร้อม Adjacency Matrix</li>
+      <li>ซอร์สโค้ดบน GitHub และชุดทดสอบ Edge Case อย่างน้อย 5 กรณี (ใช้ <code>assert</code>)</li>
+      <li>ตารางเปรียบเทียบผลลัพธ์ BFS กับ DFS อย่างน้อย 3 คู่จุดหมาย</li>
+    </ul>
+    <h4>📊 เกณฑ์การประเมิน (20 คะแนน)</h4>
+    <div class="table-wrap rubric"><table>
+      <tr><th>รายการ</th><th class="c">4</th><th class="c">3</th><th class="c">2</th><th class="c">1</th></tr>
+      <tr><td>BST: เพิ่ม ค้นหา ลบ Inorder</td><td>ครบถูกต้องทุกกรณี</td><td>ลบได้ไม่ครบทุกกรณี</td><td>ขาด 1–2 ฟังก์ชัน</td><td>ทำได้บางส่วน</td></tr>
+      <tr><td>การแทนกราฟ (List/Matrix)</td><td>ครบ ≥ 8 จุด ถูกต้อง</td><td>ผิดเล็กน้อย</td><td>มีแบบเดียว</td><td>ไม่ถูกต้อง</td></tr>
+      <tr><td>BFS / DFS และเส้นทาง</td><td>ถูกต้อง แสดงเส้นทางชัดเจน</td><td>ถูกแต่แสดงผลไม่ชัด</td><td>ทำได้แบบเดียว</td><td>ผิดพลาด</td></tr>
+      <tr><td>Edge Case Testing</td><td>≥ 5 กรณี ผ่านทั้งหมด</td><td>3–4 กรณี</td><td>1–2 กรณี</td><td>ไม่มี</td></tr>
+      <tr><td>การคิดเชิงนวัตกรรม/นำเสนอ</td><td>มีฟีเจอร์เพิ่มเติมที่มีประโยชน์</td><td>นำเสนอชัดเจน</td><td>นำเสนอพอใช้</td><td>ไม่นำเสนอ</td></tr>
+    </table></div>
+  </div>
+
+  <!-- ===================================================== -->
+  <h2 id="quiz">แบบทดสอบท้ายหน่วยที่ 2</h2>
+  <div class="quiz">
+    <div class="q" data-a="3"><p>โหนดที่ไม่มีโหนดลูกเลยเรียกว่าอะไร</p><ol class="opts"><li>Root</li><li>Parent</li><li>Leaf</li><li>Sibling</li></ol>
+      <div class="explain">Leaf Node (ใบ) คือโหนดที่ไม่มีลูก</div></div>
+    <div class="q" data-a="2"><p>ต้นไม้ที่มีรากอยู่ระดับ 0 และใบที่ลึกที่สุดอยู่ระดับ 4 มีความสูง (Height) เท่าใด</p><ol class="opts"><li>3</li><li>4</li><li>5</li><li>6</li></ol>
+      <div class="explain">ความสูง = จำนวนเส้นเชื่อมจากรากถึงใบที่ลึกที่สุด = 4</div></div>
+    <div class="q" data-a="1"><p>เพิ่มค่า 50, 30, 70, 40 ลงใน BST ตามลำดับ ค่า 40 จะอยู่ตำแหน่งใด</p><ol class="opts"><li>ลูกขวาของ 30</li><li>ลูกซ้ายของ 70</li><li>ลูกซ้ายของ 30</li><li>ลูกขวาของ 70</li></ol>
+      <div class="explain">40 &lt; 50 ไปซ้ายเจอ 30 → 40 &gt; 30 ไปขวา จึงเป็นลูกขวาของ 30</div></div>
+    <div class="q" data-a="4"><p>การท่อง BST แบบใดได้ข้อมูลเรียงจากน้อยไปมาก</p><ol class="opts"><li>Preorder</li><li>Postorder</li><li>Level-order</li><li>Inorder</li></ol>
+      <div class="explain">Inorder (Left → Root → Right) ของ BST ให้ผลเรียงจากน้อยไปมากเสมอ</div></div>
+    <div class="q" data-a="2"><p>ต้นไม้ที่รากคือ A มีลูกซ้าย B และลูกขวา C ผลการท่องแบบ Postorder คือข้อใด</p><ol class="opts"><li>A B C</li><li>B C A</li><li>B A C</li><li>C B A</li></ol>
+      <div class="explain">Postorder = Left → Right → Root จึงได้ B, C, A</div></div>
+    <div class="q" data-a="3"><p>ส่วนใดของฟังก์ชันเรียกตัวเองที่ช่วยไม่ให้โปรแกรมทำงานไม่สิ้นสุด</p><ol class="opts"><li>Parameter</li><li>Return type</li><li>Base case</li><li>Global variable</li></ol>
+      <div class="explain">Base case คือเงื่อนไขหยุดการเรียกตัวเอง</div></div>
+    <div class="q" data-a="1"><p>การกด Follow บน Instagram ควรแทนด้วยกราฟแบบใด</p><ol class="opts"><li>กราฟมีทิศทาง</li><li>กราฟไม่มีทิศทาง</li><li>ต้นไม้</li><li>ลิงก์ลิสต์</li></ol>
+      <div class="explain">A ติดตาม B ไม่ได้แปลว่า B ติดตาม A จึงต้องมีทิศทาง</div></div>
+    <div class="q" data-a="4"><p>กราฟไม่มีทิศทางที่มีจุดยอด 6 จุด Adjacency Matrix จะมีกี่ช่อง</p><ol class="opts"><li>6</li><li>12</li><li>30</li><li>36</li></ol>
+      <div class="explain">ขนาด V × V = 6 × 6 = 36 ช่อง</div></div>
+    <div class="q" data-a="2"><p>BFS ใช้โครงสร้างข้อมูลใดในการเก็บจุดที่รอเยี่ยม</p><ol class="opts"><li>Stack</li><li>Queue</li><li>Tree</li><li>Hash Table</li></ol>
+      <div class="explain">BFS ใช้ Queue (FIFO) ทำให้เยี่ยมทีละชั้น ส่วน DFS ใช้ Stack</div></div>
+    <div class="q" data-a="3"><p>ถ้าต้องการหาเส้นทางที่ต่อรถน้อยที่สุดในแผนที่รถไฟฟ้า (ไม่คิดระยะทาง) ควรใช้อัลกอริทึมใด</p><ol class="opts"><li>DFS</li><li>Inorder</li><li>BFS</li><li>Postorder</li></ol>
+      <div class="explain">BFS หาเส้นทางที่ผ่านจุดน้อยที่สุดในกราฟไม่มีน้ำหนักได้เสมอ</div></div>
+  </div>
+
+  <nav class="pager">
+    <a href="unit-1.html"><small>← ก่อนหน้า</small>หน่วยที่ 1 โครงสร้างข้อมูลแบบเชิงเส้น</a>
+    <a class="next" href="unit-3.html"><small>ถัดไป →</small>หน่วยที่ 3 อัลกอริทึมการจัดเรียงและค้นหา</a>
+  </nav>
+</main>
+</div>
+<script src="../../assets/js/engine.js"></script>
+<script src="../../assets/js/viz-nonlinear.js"></script>
+<script src="../../assets/js/site.js"></script>
+</body>
+</html>

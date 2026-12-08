@@ -1,0 +1,86 @@
+# IT Tech Class — เว็บสื่อการสอนสาขาเทคโนโลยีสารสนเทศ (ปวช.)
+
+เว็บไซต์แบบ Static (HTML/CSS/JavaScript ล้วน) ไม่ต้องติดตั้งโปรแกรมใด ๆ — ดับเบิลคลิก `index.html` เพื่อเปิดได้ทันที
+
+## โครงสร้างไฟล์
+
+```
+index.html                       หน้าแรก (รายการวิชา)
+courses/21900-1002/              วิชาโครงสร้างข้อมูลและอัลกอริทึมเบื้องต้น
+  index.html                     หน้ารายวิชา (คำอธิบาย สมรรถนะ แผนการสอน)
+  unit-0.html                    ปูพื้นฐาน Python สำหรับผู้ที่ยังไม่เคยเขียนโปรแกรม
+  unit-1.html … unit-4.html      เนื้อหาหน่วยที่ 1–4 + ใบงาน + แบบทดสอบ
+courses/21901-2003/              วิชาการพัฒนาเว็บแอปพลิเคชัน (PHP + MySQL) หน่วย 0–6
+  docs/                          เอกสารประกอบการเรียน PDF (หน่วยละไฟล์ + รวมเล่ม)
+tools/build_handouts.py          สคริปต์สร้างเอกสาร PDF จากหน้าเว็บ
+assets/css/style.css             สไตล์ทั้งหมด (รองรับธีมมืด/สว่าง)
+assets/js/engine.js              เครื่องมือแอนิเมชันทีละขั้น (Stage + Player)
+assets/js/viz-linear.js          แอนิเมชันหน่วย 1: array, memory, linkedlist, stack, queue, git
+assets/js/viz-nonlinear.js       แอนิเมชันหน่วย 2: treeterms, bst, traversal, recursion, graphtypes, graphrep, graphsearch, bigo
+assets/js/viz-sortsearch.js      แอนิเมชันหน่วย 3: sort, search, hash, bench
+assets/js/viz-app.js             แอนิเมชันหน่วย 4: flowchart, undo
+assets/js/viz-python.js          แอนิเมชันหน่วย 0: pytrace (data-ex = vars, ifelse, while, range, forlist, list, stack, func, class)
+assets/js/web-langs.js           ไฮไลต์และแปลโค้ด PHP / HTML / CSS / SQL / JS เป็นภาษาไทย
+assets/js/viz-web.js             วิชาเว็บ: playground, steps, clientserver, phptrace, boxmodel
+assets/js/viz-web-data.js        วิชาเว็บ: formsubmit, upload, xss, regex, sql, crud, sqli
+assets/js/viz-web-state.js       วิชาเว็บ: cookie, session, jwt, unittest, golive
+assets/vendor/sqljs/             SQLite ในเบราว์เซอร์ (ใช้กับห้องทดลอง SQL ทำงานได้แม้ไม่มีอินเทอร์เน็ต)
+assets/js/site.js                สารบัญอัตโนมัติ แบบทดสอบ ปุ่มคัดลอกโค้ด ธีม
+```
+
+## วางแอนิเมชันในหน้าเนื้อหา
+
+ใส่ `div` ที่มี `data-viz` แล้วโหลดสคริปต์ของแอนิเมชันนั้นท้ายหน้า เช่น
+
+```html
+<div data-viz="sort" data-algo="quick"></div>
+<div data-viz="search" data-algo="binary"></div>
+<div data-viz="linkedlist" data-variant="double"></div>
+<div data-viz="graphsearch" data-algo="dfs"></div>
+```
+
+## ตัวแปลโค้ด Python เป็นภาษาไทย
+
+ทุกบล็อก `<pre class="code" data-lang="python">` และโค้ดในแอนิเมชันจะมีปุ่ม "🇹🇭 แปลเป็นภาษาไทย" อัตโนมัติ
+(ตัวแปลอยู่ใน `engine.js` ฟังก์ชัน `toThai()` ใช้กฎจับรูปแบบคำสั่ง ถ้าเจอบรรทัดที่แปลไม่สวย ให้เพิ่มคอมเมนต์ `# คำอธิบาย` ท้ายบรรทัด ระบบจะแสดงคอมเมนต์ประกอบ)
+
+## เขียนโค้ดตัวอย่างในหน้าเนื้อหา
+
+ใช้ `<textarea class="code-src" data-lang="php">...</textarea>` เขียนโค้ดได้ตรง ๆ โดยไม่ต้องแปลง `<` `>`
+ห้องทดลองโค้ดที่แก้ได้และเห็นผลทันที: `<div data-viz="playground" data-title="..."><textarea class="pg-src">...HTML...</textarea></div>`
+
+## แบบทดสอบ
+
+```html
+<div class="quiz">
+  <div class="q" data-a="2">          <!-- data-a = ข้อที่ถูก (เริ่มนับ 1) -->
+    <p>คำถาม</p>
+    <ol class="opts"><li>ตัวเลือก ก</li><li>ตัวเลือก ข</li><li>ตัวเลือก ค</li><li>ตัวเลือก ง</li></ol>
+    <div class="explain">คำอธิบายเฉลย</div>
+  </div>
+</div>
+```
+
+## สร้างเอกสารประกอบการเรียน (PDF) ใหม่
+
+เมื่อแก้ไขเนื้อหาในหน้าเว็บ ให้สร้าง PDF ใหม่เพื่อให้เอกสารตรงกับเว็บ (ต้องมี Google Chrome หรือ Microsoft Edge)
+
+```
+pip install playwright pymupdf
+python tools/build_handouts.py              # ทุกวิชา
+python tools/build_handouts.py 21901-2003   # เฉพาะวิชาที่ระบุ
+```
+เพิ่มวิชาใหม่ในสคริปต์ได้ที่ตัวแปร `COURSES`
+
+สคริปต์จะจัดแอนิเมชันแต่ละตัวไปยังขั้นที่เหมาะสมแล้วถ่ายภาพลงเอกสาร ใส่สารบัญหน้าปก เลขหน้า และเฉลยท้ายเล่ม
+ปรับขั้นของแอนิเมชันที่จะถ่ายได้ที่ตัวแปร `VIZ_SETUP` ในสคริปต์ และซ่อนส่วนที่ไม่ต้องการพิมพ์ด้วย class `no-print`
+
+## เพิ่มวิชาใหม่
+
+1. สร้างโฟลเดอร์ `courses/<รหัสวิชา>/` แล้วคัดลอก `unit-1.html` ไปเป็นต้นแบบ
+2. เพิ่มการ์ดวิชาใน `index.html`
+3. ถ้าต้องการแอนิเมชันใหม่ ให้เขียนด้วย `DSA.register('ชื่อ', root => { ... })` โดยดูตัวอย่างจากไฟล์ `viz-*.js`
+
+## เผยแพร่ออนไลน์ (ฟรี)
+
+อัปโหลดทั้งโฟลเดอร์ขึ้น GitHub แล้วเปิด **Settings → Pages** เลือก branch `main` จะได้ลิงก์ให้นักเรียนเข้าเรียนได้ทันที

@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>หน่วยที่ 4 โปรแกรมประยุกต์แบบทีม</title>
+<meta name="description" content="หน่วยที่ 4 พัฒนาโปรแกรมประยุกต์แก้ปัญหาด้วยโครงสร้างข้อมูลและอัลกอริทึมเป็นทีม">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<style>
+  .sym { width: 100%; height: auto; }
+  .sym .s { fill: var(--surface-2); stroke: var(--primary); stroke-width: 2; }
+  .sym text { font: 600 13px var(--font); fill: var(--text); text-anchor: middle; dominant-baseline: central; }
+  .sym .ln { stroke: var(--primary); stroke-width: 2; fill: none; }
+  .sym .ar { fill: var(--primary); }
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 16px 0; }
+  .steps .card { padding: 14px; text-align: center; }
+  .steps .card b { display: block; font-size: 1.6rem; }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="btn-menu" aria-label="เปิดสารบัญ">☰</button>
+  <a class="brand" href="../../index.html"><span class="brand-logo">IT</span><span>IT Tech Class</span></a>
+  <nav class="crumbs">› <a href="index.html">21900-1002</a> › <span>หน่วยที่ 4</span></nav>
+  <div class="top-actions">
+    <button class="icon-btn hide-sm" id="btn-present" title="โหมดนำเสนอ (ซ่อนสารบัญ)">🖥️ นำเสนอ</button>
+    <button class="icon-btn" id="btn-font" title="ปรับขนาดตัวอักษร">A±</button>
+    <button class="icon-btn" id="btn-theme" title="สลับธีมมืด/สว่าง">🌙</button>
+  </div>
+</header>
+
+<div class="layout">
+<aside class="toc">
+  <h4>หน่วยที่ 4</h4>
+  <nav id="toc-list"></nav>
+  <div class="unit-nav">
+    <h4>หน่วยอื่น</h4>
+    <a href="unit-0.html">หน่วยที่ 0 พื้นฐาน Python</a>
+    <a href="unit-1.html">หน่วยที่ 1 เชิงเส้น</a>
+    <a href="unit-2.html">หน่วยที่ 2 ไม่เชิงเส้น</a>
+    <a href="unit-3.html">หน่วยที่ 3 จัดเรียงและค้นหา</a>
+  </div>
+</aside>
+
+<main class="content">
+  <section class="hero">
+    <div class="kicker">หน่วยที่ 4 · 21900-1002</div>
+    <h1>พัฒนาโปรแกรมประยุกต์แก้ปัญหาด้วยโครงสร้างข้อมูลและอัลกอริทึมเป็นทีม</h1>
+    <p>ผลลัพธ์การเรียนรู้: บูรณาการความรู้ด้านโครงสร้างข้อมูลและอัลกอริทึมมาร่วมมือกันพัฒนาซอฟต์แวร์ประยุกต์เพื่อแก้ปัญหาทางธุรกิจพร้อมนำเสนอผลงานได้อย่างมืออาชีพ</p>
+    <div class="chips"><span class="chip">System Requirement</span><span class="chip">Flowchart</span><span class="chip">Pseudocode</span><span class="chip">Modular</span><span class="chip">Integration Test</span><span class="chip">Merge Conflict</span></div>
+    <a class="dl-btn" href="docs/21900-1002-unit-4.pdf" download="เอกสารประกอบการเรียน-หน่วยที่4.pdf">📄 ดาวน์โหลดเอกสารประกอบการเรียน (PDF)</a>
+  </section>
+
+  <div class="unit-box">
+    <div class="card"><h4>🎯 สมรรถนะประจำหน่วย</h4><ol>
+      <li>แสดงความรู้เกี่ยวกับหลักการพัฒนาซอฟต์แวร์ประยุกต์และการออกแบบอัลกอริทึม</li>
+      <li>ร่วมประชุมวางแผนและพัฒนาซอฟต์แวร์ตามขั้นตอนการออกแบบระบบที่กำหนด</li>
+      <li>เขียนโค้ดเชื่อมโยงโครงสร้างข้อมูลและทดสอบการทำงานของระบบตามเงื่อนไขที่กำหนด</li>
+      <li>ประยุกต์ใช้การเขียนโปรแกรมคอมพิวเตอร์และโครงสร้างข้อมูลในการแก้ปัญหาจริงตามสถานการณ์</li>
+    </ol></div>
+    <div class="card"><h4>🧩 ชิ้นงานประจำหน่วย</h4>
+      <p style="margin:0">โปรแกรมประยุกต์แก้ปัญหาจริงด้วยโครงสร้างข้อมูลและอัลกอริทึมฉบับสมบูรณ์ (งานกลุ่ม 3–5 คน) พร้อมคู่มือและการนำเสนอ</p>
+      <p class="meta" style="margin-top:8px">ดูรายละเอียดในหัวข้อ <a href="#lab">โครงงาน</a></p>
+    </div>
+  </div>
+
+  <div class="callout tip no-print"><div class="ct">🐍 ยังไม่คล่อง Python?</div><p>ทบทวน <a href="unit-0.html">หน่วยที่ 0 พื้นฐาน Python</a> ได้ตลอด และกดปุ่ม <b>🇹🇭 แปลเป็นภาษาไทย</b> ที่บล็อกโค้ดหรือในแอนิเมชัน เพื่อดูความหมายของโค้ดทีละบรรทัด</p></div>
+
+  <!-- ===================================================== -->
+  <h2 id="s1">1. การวางแผนและออกแบบระบบงาน</h2>
+  <h3 id="s1-1">1.1 เทคนิคการคิดเชิงนวัตกรรมและการทำงานทีม</h3>
+  <p>ซอฟต์แวร์ที่ดีเริ่มจากการ <b>เข้าใจปัญหาของผู้ใช้</b> ไม่ใช่เริ่มจากการเขียนโค้ด เทคนิคที่นิยมใช้คือ <b>การคิดเชิงออกแบบ (Design Thinking)</b> 5 ขั้นตอน</p>
+  <div class="steps">
+    <div class="card"><b>👂</b>1. Empathize<br><span class="meta">เข้าใจผู้ใช้ สัมภาษณ์ สังเกต</span></div>
+    <div class="card"><b>🎯</b>2. Define<br><span class="meta">ระบุปัญหาให้ชัดเจน</span></div>
+    <div class="card"><b>💡</b>3. Ideate<br><span class="meta">ระดมความคิดหาทางแก้</span></div>
+    <div class="card"><b>🛠️</b>4. Prototype<br><span class="meta">สร้างต้นแบบอย่างรวดเร็ว</span></div>
+    <div class="card"><b>🧪</b>5. Test<br><span class="meta">ให้ผู้ใช้ทดลองแล้วปรับปรุง</span></div>
+  </div>
+
+  <h3 id="s1-1-1">1.1.1 การวิเคราะห์ความต้องการของระบบ (System Requirement)</h3>
+  <p><b>การวิเคราะห์ความต้องการ (Requirement Analysis)</b> คือ การรวบรวมว่าผู้ใช้ต้องการให้ระบบ "ทำอะไร" และ "ทำได้ดีแค่ไหน" แบ่งเป็น 2 ประเภท</p>
+  <div class="two-col">
+    <div class="card"><h4 style="margin-top:0">⚙️ Functional Requirement</h4><p>สิ่งที่ระบบ <b>ต้องทำได้</b> (ฟังก์ชันการทำงาน)</p><ul><li>ลูกค้ากดรับบัตรคิวได้</li><li>พนักงานเรียกคิวถัดไปได้</li><li>ค้นหาเมนูอาหารตามชื่อได้</li></ul></div>
+    <div class="card"><h4 style="margin-top:0">📏 Non-Functional Requirement</h4><p><b>คุณภาพ</b> ของระบบ</p><ul><li>เรียกคิวได้ภายใน 1 วินาที</li><li>ใช้งานง่าย ตัวอักษรใหญ่</li><li>รองรับลูกค้า 500 คนต่อวัน</li></ul></div>
+  </div>
+  <p>นิยมเขียนความต้องการเป็น <b>User Story</b>: <i>"ในฐานะ [ผู้ใช้] ฉันต้องการ [ทำอะไร] เพื่อ [ประโยชน์อะไร]"</i></p>
+  <div class="table-wrap"><table>
+    <tr><th>User Story</th><th>โครงสร้างข้อมูลที่ใช้</th></tr>
+    <tr><td>ในฐานะลูกค้า ฉันต้องการรับบัตรคิว เพื่อไม่ต้องยืนต่อแถว</td><td>Queue</td></tr>
+    <tr><td>ในฐานะแม่ค้า ฉันต้องการยกเลิกออร์เดอร์ล่าสุดที่กดผิด เพื่อแก้ไขได้เร็ว</td><td>Stack</td></tr>
+    <tr><td>ในฐานะผู้จัดการ ฉันต้องการดูรายการขายเรียงตามยอดขาย เพื่อวางแผนสั่งของ</td><td>Sorting</td></tr>
+    <tr><td>ในฐานะลูกค้า ฉันต้องการค้นหาเมนูด้วยชื่อ เพื่อสั่งได้เร็ว</td><td>Hash Table / BST</td></tr>
+  </table></div>
+
+  <h3 id="s1-1-2">1.1.2 การแบ่งหน้าที่และทำงานร่วมกันในทีมพัฒนา</h3>
+  <div class="table-wrap"><table>
+    <tr><th>บทบาท</th><th>หน้าที่</th></tr>
+    <tr><td>👑 Project Manager (หัวหน้าทีม)</td><td>วางแผน แบ่งงาน ติดตามความคืบหน้า ประสานงานกับครู/ลูกค้า</td></tr>
+    <tr><td>🧑‍💻 Developer (นักพัฒนา)</td><td>เขียนโค้ดตามโมดูลที่ได้รับมอบหมาย (เช่น โมดูลโครงสร้างข้อมูล, โมดูล UI)</td></tr>
+    <tr><td>🎨 UI/UX Designer</td><td>ออกแบบหน้าจอให้ใช้งานง่าย</td></tr>
+    <tr><td>🧪 Tester (ผู้ทดสอบ)</td><td>เขียน Test Case ทดสอบระบบ รายงานข้อผิดพลาด</td></tr>
+    <tr><td>📘 Documenter</td><td>จัดทำคู่มือผู้ใช้ คู่มือผู้พัฒนา และสไลด์นำเสนอ</td></tr>
+  </table></div>
+  <div class="callout tip"><div class="ct">🤝 เคล็ดลับการทำงานเป็นทีม</div>
+    <ul style="margin:0">
+      <li>ใช้กระดาน <b>Kanban</b> (เช่น GitHub Projects หรือ Trello) แบ่งงานเป็น 3 ช่อง: <b>To Do → Doing → Done</b></li>
+      <li>ประชุมสั้น 5 นาทีทุกคาบ (Stand-up): เมื่อวานทำอะไร วันนี้จะทำอะไร ติดปัญหาอะไร</li>
+      <li>ตกลงรูปแบบการตั้งชื่อตัวแปรและฟังก์ชันให้เหมือนกันทั้งทีม</li>
+      <li>ทุกคนต้องเขียนโค้ดและ commit ด้วยบัญชีของตัวเอง เพื่อแสดงความรับผิดชอบ</li>
+    </ul>
+  </div>
+
+  <h3 id="s1-2">1.2 งานออกแบบอัลกอริทึม</h3>
+  <h3 id="s1-2-1">1.2.1 การเขียนผังงานมาตรฐานในการออกแบบระบบ</h3>
+  <p><b>ผังงาน (Flowchart)</b> คือ แผนภาพแสดงขั้นตอนการทำงานด้วยสัญลักษณ์มาตรฐาน (ANSI/ISO) ช่วยให้ทีมเห็นภาพรวมตรงกันก่อนเขียนโค้ด</p>
+  <figure class="fig">
+    <svg class="sym" viewBox="0 0 900 150" role="img" aria-label="สัญลักษณ์ผังงานมาตรฐาน">
+      <defs><marker id="sym-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ar" d="M0,0 L10,5 L0,10z"/></marker></defs>
+      <rect class="s" x="20" y="30" width="130" height="50" rx="25"/><text x="85" y="55">เริ่ม / จบ</text>
+      <polygon class="s" points="200,30 330,30 310,80 180,80"/><text x="255" y="55">รับ / แสดงข้อมูล</text>
+      <rect class="s" x="370" y="30" width="130" height="50" rx="4"/><text x="435" y="55">ประมวลผล</text>
+      <polygon class="s" points="605,20 670,55 605,90 540,55"/><text x="605" y="55">ตัดสินใจ</text>
+      <rect class="s" x="710" y="30" width="130" height="50" rx="4"/><line class="ln" x1="722" y1="30" x2="722" y2="80"/><line class="ln" x1="828" y1="30" x2="828" y2="80"/><text x="775" y="55">โปรแกรมย่อย</text>
+      <text x="85" y="115">Terminal</text><text x="255" y="115">Input / Output</text><text x="435" y="115">Process</text><text x="605" y="115">Decision</text><text x="775" y="115">Predefined Process</text>
+      <line class="ln" x1="350" y1="138" x2="550" y2="138" marker-end="url(#sym-ar)"/><text x="660" y="138">เส้นทิศทาง (Flow Line)</text>
+    </svg>
+    <figcaption>สัญลักษณ์ผังงานมาตรฐานที่ใช้บ่อย</figcaption>
+  </figure>
+  <div class="callout key"><div class="ct">📐 หลักการเขียนผังงาน</div><ul style="margin:0"><li>มีจุดเริ่มต้นและจุดสิ้นสุดอย่างละ 1 จุด</li><li>ทิศทางจากบนลงล่าง ซ้ายไปขวา และลูกศรต้องไม่ตัดกัน</li><li>สัญลักษณ์ตัดสินใจต้องมีทางออก 2 ทาง (จริง/เท็จ) เสมอ</li><li>ข้อความในสัญลักษณ์สั้น กระชับ เข้าใจง่าย</li></ul></div>
+  <div data-viz="flowchart"></div>
+
+  <h3 id="s1-2-2">1.2.2 การใช้ Pseudocode สื่อสารขั้นตอนวิธี</h3>
+  <p><b>รหัสเทียม (Pseudocode)</b> คือ การเขียนขั้นตอนวิธีด้วยภาษาคนผสมโครงสร้างคล้ายโปรแกรม ไม่ยึดไวยากรณ์ของภาษาใดภาษาหนึ่ง ทำให้คนในทีมที่ถนัดภาษาต่างกันสื่อสารกันได้ และแปลงเป็นโค้ดได้ง่าย</p>
+  <div class="two-col">
+<pre class="code" data-lang="pseudocode"><code>อัลกอริทึม เรียกคิวลูกค้าถัดไป
+  ถ้า คิว ว่าง แล้ว
+      แสดงข้อความ "ไม่มีลูกค้าในคิว"
+  มิฉะนั้น
+      ลูกค้า ← นำออกจากหัวคิว
+      แสดงหมายเลขคิวของ ลูกค้า
+      เก็บ ลูกค้า ลงในสแต็กประวัติ
+  จบถ้า
+จบอัลกอริทึม</code></pre>
+<pre class="code" data-lang="python"><code>def call_next(queue, history):
+    if queue.is_empty():
+        print("ไม่มีลูกค้าในคิว")
+        return None
+    customer = queue.dequeue()
+    print("เชิญหมายเลข", customer)
+    history.append(customer)     # ใช้ list เป็นสแต็ก
+    return customer</code></pre>
+  </div>
+  <div class="table-wrap"><table>
+    <tr><th>คำที่ใช้ใน Pseudocode</th><th>ความหมาย / Python ที่ตรงกัน</th></tr>
+    <tr><td><code>←</code></td><td>กำหนดค่า (<code>=</code>)</td></tr>
+    <tr><td><code>ถ้า ... แล้ว ... มิฉะนั้น ... จบถ้า</code></td><td><code>if ... else</code></td></tr>
+    <tr><td><code>ขณะที่ ... ทำ ... จบขณะที่</code></td><td><code>while</code></td></tr>
+    <tr><td><code>สำหรับ i ← 1 ถึง n ทำ</code></td><td><code>for i in range(1, n + 1)</code></td></tr>
+    <tr><td><code>รับข้อมูล / แสดงผล</code></td><td><code>input()</code> / <code>print()</code></td></tr>
+  </table></div>
+
+  <!-- ===================================================== -->
+  <h2 id="s2">2. การพัฒนาซอฟต์แวร์ประยุกต์</h2>
+  <h3 id="s2-1">2.1 การบูรณาการโครงสร้างข้อมูลเข้ากับระบบ</h3>
+  <h3 id="s2-1-1">2.1.1 การเขียนโปรแกรมเชิงโมดูลและการเชื่อมต่อ UI</h3>
+  <p><b>การเขียนโปรแกรมเชิงโมดูล (Modular Programming)</b> คือ การแบ่งโปรแกรมเป็นส่วนย่อย (โมดูล) แต่ละส่วนมีหน้าที่ชัดเจน ทำให้ <b>สมาชิกแต่ละคนพัฒนาส่วนของตัวเองได้พร้อมกัน</b> แก้ไขง่าย และนำกลับมาใช้ใหม่ได้</p>
+  <div class="two-col">
+    <div class="ftree"><ul><li>📁 canteen-queue/
+      <ul>
+        <li>📄 <b>data_structures.py</b> <span style="color:var(--muted)"># Stack, Queue</span></li>
+        <li>📄 <b>services.py</b> <span style="color:var(--muted)"># ตรรกะของระบบ</span></li>
+        <li>📄 <b>app.py</b> <span style="color:var(--muted)"># หน้าจอ UI</span></li>
+        <li>📄 test_integration.py</li>
+        <li>📄 README.md</li>
+      </ul></li></ul></div>
+    <div><p>แยก <b>ส่วนข้อมูล</b> ออกจาก <b>ส่วนแสดงผล (UI)</b> — โมดูล UI เพียงเรียกใช้ฟังก์ชันของโมดูลอื่น ถ้าภายหลังเปลี่ยน UI จาก Console เป็น GUI หรือเว็บ ก็ไม่ต้องแก้โค้ดโครงสร้างข้อมูลเลย</p></div>
+  </div>
+<pre class="code" data-lang="python"><code># ---------- data_structures.py ----------
+from collections import deque
+
+class Queue:
+    def __init__(self):
+        self._q = deque()
+    def enqueue(self, x):
+        self._q.append(x)
+    def dequeue(self):
+        return self._q.popleft() if self._q else None
+    def is_empty(self):
+        return len(self._q) == 0
+    def items(self):
+        return list(self._q)
+
+# ---------- app.py (เชื่อมต่อ UI ด้วย Tkinter) ----------
+import tkinter as tk
+from data_structures import Queue
+
+queue = Queue()
+next_no = 1
+
+def add_customer():
+    global next_no
+    queue.enqueue(next_no)
+    next_no += 1
+    refresh()
+
+def call_customer():
+    no = queue.dequeue()
+    label_now.config(text=f"เชิญหมายเลข {no}" if no else "ไม่มีคิว")
+    refresh()
+
+def refresh():
+    listbox.delete(0, tk.END)
+    for no in queue.items():
+        listbox.insert(tk.END, f"คิวที่ {no}")
+
+win = tk.Tk()
+win.title("ระบบคิวโรงอาหาร")
+label_now = tk.Label(win, text="-", font=("Tahoma", 24))
+label_now.pack(pady=10)
+tk.Button(win, text="รับบัตรคิว", command=add_customer).pack(fill="x")
+tk.Button(win, text="เรียกคิวถัดไป", command=call_customer).pack(fill="x")
+listbox = tk.Listbox(win, font=("Tahoma", 14))
+listbox.pack(fill="both", expand=True)
+win.mainloop()</code></pre>
+
+  <h3 id="s2-1-2">2.1.2 การประยุกต์ใช้ Stack, Queue, Tree และ Graph ในโจทย์จริง</h3>
+  <div class="table-wrap"><table>
+    <tr><th>โครงสร้าง / อัลกอริทึม</th><th>ตัวอย่างในระบบจริง</th></tr>
+    <tr><td><b>Stack</b></td><td>Undo/Redo, ปุ่ม Back ของเบราว์เซอร์, ตรวจวงเล็บในสูตร Excel</td></tr>
+    <tr><td><b>Queue</b></td><td>ระบบบัตรคิว, คิวงานพิมพ์ (Print Queue), คิวคำสั่งซื้อออนไลน์, แชทบอทตอบลูกค้าตามลำดับ</td></tr>
+    <tr><td><b>Tree / BST</b></td><td>ระบบไฟล์, หมวดหมู่สินค้าในร้านออนไลน์, ดัชนีฐานข้อมูล, ระบบแนะนำแบบถาม-ตอบ</td></tr>
+    <tr><td><b>Graph + BFS/DFS</b></td><td>แผนที่นำทาง, แนะนำเพื่อนในโซเชียล, ระบบส่งของหาเส้นทาง, เครือข่ายคอมพิวเตอร์</td></tr>
+    <tr><td><b>Sorting / Searching / Hash</b></td><td>จัดอันดับสินค้าขายดี, ค้นหาสินค้าด้วยรหัสบาร์โค้ด, ระบบล็อกอินตรวจชื่อผู้ใช้</td></tr>
+  </table></div>
+  <p>ตัวอย่างการประยุกต์ใช้ Stack 2 ตัวสร้างระบบ Undo/Redo ซึ่งมีในโปรแกรมแทบทุกตัว</p>
+  <div data-viz="undo"></div>
+
+  <h3 id="s2-2">2.2 งานพัฒนาและทดสอบระบบ</h3>
+  <h3 id="s2-2-1">2.2.1 การทำ Integration Testing สำหรับซอฟต์แวร์ที่พัฒนาร่วมกัน</h3>
+  <div class="two-col">
+    <div class="card"><h4 style="margin-top:0">🔬 Unit Testing</h4><p>ทดสอบ <b>แต่ละโมดูลแยกกัน</b> เช่น ทดสอบว่า Queue ทำงาน FIFO ถูกต้อง</p></div>
+    <div class="card"><h4 style="margin-top:0">🔗 Integration Testing</h4><p>ทดสอบ <b>เมื่อนำโมดูลของสมาชิกแต่ละคนมารวมกัน</b> ว่าส่งข้อมูลถึงกันและทำงานร่วมกันได้ถูกต้อง</p></div>
+  </div>
+  <p>ตัวอย่าง <b>Test Case</b> สำหรับการทดสอบรวมระบบคิว</p>
+  <div class="table-wrap"><table>
+    <tr><th>รหัส</th><th>ขั้นตอนการทดสอบ</th><th>ผลที่คาดหวัง</th><th>ผลจริง</th><th>สถานะ</th></tr>
+    <tr><td>IT-01</td><td>รับบัตรคิว 3 ครั้ง แล้วเรียกคิว 1 ครั้ง</td><td>แสดง "เชิญหมายเลข 1" และคิวเหลือ 2, 3</td><td>ตามคาด</td><td class="yes">ผ่าน</td></tr>
+    <tr><td>IT-02</td><td>เรียกคิวขณะคิวว่าง</td><td>แสดง "ไม่มีคิว" โปรแกรมไม่ error</td><td>เกิด error</td><td class="no">ไม่ผ่าน</td></tr>
+    <tr><td>IT-03</td><td>เรียกคิวผิด แล้วกดย้อนกลับ (Stack)</td><td>ลูกค้ากลับไปอยู่หัวคิว</td><td>ตามคาด</td><td class="yes">ผ่าน</td></tr>
+  </table></div>
+<pre class="code" data-lang="python"><code># test_integration.py — ทดสอบการทำงานร่วมกันของ Queue + Stack + services
+from data_structures import Queue
+from services import call_next, undo_call     # โมดูลของเพื่อนในทีม
+
+def test_call_and_undo():
+    q, history = Queue(), []
+    for no in [1, 2, 3]:
+        q.enqueue(no)
+    assert call_next(q, history) == 1          # เรียกคิวแรก
+    undo_call(q, history)                      # ย้อนกลับ
+    assert q.items() == [1, 2, 3]              # ลูกค้า 1 กลับมาหัวคิว
+
+def test_empty_queue():
+    assert call_next(Queue(), []) is None      # คิวว่างต้องไม่ error
+
+test_call_and_undo()
+test_empty_queue()
+print("Integration test ผ่านทั้งหมด ✅")</code></pre>
+
+  <h3 id="s2-2-2">2.2.2 การจัดการแก้ปัญหาความขัดแย้งของโค้ด (Merge Conflicts)</h3>
+  <p>เมื่อทำงานเป็นทีม แต่ละคนควรทำงานบน <b>branch</b> ของตัวเอง แล้วค่อยรวม (merge) เข้ากับ branch หลัก <b>Merge Conflict</b> เกิดขึ้นเมื่อ <b>สมาชิก 2 คนแก้ไขบรรทัดเดียวกันในไฟล์เดียวกัน</b> Git จึงไม่รู้ว่าควรเลือกของใคร</p>
+<pre class="code" data-lang="bash"><code>git checkout -b feature-queue     # สร้าง branch ใหม่สำหรับงานของเรา
+# ... แก้ไขโค้ด ...
+git add .
+git commit -m "เพิ่มฟังก์ชันเรียกคิว"
+git checkout main
+git pull                          # ดึงงานล่าสุดของเพื่อน
+git merge feature-queue           # รวมงาน → อาจเกิด CONFLICT</code></pre>
+  <p>เมื่อเกิด Conflict Git จะใส่เครื่องหมายในไฟล์ให้เราเลือก</p>
+<pre class="code" data-lang="text"><code>def call_next(queue):
+&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+    print("เชิญหมายเลข", queue.dequeue())
+=======
+    print("ขอเชิญคิวที่", queue.dequeue(), "ที่ช่องบริการ")
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; feature-queue</code></pre>
+  <ol>
+    <li>เปิดไฟล์ที่ขัดแย้ง ส่วนระหว่าง <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</code> กับ <code>=======</code> คือโค้ดใน branch ปัจจุบัน ส่วนถัดมาจนถึง <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code> คือโค้ดจาก branch ที่นำมารวม</li>
+    <li><b>คุยกับเพื่อนในทีม</b> แล้วเลือกเก็บโค้ดที่ถูกต้อง (หรือรวมทั้งสองแบบ) และ <b>ลบเครื่องหมาย</b> <code>&lt;&lt;&lt;</code> <code>===</code> <code>&gt;&gt;&gt;</code> ออกทั้งหมด (VS Code มีปุ่ม Accept Current / Incoming / Both ให้กด)</li>
+    <li>ทดสอบว่าโปรแกรมยังทำงานได้ แล้วสั่ง <code>git add .</code> และ <code>git commit</code> เพื่อบันทึกการแก้ Conflict</li>
+  </ol>
+  <div class="callout tip"><div class="ct">🛡️ ป้องกัน Conflict</div><p>แบ่งงานให้แต่ละคนดูแลคนละไฟล์/โมดูล, <code>git pull</code> ก่อนเริ่มงานทุกครั้ง, commit และ push บ่อย ๆ ทีละงานเล็ก ๆ</p></div>
+
+  <!-- ===================================================== -->
+  <h2 id="s3">3. การนำเสนอและส่งมอบงาน</h2>
+  <h3 id="s3-1">3.1 กระบวนการนำเสนอผลงาน</h3>
+  <h3 id="s3-1-1">3.1.1 เทคนิคการนำเสนอซอฟต์แวร์และการตอบข้อซักถาม</h3>
+  <div class="table-wrap"><table>
+    <tr><th>ช่วง</th><th>เวลา</th><th>สิ่งที่นำเสนอ</th></tr>
+    <tr><td>1. ปัญหา</td><td>1 นาที</td><td>ปัญหาที่พบคืออะไร ใครได้รับผลกระทบ (เล่าเป็นเรื่องราว)</td></tr>
+    <tr><td>2. แนวทางแก้</td><td>2 นาที</td><td>แนวคิดของระบบ และเหตุผลที่เลือกโครงสร้างข้อมูล/อัลกอริทึมนั้น</td></tr>
+    <tr><td>3. สาธิต (Demo)</td><td>4 นาที</td><td>สาธิตการใช้งานจริงตามสถานการณ์ เตรียมข้อมูลตัวอย่างไว้ล่วงหน้า</td></tr>
+    <tr><td>4. ผลการทดสอบ</td><td>2 นาที</td><td>ผล Integration Test และประสิทธิภาพ</td></tr>
+    <tr><td>5. สรุปและถาม-ตอบ</td><td>3 นาที</td><td>สิ่งที่ได้เรียนรู้ แนวทางพัฒนาต่อ ตอบคำถาม</td></tr>
+  </table></div>
+  <div class="callout tip"><div class="ct">🎤 เทคนิคการตอบข้อซักถาม</div>
+    <ul style="margin:0">
+      <li>ฟังคำถามให้จบ ทวนคำถามสั้น ๆ ก่อนตอบ เพื่อให้แน่ใจว่าเข้าใจตรงกัน</li>
+      <li>ตอบตรงประเด็น ยกตัวอย่างหรือเปิดโปรแกรมสาธิตประกอบ</li>
+      <li>ถ้าไม่ทราบคำตอบ ให้ยอมรับอย่างสุภาพ และบอกว่าจะไปศึกษาเพิ่มเติม</li>
+      <li>แบ่งให้สมาชิกที่รับผิดชอบส่วนนั้นเป็นคนตอบ และ <b>ซ้อมสาธิตก่อนวันจริง</b> เตรียมแผนสำรองเผื่อโปรแกรมมีปัญหา (เช่น วิดีโอสาธิต)</li>
+    </ul>
+  </div>
+
+  <h3 id="s3-1-2">3.1.2 การจัดทำคู่มือผู้ใช้และคู่มือผู้พัฒนาอย่างเป็นระบบ</h3>
+  <div class="two-col">
+    <div class="card"><h4 style="margin-top:0">📗 คู่มือผู้ใช้ (User Manual)</h4><p class="meta">สำหรับผู้ใช้ทั่วไป ใช้ภาษาง่าย มีภาพหน้าจอประกอบ</p><ol><li>แนะนำโปรแกรม</li><li>ความต้องการของระบบ (สเปกเครื่อง)</li><li>วิธีติดตั้งและเปิดโปรแกรม</li><li>วิธีใช้งานแต่ละเมนู (ภาพหน้าจอ + ขั้นตอน)</li><li>ปัญหาที่พบบ่อยและวิธีแก้ (FAQ)</li><li>ช่องทางติดต่อผู้พัฒนา</li></ol></div>
+    <div class="card"><h4 style="margin-top:0">📘 คู่มือผู้พัฒนา (Developer Manual)</h4><p class="meta">สำหรับโปรแกรมเมอร์ที่จะดูแล/พัฒนาต่อ</p><ol><li>ภาพรวมสถาปัตยกรรม และแผนผังโมดูล</li><li>โครงสร้างข้อมูลและอัลกอริทึมที่ใช้ พร้อมเหตุผล</li><li>ผังงาน / Pseudocode ของส่วนสำคัญ</li><li>คำอธิบายฟังก์ชัน (ชื่อ, พารามิเตอร์, ค่าที่คืน)</li><li>วิธีรันชุดทดสอบ และผลการทดสอบ</li><li>ลิงก์ Repository และวิธีการมีส่วนร่วม</li></ol></div>
+  </div>
+
+  <!-- ===================================================== -->
+  <h2 id="lab">โครงงาน: โปรแกรมประยุกต์แก้ปัญหาจริง (งานกลุ่ม)</h2>
+  <div class="lab">
+    <h4>🧩 โจทย์</h4>
+    <p>ให้แต่ละกลุ่ม (3–5 คน) สำรวจปัญหาจริงในวิทยาลัย ชุมชน หรือธุรกิจใกล้ตัว แล้วพัฒนาโปรแกรมแก้ปัญหา โดยต้องใช้ <b>โครงสร้างข้อมูลอย่างน้อย 3 ชนิด</b> และ <b>อัลกอริทึมการจัดเรียงหรือค้นหาอย่างน้อย 1 แบบ</b> พร้อมส่วนติดต่อผู้ใช้ (Console เมนู, Tkinter หรือเว็บ)</p>
+    <h4>💡 ตัวอย่างหัวข้อ</h4>
+    <div class="table-wrap"><table>
+      <tr><th>หัวข้อ</th><th>โครงสร้างข้อมูลที่ใช้</th></tr>
+      <tr><td>ระบบคิวและสั่งอาหารโรงอาหาร</td><td>Queue (คิว), Stack (ยกเลิก), Hash (เมนู), Sorting (ยอดขาย)</td></tr>
+      <tr><td>ระบบนำทางภายในวิทยาลัย</td><td>Graph + BFS (เส้นทาง), Hash (ชื่อสถานที่), Queue</td></tr>
+      <tr><td>ระบบยืม-คืนอุปกรณ์แผนก IT</td><td>BST (รหัสอุปกรณ์), Queue (คิวจอง), Stack (ประวัติ), Search</td></tr>
+      <tr><td>ระบบจัดการสต็อกร้านค้าชุมชน</td><td>Linked List / Hash (สินค้า), Sorting (สินค้าใกล้หมด), Tree (หมวดหมู่)</td></tr>
+    </table></div>
+    <h4>📅 แผนการดำเนินงาน (4 สัปดาห์)</h4>
+    <div class="table-wrap"><table>
+      <tr><th>สัปดาห์</th><th>กิจกรรม</th><th>ผลงานที่ต้องส่ง</th></tr>
+      <tr><td>1</td><td>สำรวจปัญหา วิเคราะห์ความต้องการ แบ่งหน้าที่</td><td>เอกสาร Requirement + User Story + ตารางแบ่งงาน</td></tr>
+      <tr><td>2</td><td>ออกแบบผังงานและ Pseudocode, สร้าง Repository, เริ่มพัฒนาโมดูล</td><td>Flowchart, Pseudocode, GitHub (branch ของแต่ละคน)</td></tr>
+      <tr><td>3</td><td>พัฒนาต่อ รวมโมดูล ทำ Integration Testing แก้ Conflict</td><td>โปรแกรมที่ทำงานได้ + ตาราง Test Case</td></tr>
+      <tr><td>4</td><td>จัดทำคู่มือ ซ้อม และนำเสนอ</td><td>คู่มือผู้ใช้ คู่มือผู้พัฒนา สไลด์ และการนำเสนอ</td></tr>
+    </table></div>
+    <h4>📊 เกณฑ์การประเมิน (40 คะแนน)</h4>
+    <div class="table-wrap rubric"><table>
+      <tr><th>รายการ</th><th class="c">ดีมาก (8)</th><th class="c">ดี (6)</th><th class="c">พอใช้ (4)</th><th class="c">ปรับปรุง (2)</th></tr>
+      <tr><td>การวิเคราะห์และออกแบบ</td><td>Requirement ชัดเจน ผังงาน/Pseudocode ถูกต้องครบ</td><td>ครบแต่มีจุดผิดเล็กน้อย</td><td>ไม่ครบบางส่วน</td><td>ไม่มีการออกแบบ</td></tr>
+      <tr><td>การใช้โครงสร้างข้อมูลและอัลกอริทึม</td><td>≥ 3 ชนิด เหมาะสม อธิบายเหตุผลได้</td><td>≥ 3 ชนิด บางส่วนไม่เหมาะ</td><td>2 ชนิด</td><td>1 ชนิด</td></tr>
+      <tr><td>การทำงานของโปรแกรมและ UI</td><td>ทำงานครบ ไม่มีข้อผิดพลาด ใช้งานง่าย</td><td>มีข้อผิดพลาดเล็กน้อย</td><td>ทำงานได้บางส่วน</td><td>ทำงานไม่ได้</td></tr>
+      <tr><td>การทำงานเป็นทีมและ Git</td><td>ทุกคน commit สม่ำเสมอ ใช้ branch แก้ conflict ได้</td><td>บางคน commit น้อย</td><td>commit โดยคนเดียว</td><td>ไม่ใช้ Git</td></tr>
+      <tr><td>การทดสอบ คู่มือ และนำเสนอ</td><td>Test ครบ คู่มือครบ นำเสนอน่าสนใจ ตอบคำถามได้</td><td>ขาดเล็กน้อย</td><td>ขาดหลายส่วน</td><td>ไม่สมบูรณ์</td></tr>
+    </table></div>
+  </div>
+
+  <!-- ===================================================== -->
+  <h2 id="quiz">แบบทดสอบท้ายหน่วยที่ 4</h2>
+  <div class="quiz">
+    <div class="q" data-a="2"><p>"ระบบต้องค้นหาสินค้าได้ภายใน 1 วินาที" เป็นความต้องการประเภทใด</p><ol class="opts"><li>Functional Requirement</li><li>Non-Functional Requirement</li><li>User Manual</li><li>Test Case</li></ol>
+      <div class="explain">เป็นข้อกำหนดด้านคุณภาพ (ความเร็ว) จึงเป็น Non-Functional</div></div>
+    <div class="q" data-a="3"><p>สัญลักษณ์รูปสี่เหลี่ยมขนมเปียกปูนในผังงานหมายถึงอะไร</p><ol class="opts"><li>เริ่มต้น/สิ้นสุด</li><li>รับข้อมูล</li><li>การตัดสินใจ</li><li>การประมวลผล</li></ol>
+      <div class="explain">Decision ใช้ตรวจเงื่อนไข มีทางออก 2 ทาง จริง/เท็จ</div></div>
+    <div class="q" data-a="1"><p>ข้อใดคือข้อดีหลักของ Pseudocode</p><ol class="opts"><li>สื่อสารขั้นตอนวิธีได้โดยไม่ยึดไวยากรณ์ภาษาใดภาษาหนึ่ง</li><li>คอมพิวเตอร์รันได้ทันที</li><li>ทำให้โปรแกรมเร็วขึ้น</li><li>ใช้แทนการทดสอบระบบ</li></ol>
+      <div class="explain">Pseudocode เป็นภาษากลางให้ทีมเข้าใจตรงกัน แล้วแปลงเป็นโค้ดภาษาใดก็ได้</div></div>
+    <div class="q" data-a="4"><p>การแยกโค้ดโครงสร้างข้อมูลออกจากโค้ดหน้าจอ UI มีประโยชน์อย่างไร</p><ol class="opts"><li>ทำให้ไฟล์มีขนาดใหญ่ขึ้น</li><li>ไม่ต้องทดสอบโปรแกรม</li><li>ไม่ต้องใช้ Git</li><li>เปลี่ยน UI ได้โดยไม่ต้องแก้โค้ดส่วนข้อมูล และแบ่งงานกันทำได้</li></ol>
+      <div class="explain">Modular Programming ทำให้แต่ละส่วนเป็นอิสระต่อกัน</div></div>
+    <div class="q" data-a="2"><p>ระบบ Undo/Redo ควรใช้โครงสร้างข้อมูลใด</p><ol class="opts"><li>Queue 2 ตัว</li><li>Stack 2 ตัว</li><li>Graph</li><li>Hash Table</li></ol>
+      <div class="explain">การกระทำล่าสุดต้องถูกย้อนก่อน (LIFO) จึงใช้ Stack สำหรับ Undo และ Redo</div></div>
+    <div class="q" data-a="3"><p>การทดสอบว่าโมดูลของสมาชิกแต่ละคนทำงานร่วมกันได้ถูกต้องเรียกว่าอะไร</p><ol class="opts"><li>Unit Testing</li><li>Debugging</li><li>Integration Testing</li><li>Requirement Analysis</li></ol>
+      <div class="explain">Integration Testing ทดสอบเมื่อนำโมดูลมารวมกัน</div></div>
+    <div class="q" data-a="1"><p>Merge Conflict เกิดขึ้นเมื่อใด</p><ol class="opts"><li>สมาชิก 2 คนแก้ไขบรรทัดเดียวกันในไฟล์เดียวกัน แล้วนำมารวมกัน</li><li>commit บ่อยเกินไป</li><li>ใช้ branch ชื่อเดียวกับ main</li><li>ไฟล์มีขนาดใหญ่</li></ol>
+      <div class="explain">Git ไม่รู้ว่าควรเลือกการแก้ไขของใคร จึงให้ผู้พัฒนาตัดสินใจเอง</div></div>
+    <div class="q" data-a="4"><p>หลังแก้ไขไฟล์ที่เกิด Merge Conflict เรียบร้อยแล้ว ขั้นตอนถัดไปคืออะไร</p><ol class="opts"><li>ลบ Repository แล้วสร้างใหม่</li><li>ปล่อยเครื่องหมาย &lt;&lt;&lt; ไว้ในไฟล์</li><li>ใช้ git init อีกครั้ง</li><li>ทดสอบโปรแกรม แล้ว git add และ git commit</li></ol>
+      <div class="explain">ต้องลบเครื่องหมาย ทดสอบ แล้ว add และ commit เพื่อบันทึกผลการรวม</div></div>
+    <div class="q" data-a="2"><p>ข้อใดควรอยู่ในคู่มือผู้พัฒนา (Developer Manual) มากกว่าคู่มือผู้ใช้</p><ol class="opts"><li>วิธีกดปุ่มรับบัตรคิว</li><li>คำอธิบายฟังก์ชันและโครงสร้างข้อมูลที่ใช้</li><li>ภาพหน้าจอเมนูหลัก</li><li>คำถามที่พบบ่อยของลูกค้า</li></ol>
+      <div class="explain">คู่มือผู้พัฒนาอธิบายโครงสร้างภายในสำหรับผู้ที่จะดูแลโค้ดต่อ</div></div>
+    <div class="q" data-a="3"><p>เมื่อถูกถามคำถามที่ไม่ทราบคำตอบระหว่างนำเสนอ ควรทำอย่างไร</p><ol class="opts"><li>เดาคำตอบให้ฟังดูน่าเชื่อถือ</li><li>เปลี่ยนเรื่องทันที</li><li>ยอมรับอย่างสุภาพ และบอกว่าจะไปศึกษาเพิ่มเติม</li><li>ให้ผู้ถามตอบเอง</li></ol>
+      <div class="explain">ความซื่อสัตย์และความรับผิดชอบเป็นคุณลักษณะของนักพัฒนามืออาชีพ</div></div>
+  </div>
+
+  <nav class="pager">
+    <a href="unit-3.html"><small>← ก่อนหน้า</small>หน่วยที่ 3 อัลกอริทึมการจัดเรียงและค้นหา</a>
+    <a class="next" href="index.html"><small>กลับ →</small>หน้ารายวิชา</a>
+  </nav>
+</main>
+</div>
+<script src="../../assets/js/engine.js"></script>
+<script src="../../assets/js/viz-app.js"></script>
+<script src="../../assets/js/site.js"></script>
+</body>
+</html>

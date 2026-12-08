@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>หน่วยที่ 2 โมดูลฟังก์ชัน</title>
+<meta name="description" content="หน่วยที่ 2 พัฒนาโมดูลฟังก์ชันและประมวลผลข้อมูลเว็บแอปพลิเคชันด้วย PHP">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="btn-menu" aria-label="เปิดสารบัญ">☰</button>
+  <a class="brand" href="../../index.html"><span class="brand-logo">IT</span><span>IT Tech Class</span></a>
+  <nav class="crumbs">› <a href="index.html">21901-2003</a> › <span>หน่วยที่ 2</span></nav>
+  <div class="top-actions">
+    <button class="icon-btn hide-sm" id="btn-present" title="โหมดนำเสนอ (ซ่อนสารบัญ)">🖥️ นำเสนอ</button>
+    <button class="icon-btn" id="btn-font" title="ปรับขนาดตัวอักษร">A±</button>
+    <button class="icon-btn" id="btn-theme" title="สลับธีมมืด/สว่าง">🌙</button>
+  </div>
+</header>
+
+<div class="layout">
+<aside class="toc">
+  <h4>หน่วยที่ 2</h4>
+  <nav id="toc-list"></nav>
+  <div class="unit-nav">
+    <h4>หน่วยอื่น</h4>
+    <a href="unit-0.html">0 ทบทวน HTML/CSS</a><a href="unit-1.html">1 โครงสร้างและส่วนติดต่อผู้ใช้</a><a href="unit-3.html">3 ฟอร์มและการตรวจสอบ</a>
+    <a href="unit-4.html">4 ฐานข้อมูล</a><a href="unit-5.html">5 Cookies / Session / JWT</a><a href="unit-6.html">6 ทดสอบและเปิดใช้งานจริง</a>
+  </div>
+</aside>
+
+<main class="content">
+  <section class="hero" style="background:linear-gradient(135deg,#0f766e 0%,#2a62d6 100%)">
+    <div class="kicker">หน่วยที่ 2 · 21901-2003</div>
+    <h1>พัฒนาโมดูลฟังก์ชันและประมวลผลข้อมูลเว็บแอปพลิเคชัน</h1>
+    <p>ผลลัพธ์การเรียนรู้: เขียนชุดคำสั่งฟังก์ชันการทำงานเพื่อประมวลผลตรรกะทางธุรกิจในระบบเว็บแอปพลิเคชัน</p>
+    <div class="chips"><span class="chip">วิเคราะห์ฟังก์ชัน</span><span class="chip">if / loop</span><span class="chip">อาร์เรย์</span><span class="chip">ขอบเขตตัวแปร</span><span class="chip">by value / by reference</span><span class="chip">require</span><span class="chip">Debug</span></div>
+    <a class="dl-btn" href="docs/21901-2003-unit-2.pdf" download="เอกสารประกอบการเรียน-เว็บ-หน่วยที่2.pdf">📄 ดาวน์โหลดเอกสารประกอบการเรียน (PDF)</a>
+  </section>
+
+  <div class="unit-box">
+    <div class="card"><h4>🎯 หัวข้อหลักของหน่วย</h4><ol>
+      <li>วิเคราะห์ความต้องการและกำหนดจำนวนฟังก์ชันที่จำเป็นในระบบ</li>
+      <li>เขียนรหัสสร้างฟังก์ชันประมวลผลข้อมูล</li>
+      <li>ทดสอบและแก้ไขข้อผิดพลาดการทำงานของฟังก์ชัน</li></ol></div>
+    <div class="card"><h4>🧩 ชิ้นงานประจำหน่วย</h4>
+      <p style="margin:0">ไฟล์ <code>includes/functions.php</code> ของระบบลงทะเบียนกิจกรรม อย่างน้อย 6 ฟังก์ชัน พร้อมคำอธิบายและหน้าทดสอบ</p>
+      <p class="meta" style="margin-top:8px">ดูรายละเอียดในหัวข้อ <a href="#lab">ใบงาน</a></p></div>
+  </div>
+
+  <!-- ===================================================== -->
+  <h2 id="s1">1. การวิเคราะห์ความต้องการและกำหนดจำนวนฟังก์ชันในระบบ</h2>
+  <h3 id="s1-1">1.1 หลักการวิเคราะห์กระบวนการทำงานเพื่อสกัดฟังก์ชัน</h3>
+  <h3 id="s1-1-1">1.1.1 แนวทางการแยกโมดูลและการสร้างฟังก์ชันในโปรแกรมภาษาคอมพิวเตอร์</h3>
+  <p><b>ฟังก์ชัน (Function)</b> คือ ชุดคำสั่งที่ทำงานหนึ่งอย่าง ตั้งชื่อไว้ และเรียกใช้ซ้ำได้ ส่วน <b>โมดูล (Module)</b> คือไฟล์ที่รวบรวมฟังก์ชันที่เกี่ยวข้องกันไว้ด้วยกัน วิธีสกัดฟังก์ชันคือ <b>เขียนขั้นตอนการทำงานของระบบออกมาก่อน</b> แล้วดูว่าแต่ละขั้นตอนคือฟังก์ชันหนึ่งตัว</p>
+  <div data-viz="steps" data-title="ตัวอย่าง: สกัดฟังก์ชันจากกระบวนการ &quot;ลงทะเบียนกิจกรรม&quot;">
+    <div class="step" data-title="เขียนขั้นตอนการทำงาน"><ol><li>รับข้อมูลชื่อ อีเมล รหัสนักศึกษา จากฟอร์ม</li><li>ตรวจสอบว่ากรอกครบและรูปแบบถูกต้อง</li><li>ตรวจว่ากิจกรรมยังมีที่นั่งว่าง</li><li>ตรวจว่านักเรียนคนนี้ยังไม่เคยลงทะเบียนกิจกรรมนี้</li><li>บันทึกข้อมูลลงฐานข้อมูล</li><li>แสดงผลสำเร็จพร้อมวันที่จัดกิจกรรมแบบภาษาไทย</li></ol></div>
+    <div class="step" data-title="แปลงแต่ละขั้นเป็นชื่อฟังก์ชัน (ขึ้นต้นด้วยคำกริยา)"><div class="table-wrap"><table><tr><th>ขั้นตอน</th><th>ฟังก์ชัน</th></tr>
+      <tr><td>2. ตรวจสอบข้อมูล</td><td><code>validateRegistration($data)</code></td></tr>
+      <tr><td>3. ตรวจที่นั่งว่าง</td><td><code>hasSeat($activity)</code></td></tr>
+      <tr><td>4. ตรวจการลงทะเบียนซ้ำ</td><td><code>isRegistered($studentId, $activityId)</code></td></tr>
+      <tr><td>5. บันทึกข้อมูล</td><td><code>saveRegistration($data)</code></td></tr>
+      <tr><td>6. แสดงวันที่ไทย</td><td><code>thaiDate($date)</code></td></tr></table></div></div>
+    <div class="step" data-title="จัดกลุ่มฟังก์ชันเป็นโมดูล (ไฟล์)"><ul><li><code>includes/validate.php</code> — ฟังก์ชันตรวจสอบข้อมูล</li><li><code>includes/activity.php</code> — ฟังก์ชันเกี่ยวกับกิจกรรมและการลงทะเบียน</li><li><code>includes/helpers.php</code> — ฟังก์ชันช่วยทั่วไป เช่น thaiDate, e() สำหรับแสดงผลปลอดภัย</li></ul><p>หน้าเว็บ (register.php) จะสั้นและอ่านง่าย เพราะแค่ <b>เรียกฟังก์ชันตามลำดับ</b></p></div>
+  </div>
+  <div class="callout key"><div class="ct">📏 หลักการออกแบบฟังก์ชันที่ดี</div><ul style="margin:0"><li><b>ทำงานเดียว (Single Responsibility)</b> — ฟังก์ชันหนึ่งทำหน้าที่เดียว ชื่อบอกหน้าที่ชัดเจน</li><li><b>ไม่ซ้ำ (DRY: Don't Repeat Yourself)</b> — โค้ดที่เขียนซ้ำตั้งแต่ 2 ที่ขึ้นไป ควรแยกเป็นฟังก์ชัน</li><li><b>สั้น</b> — ถ้ายาวเกินหนึ่งหน้าจอ ควรแบ่งเป็นฟังก์ชันย่อย</li></ul></div>
+
+  <h3 id="s1-1-2">1.1.2 วิธีการวิเคราะห์ขอบเขตการทำงานของแต่ละฟังก์ชันในระบบ</h3>
+  <p>ก่อนเขียนโค้ด ให้เขียน <b>ข้อกำหนดของฟังก์ชัน (Function Specification)</b> ระบุว่ารับอะไร ส่งคืนอะไร และกรณีพิเศษเป็นอย่างไร ทำให้ทั้งทีมเข้าใจตรงกัน และนำไปใช้ <b>นับจำนวนฟังก์ชันทั้งหมดในระบบ</b> เพื่อวางแผนการทดสอบในหน่วยที่ 6</p>
+  <div class="table-wrap"><table>
+    <tr><th>ชื่อฟังก์ชัน</th><th>หน้าที่</th><th>ข้อมูลเข้า (Input)</th><th>ผลลัพธ์ (Output)</th><th>กรณีพิเศษ</th></tr>
+    <tr><td><code>hasSeat</code></td><td>ตรวจว่ากิจกรรมยังรับได้</td><td>จำนวนที่รับ (int), จำนวนที่ลงแล้ว (int)</td><td>true / false</td><td>จำนวนติดลบ → false</td></tr>
+    <tr><td><code>calcFee</code></td><td>คำนวณค่าลงทะเบียน</td><td>ค่าปกติ (float), เป็นสมาชิกชมรม (bool)</td><td>ค่าลงทะเบียน (float)</td><td>สมาชิกลด 50%</td></tr>
+    <tr><td><code>thaiDate</code></td><td>แปลงวันที่เป็นแบบไทย</td><td>"2026-01-10" (string)</td><td>"10 ม.ค. 2569" (string)</td><td>รูปแบบผิด → ""</td></tr>
+    <tr><td><code>validateEmail</code></td><td>ตรวจรูปแบบอีเมล</td><td>อีเมล (string)</td><td>true / false</td><td>ค่าว่าง → false</td></tr>
+  </table></div>
+
+  <h3 id="s1-2">1.2 การกำหนดขอบเขตและโครงสร้างอินพุตเอาต์พุตของฟังก์ชัน</h3>
+  <h3 id="s1-2-1">1.2.1 การประเมินการนำฟังก์ชันกลับมาใช้ซ้ำเพื่อเพิ่มประสิทธิภาพระบบ</h3>
+  <p>ฟังก์ชันที่ดีควร <b>ใช้ซ้ำได้หลายที่</b> — ถ้าวันหนึ่งต้องเปลี่ยนรูปแบบการแสดงวันที่ ก็แก้ที่ฟังก์ชัน <code>thaiDate()</code> ที่เดียว ทุกหน้าเปลี่ยนตามทันที</p>
+  <div class="table-wrap"><table>
+    <tr><th>ฟังก์ชัน</th><th>หน้าที่เรียกใช้</th><th>ประโยชน์</th></tr>
+    <tr><td><code>thaiDate()</code></td><td>หน้าแรก, รายละเอียดกิจกรรม, ใบยืนยัน, รายงาน</td><td>รูปแบบวันที่เหมือนกันทั้งระบบ</td></tr>
+    <tr><td><code>e()</code> (แสดงผลปลอดภัย)</td><td>ทุกหน้าที่แสดงข้อมูลจากผู้ใช้</td><td>ป้องกัน XSS จุดเดียวครอบคลุมทั้งระบบ</td></tr>
+    <tr><td><code>redirect()</code></td><td>หลังบันทึก, หลังล็อกอิน, หลังลบ</td><td>เขียนสั้นลง ไม่ลืม exit</td></tr>
+  </table></div>
+  <div class="callout think"><div class="ct">🤔 ลองคิด</div><p>ในระบบลงทะเบียนกิจกรรม ยังมีงานอะไรอีกบ้างที่เกิดซ้ำหลายหน้า และควรเขียนเป็นฟังก์ชัน?</p></div>
+
+  <h3 id="s1-2-2">1.2.2 การกำหนดชนิดข้อมูลของอาร์กิวเมนต์และค่าที่ส่งคืนกลับ</h3>
+  <p>PHP 7 ขึ้นไปสามารถ <b>ระบุชนิดข้อมูล (Type Declaration)</b> ของพารามิเตอร์และค่าที่ส่งคืนได้ ช่วยจับข้อผิดพลาดได้เร็วขึ้น และทำให้อ่านโค้ดเข้าใจง่าย</p>
+  <textarea class="code-src" data-lang="php">
+<?php
+declare(strict_types=1);   // ให้ PHP ตรวจชนิดข้อมูลอย่างเคร่งครัด
+
+function hasSeat(int $capacity, int $registered): bool {
+    return $registered < $capacity;
+}
+
+function calcFee(float $price, bool $isMember = false): float {
+    return $isMember ? $price * 0.5 : $price;
+}
+
+function findActivityName(array $activities, int $id): ?string {   // ?string = string หรือ null
+    return $activities[$id] ?? null;
+}
+
+var_dump(hasSeat(30, 28));        // bool(true)
+echo calcFee(200, true);          // 100
+// hasSeat("30", 28);             // TypeError เพราะส่ง string แทน int
+</textarea>
+  <div class="table-wrap"><table>
+    <tr><th>ชนิด</th><th>ความหมาย</th><th>ชนิด</th><th>ความหมาย</th></tr>
+    <tr><td><code>int</code></td><td>จำนวนเต็ม</td><td><code>array</code></td><td>อาร์เรย์</td></tr>
+    <tr><td><code>float</code></td><td>ทศนิยม</td><td><code>?string</code></td><td>string หรือ null</td></tr>
+    <tr><td><code>string</code></td><td>ข้อความ</td><td><code>void</code></td><td>ไม่ส่งค่ากลับ</td></tr>
+    <tr><td><code>bool</code></td><td>true / false</td><td><code>mixed</code></td><td>ชนิดใดก็ได้</td></tr>
+  </table></div>
+
+  <!-- ===================================================== -->
+  <h2 id="s2">2. การเขียนรหัสสร้างฟังก์ชันประมวลผลข้อมูล</h2>
+  <h3 id="s2-1">2.1 โครงสร้างไวยากรณ์และการประกาศฟังก์ชัน</h3>
+  <h3 id="s2-1-1">2.1.1 รูปแบบคำสั่งการสร้างฟังก์ชันและการกำหนดขอบเขตตัวแปร</h3>
+  <textarea class="code-src" data-lang="php">
+<?php
+function ชื่อฟังก์ชัน($พารามิเตอร์1, $พารามิเตอร์2 = ค่าเริ่มต้น) {
+    // คำสั่งต่าง ๆ
+    return ผลลัพธ์;
+}
+</textarea>
+  <p><b>ขอบเขตตัวแปร (Variable Scope)</b> — ตัวแปรที่สร้างในฟังก์ชันเป็น <b>ตัวแปรเฉพาะที่ (local)</b> ใช้ได้เฉพาะในฟังก์ชันนั้น และหายไปเมื่อฟังก์ชันจบ สังเกตกล่องตัวแปรในแอนิเมชัน</p>
+  <div data-viz="phptrace" data-ex="func"></div>
+  <textarea class="code-src" data-lang="php">
+<?php
+$siteName = "IT Activity";          // ตัวแปร global (อยู่นอกฟังก์ชัน)
+
+function showTitle() {
+    // echo $siteName;              // ❌ Warning: Undefined variable — มองไม่เห็นตัวแปรข้างนอก
+    global $siteName;               // ✅ ประกาศว่าจะใช้ตัวแปร global (ควรใช้ให้น้อยที่สุด)
+    echo "<h1>$siteName</h1>";
+}
+
+function showTitle2(string $name) {  // ✅ วิธีที่ดีกว่า: ส่งเป็นพารามิเตอร์
+    echo "<h1>$name</h1>";
+}
+
+function countVisit(): int {
+    static $count = 0;              // static: จำค่าไว้ระหว่างการเรียกแต่ละครั้ง
+    $count++;
+    return $count;
+}
+countVisit(); countVisit();
+echo countVisit();                  // 3
+</textarea>
+
+  <h3 id="s2-1-2">2.1.2 การประยุกต์ใช้คำสั่งควบคุมเงื่อนไขและการวนซ้ำภายในฟังก์ชัน</h3>
+  <div data-viz="phptrace" data-ex="ifelse"></div>
+  <div data-viz="phptrace" data-ex="array"></div>
+  <textarea class="code-src" data-lang="php">
+<?php
+// ใช้ if และ match ในฟังก์ชัน
+function activityStatus(int $capacity, int $registered): string {
+    if ($registered >= $capacity) {
+        return "เต็ม";
+    } elseif ($capacity - $registered <= 5) {
+        return "ใกล้เต็ม";
+    }
+    return "เปิดรับ";
+}
+
+function levelName(string $code): string {
+    return match ($code) {           // match คล้าย switch แต่สั้นและปลอดภัยกว่า (PHP 8)
+        "p1" => "ปวช.1",
+        "p2" => "ปวช.2",
+        "p3" => "ปวช.3",
+        default => "ไม่ทราบระดับชั้น",
+    };
+}
+
+// ใช้ foreach ในฟังก์ชัน: นับผู้ลงทะเบียนแยกตามแผนก
+function countByDept(array $students): array {
+    $result = [];
+    foreach ($students as $s) {
+        $dept = $s["dept"];
+        $result[$dept] = ($result[$dept] ?? 0) + 1;
+    }
+    return $result;
+}
+
+$list = [["name" => "ก้อง", "dept" => "IT"], ["name" => "แนน", "dept" => "บัญชี"], ["name" => "บอส", "dept" => "IT"]];
+print_r(countByDept($list));   // Array ( [IT] => 2 [บัญชี] => 1 )
+</textarea>
+
+  <h3 id="s2-2">2.2 การเรียกใช้งานและการส่งผ่านพารามิเตอร์ในฟังก์ชัน</h3>
+  <h3 id="s2-2-1">2.2.1 วิธีการส่งค่าพารามิเตอร์แบบอ้างอิงค่าและอ้างอิงตำแหน่ง</h3>
+  <ul>
+    <li><b>ส่งแบบค่า (Pass by Value)</b> — ค่าเริ่มต้นของ PHP ฟังก์ชันได้รับ <b>สำเนา</b> แก้ไขในฟังก์ชันไม่กระทบตัวแปรต้นฉบับ</li>
+    <li><b>ส่งแบบอ้างอิง (Pass by Reference)</b> — ใส่ <code>&amp;</code> หน้าพารามิเตอร์ ฟังก์ชันได้รับ <b>ตำแหน่งของตัวแปรต้นฉบับ</b> แก้ไขแล้วต้นฉบับเปลี่ยนด้วย</li>
+  </ul>
+  <div data-viz="phptrace" data-ex="byref"></div>
+  <textarea class="code-src" data-lang="php">
+<?php
+// ตัวอย่างใช้งานจริง: เพิ่มข้อความแจ้งเตือนลงในอาร์เรย์ $errors ที่ส่งมา
+function requireField(array $data, string $field, string $label, array &$errors): void {
+    if (trim($data[$field] ?? "") === "") {
+        $errors[] = "กรุณากรอก$label";
+    }
+}
+
+$errors = [];
+requireField($_POST, "name", "ชื่อ", $errors);
+requireField($_POST, "email", "อีเมล", $errors);
+echo count($errors) . " ข้อผิดพลาด";
+</textarea>
+  <div class="callout tip"><div class="ct">💡 ควรใช้แบบไหน</div><p>ใช้ <b>แบบค่า + return</b> เป็นหลัก เพราะคาดเดาผลได้ง่าย ใช้ <b>&amp;</b> เฉพาะเมื่อจำเป็นต้องแก้ไขข้อมูลต้นฉบับจริง ๆ เช่น สะสมรายการข้อผิดพลาด</p></div>
+
+  <h3 id="s2-2-2">2.2.2 การนำเข้าไฟล์โมดูลฟังก์ชันและการเรียกใช้ข้ามไฟล์โปรแกรม</h3>
+  <div class="two-col">
+    <textarea class="code-src" data-lang="php">
+<?php
+// includes/helpers.php — โมดูลฟังก์ชันช่วย
+function e(?string $text): string {
+    return htmlspecialchars($text ?? "", ENT_QUOTES, "UTF-8");
+}
+
+function thaiDate(string $date): string {
+    $m = ["", "ม.ค.", "ก.พ.", "มี.ค.", "เม.ย.", "พ.ค.", "มิ.ย.",
+          "ก.ค.", "ส.ค.", "ก.ย.", "ต.ค.", "พ.ย.", "ธ.ค."];
+    $t = strtotime($date);
+    if ($t === false) return "";
+    return date("j", $t) . " " . $m[(int) date("n", $t)] . " " . (date("Y", $t) + 543);
+}
+</textarea>
+    <textarea class="code-src" data-lang="php">
+<?php
+// activity.php — หน้าที่เรียกใช้ฟังก์ชัน
+require_once __DIR__ . "/includes/helpers.php";
+
+$name = "ค่าย <b>เว็บไซต์</b>";
+$date = "2026-01-10";
+
+echo "<h2>" . e($name) . "</h2>";
+echo "<p>วันที่ " . thaiDate($date) . "</p>";
+// ผลลัพธ์: วันที่ 10 ม.ค. 2569
+</textarea>
+  </div>
+  <div class="table-wrap"><table>
+    <tr><th>คำสั่ง</th><th>ถ้าไม่พบไฟล์</th><th>ถ้าเรียกซ้ำ</th><th>ใช้เมื่อ</th></tr>
+    <tr><td><code>include</code></td><td>แจ้งเตือน (Warning) แล้วทำงานต่อ</td><td>นำเข้าซ้ำ</td><td>ไฟล์ที่ไม่สำคัญ เช่น แบนเนอร์</td></tr>
+    <tr><td><code>require</code></td><td>หยุดทำงาน (Fatal Error)</td><td>นำเข้าซ้ำ</td><td>header, footer</td></tr>
+    <tr><td><code>require_once</code></td><td>หยุดทำงาน</td><td><b>นำเข้าครั้งเดียว</b></td><td>ไฟล์ฟังก์ชัน, การเชื่อมต่อฐานข้อมูล (แนะนำ)</td></tr>
+  </table></div>
+  <p class="meta"><code>__DIR__</code> คือโฟลเดอร์ของไฟล์ปัจจุบัน ช่วยให้ path ถูกต้องเสมอไม่ว่าจะเรียกจากหน้าไหน</p>
+
+  <!-- ===================================================== -->
+  <h2 id="s3">3. การทดสอบและแก้ไขข้อผิดพลาดการทำงานของฟังก์ชัน</h2>
+  <h3 id="s3-1">3.1 ประเภทของข้อผิดพลาดและเทคนิคการตรวจสอบ</h3>
+  <h3 id="s3-1-1">3.1.1 การจำแนกประเภทข้อผิดพลาดทางไวยากรณ์และตรรกะการทำงาน</h3>
+  <div class="table-wrap"><table>
+    <tr><th>ประเภท</th><th>ลักษณะ</th><th>ตัวอย่างข้อความ / อาการ</th></tr>
+    <tr><td><b>ไวยากรณ์ (Syntax Error)</b></td><td>เขียนผิดกฎภาษา โปรแกรมไม่ทำงานเลย</td><td><code>Parse error: syntax error, unexpected token "}"</code> — มักลืม <code>;</code> หรือวงเล็บไม่ครบ</td></tr>
+    <tr><td><b>ขณะทำงาน (Runtime Error)</b></td><td>รันได้แต่พังกลางทาง</td><td><code>Fatal error: Call to undefined function thaiDat()</code>, <code>TypeError</code>, หารด้วยศูนย์</td></tr>
+    <tr><td><b>คำเตือน (Warning / Notice)</b></td><td>ทำงานต่อได้แต่มีปัญหา</td><td><code>Warning: Undefined variable $total</code>, <code>Undefined array key "email"</code></td></tr>
+    <tr><td><b>ตรรกะ (Logic Error)</b></td><td>ไม่มีข้อความแจ้งเตือน แต่ <b>ผลลัพธ์ผิด</b> หายากที่สุด!</td><td>ใช้ <code>&gt;</code> แทน <code>&gt;=</code> ทำให้คนที่ได้ 80 คะแนนไม่ได้เกรด A</td></tr>
+  </table></div>
+  <textarea class="code-src" data-lang="php">
+<?php
+// เปิดการแสดงข้อผิดพลาดระหว่างพัฒนา (ปิดเมื่อขึ้นเซิร์ฟเวอร์จริง)
+ini_set("display_errors", "1");
+error_reporting(E_ALL);
+</textarea>
+
+  <h3 id="s3-1-2">3.1.2 เทคนิคการตรวจสอบค่าตัวแปรระหว่างการประมวลผลของฟังก์ชัน</h3>
+  <textarea class="code-src" data-lang="php">
+<?php
+$student = ["id" => 7, "name" => "สมชาย", "scores" => [78, 85]];
+
+echo "<pre>";
+print_r($student);     // แสดงโครงสร้างอาร์เรย์แบบอ่านง่าย
+var_dump($student);    // แสดงชนิดข้อมูลและความยาวด้วย (ละเอียดที่สุด)
+echo "</pre>";
+
+function calcAvg(array $scores): float {
+    error_log("calcAvg รับค่า: " . json_encode($scores));   // เขียนลงไฟล์ log ไม่แสดงหน้าเว็บ
+    $avg = array_sum($scores) / count($scores);
+    // var_dump($avg); die();   // หยุดดูค่า ณ จุดนี้ (ลบออกเมื่อแก้เสร็จ)
+    return $avg;
+}
+</textarea>
+  <div class="callout tip"><div class="ct">🐞 ขั้นตอนหาบั๊กอย่างเป็นระบบ</div><ol style="margin:0"><li>อ่านข้อความแจ้งเตือน — ดู <b>ชื่อไฟล์และหมายเลขบรรทัด</b></li><li>ทำให้เกิดปัญหาซ้ำได้ (รู้ว่ากรอกค่าอะไรแล้วผิด)</li><li>ใช้ <code>var_dump()</code> ดูค่าตัวแปรก่อนและหลังจุดที่สงสัย</li><li>แก้ทีละจุด แล้วทดสอบซ้ำ</li><li>ขั้นสูง: ใช้ <b>Xdebug</b> กับ VS Code ตั้ง Breakpoint และกด Step ทีละบรรทัดได้เหมือนวิชาโครงสร้างข้อมูล</li></ol></div>
+
+  <h3 id="s3-2">3.2 การปรับปรุงคุณภาพโค้ดและจัดทำคำอธิบายประกอบ</h3>
+  <h3 id="s3-2-1">3.2.1 รูปแบบการเขียนคำอธิบายอธิบายหน้าที่และพารามิเตอร์ของฟังก์ชัน</h3>
+  <p>ใช้รูปแบบ <b>PHPDoc</b> เขียนคำอธิบายไว้เหนือฟังก์ชัน VS Code จะแสดงคำอธิบายนี้เมื่อนำเมาส์ไปชี้ที่ชื่อฟังก์ชัน</p>
+  <textarea class="code-src" data-lang="php">
+<?php
+/**
+ * คำนวณค่าลงทะเบียนกิจกรรม
+ *
+ * @param float $price     ค่าลงทะเบียนปกติ (บาท)
+ * @param bool  $isMember  เป็นสมาชิกชมรมหรือไม่ (สมาชิกลด 50%)
+ * @return float           ค่าลงทะเบียนที่ต้องจ่ายจริง
+ */
+function calcFee(float $price, bool $isMember = false): float {
+    return $isMember ? $price * 0.5 : $price;
+}
+</textarea>
+  <h3 id="s3-2-2">3.2.2 การปรับแต่งโค้ดให้สั้นกระชับและเป็นไปตามมาตรฐานการเขียนโปรแกรม</h3>
+  <p>มาตรฐานการเขียน PHP ที่นิยมคือ <b>PSR-12</b>: ย่อหน้า 4 ช่องว่าง, ชื่อฟังก์ชันแบบ <code>camelCase</code>, ชื่อคลาสแบบ <code>PascalCase</code>, ปีกกาเปิดของฟังก์ชันขึ้นบรรทัดใหม่หรืออยู่บรรทัดเดียวกันอย่างสม่ำเสมอทั้งโปรเจกต์</p>
+  <div class="two-col">
+    <div><p class="no">✘ ก่อนปรับปรุง</p><textarea class="code-src" data-lang="php">
+<?php
+function Check($a,$b){
+if($b<$a){
+if($a-$b<=5){return "ใกล้เต็ม";}
+else{return "เปิดรับ";}
+}else{return "เต็ม";}
+}
+</textarea></div>
+    <div><p class="yes">✔ หลังปรับปรุง</p><textarea class="code-src" data-lang="php">
+<?php
+function activityStatus(int $capacity, int $registered): string
+{
+    if ($registered >= $capacity) {
+        return "เต็ม";              // จบเร็ว (Early Return)
+    }
+    $left = $capacity - $registered;
+    return $left <= 5 ? "ใกล้เต็ม" : "เปิดรับ";
+}
+</textarea></div>
+  </div>
+
+  <!-- ===================================================== -->
+  <h2 id="lab">ใบงานที่ 2: โมดูลฟังก์ชันของระบบลงทะเบียนกิจกรรม</h2>
+  <div class="lab">
+    <h4>🧩 คำสั่ง</h4>
+    <ol>
+      <li>เขียนตารางข้อกำหนดฟังก์ชัน (ตามหัวข้อ 1.1.2) ของระบบอย่างน้อย 6 ฟังก์ชัน</li>
+      <li>สร้าง <code>includes/helpers.php</code> และ <code>includes/activity.php</code> โดยมีฟังก์ชันอย่างน้อย: <code>e()</code>, <code>thaiDate()</code>, <code>hasSeat()</code>, <code>activityStatus()</code>, <code>calcFee()</code>, <code>countByDept()</code></li>
+      <li>ทุกฟังก์ชันระบุชนิดข้อมูล (Type Declaration) และมีคำอธิบาย PHPDoc</li>
+      <li>สร้างหน้า <code>test-functions.php</code> เรียกใช้ทุกฟังก์ชันด้วยข้อมูลอย่างน้อย 3 กรณี (ปกติ / ขอบเขต / ผิดปกติ) แล้วแสดงผลเป็นตาราง "ข้อมูลเข้า / ผลที่คาดหวัง / ผลจริง / ผ่านหรือไม่"</li>
+      <li>commit ขึ้น GitHub</li>
+    </ol>
+    <h4>📊 เกณฑ์การประเมิน (20 คะแนน)</h4>
+    <div class="table-wrap rubric"><table>
+      <tr><th>รายการ</th><th class="c">4</th><th class="c">3</th><th class="c">2</th><th class="c">1</th></tr>
+      <tr><td>การวิเคราะห์และข้อกำหนดฟังก์ชัน</td><td>ครบ ชัดเจน มีกรณีพิเศษ</td><td>ขาดกรณีพิเศษ</td><td>ไม่ครบ 6 ฟังก์ชัน</td><td>ไม่มี</td></tr>
+      <tr><td>ความถูกต้องของฟังก์ชัน</td><td>ทำงานถูกทุกกรณี</td><td>ผิด 1 กรณี</td><td>ผิด 2–3 กรณี</td><td>ทำงานไม่ได้</td></tr>
+      <tr><td>Type Declaration และ PHPDoc</td><td>ครบทุกฟังก์ชัน</td><td>ขาด 1–2 ฟังก์ชัน</td><td>มีบางส่วน</td><td>ไม่มี</td></tr>
+      <tr><td>การแยกโมดูลและ require_once</td><td>แยกไฟล์ถูกต้อง</td><td>แยกบางส่วน</td><td>อยู่ไฟล์เดียว</td><td>ไม่เป็นฟังก์ชัน</td></tr>
+      <tr><td>หน้าทดสอบและมาตรฐานโค้ด</td><td>ทดสอบครบ โค้ดตาม PSR-12</td><td>ทดสอบไม่ครบ</td><td>โค้ดไม่เป็นระเบียบ</td><td>ไม่มีหน้าทดสอบ</td></tr>
+    </table></div>
+  </div>
+
+  <!-- ===================================================== -->
+  <h2 id="quiz">แบบทดสอบท้ายหน่วยที่ 2</h2>
+  <div class="quiz">
+    <div class="q" data-a="3"><p>หลักการ "Single Responsibility" ของฟังก์ชันหมายถึงอะไร</p><ol class="opts"><li>ฟังก์ชันต้องมีพารามิเตอร์ตัวเดียว</li><li>ทั้งระบบมีฟังก์ชันเดียว</li><li>ฟังก์ชันหนึ่งทำหน้าที่เดียว</li><li>เรียกใช้ฟังก์ชันได้ครั้งเดียว</li></ol><div class="explain">ฟังก์ชันที่ทำหน้าที่เดียวเข้าใจง่าย ทดสอบง่าย และใช้ซ้ำได้</div></div>
+    <div class="q" data-a="2"><p>ชื่อฟังก์ชันใดเหมาะสมที่สุดสำหรับ "ตรวจสอบว่ากิจกรรมยังมีที่ว่าง"</p><ol class="opts"><li>seat()</li><li>hasSeat()</li><li>function1()</li><li>Activity_Check_Seat_Now()</li></ol><div class="explain">ขึ้นต้นด้วยคำกริยา/คำถาม บอกหน้าที่ชัด และใช้รูปแบบ camelCase</div></div>
+    <div class="q" data-a="4"><p><code>function f(int $a): ?string</code> หมายความว่าฟังก์ชันส่งค่าอะไรกลับ</p><ol class="opts"><li>int</li><li>string เท่านั้น</li><li>ไม่ส่งค่ากลับ</li><li>string หรือ null</li></ol><div class="explain">เครื่องหมาย ? หน้าชนิดข้อมูลหมายถึงอาจเป็น null ได้</div></div>
+    <div class="q" data-a="1"><p>ตัวแปรที่สร้างภายในฟังก์ชันจะเป็นอย่างไรเมื่อฟังก์ชันทำงานเสร็จ</p><ol class="opts"><li>หายไป (local scope)</li><li>กลายเป็นตัวแปร global</li><li>ถูกบันทึกลงฐานข้อมูล</li><li>ยังใช้ได้ทุกหน้า</li></ol><div class="explain">ตัวแปรภายในฟังก์ชันมีขอบเขตเฉพาะที่</div></div>
+    <div class="q" data-a="3"><p><code>$x = 5;</code> เรียก <code>add(&amp;$n)</code> ซึ่งทำ <code>$n += 1</code> ด้วย <code>add($x)</code> ค่า $x หลังเรียกคือเท่าใด</p><ol class="opts"><li>5</li><li>เกิดข้อผิดพลาด</li><li>6</li><li>1</li></ol><div class="explain">ส่งแบบอ้างอิง (&amp;) การแก้ไขในฟังก์ชันจึงเปลี่ยนตัวแปรต้นฉบับ</div></div>
+    <div class="q" data-a="2"><p>ควรใช้คำสั่งใดนำเข้าไฟล์ฟังก์ชันเพื่อป้องกันการประกาศฟังก์ชันซ้ำ</p><ol class="opts"><li>include</li><li>require_once</li><li>require</li><li>echo</li></ol><div class="explain">require_once นำเข้าครั้งเดียว และหยุดทำงานถ้าไม่พบไฟล์</div></div>
+    <div class="q" data-a="4"><p>ข้อผิดพลาดประเภทใดหายากที่สุด เพราะไม่มีข้อความแจ้งเตือน</p><ol class="opts"><li>Syntax Error</li><li>Fatal Error</li><li>Warning</li><li>Logic Error</li></ol><div class="explain">Logic Error ทำงานได้แต่ผลลัพธ์ผิด ต้องตรวจด้วยกรณีทดสอบ</div></div>
+    <div class="q" data-a="1"><p>คำสั่งใดแสดงทั้งชนิดข้อมูลและค่าของตัวแปรอย่างละเอียด</p><ol class="opts"><li>var_dump()</li><li>echo</li><li>print</li><li>return</li></ol><div class="explain">var_dump() เหมาะสำหรับการตรวจสอบหาบั๊ก</div></div>
+    <div class="q" data-a="3"><p>ข้อความ <code>Parse error: syntax error, unexpected token "}"</code> มักเกิดจากสาเหตุใด</p><ol class="opts"><li>เชื่อมต่อฐานข้อมูลไม่ได้</li><li>ตัวแปรไม่มีค่า</li><li>ลืมเครื่องหมาย ; หรือวงเล็บไม่ครบ</li><li>ไฟล์ใหญ่เกินไป</li></ol><div class="explain">Parse error คือข้อผิดพลาดทางไวยากรณ์</div></div>
+    <div class="q" data-a="2"><p>การเขียนคำอธิบายฟังก์ชันแบบ <code>/** @param ... @return ... */</code> เรียกว่าอะไร</p><ol class="opts"><li>SQL</li><li>PHPDoc</li><li>JSON</li><li>README</li></ol><div class="explain">PHPDoc เป็นมาตรฐานการเขียนคำอธิบายโค้ด PHP</div></div>
+  </div>
+
+  <nav class="pager">
+    <a href="unit-1.html"><small>← ก่อนหน้า</small>หน่วยที่ 1 โครงสร้างและส่วนติดต่อผู้ใช้</a>
+    <a class="next" href="unit-3.html"><small>ถัดไป →</small>หน่วยที่ 3 ฟอร์มและการตรวจสอบข้อมูล</a>
+  </nav>
+</main>
+</div>
+<script src="../../assets/js/engine.js"></script>
+<script src="../../assets/js/web-langs.js"></script>
+<script src="../../assets/js/viz-web.js"></script>
+<script src="../../assets/js/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>หน่วยที่ 3 ฟอร์มและการตรวจสอบข้อมูล</title>
+<meta name="description" content="หน่วยที่ 3 พัฒนาระบบฟอร์มรับข้อมูลและตรวจสอบความถูกต้อง: ฟอร์ม, GET/POST, อัปโหลดไฟล์, JavaScript, XSS, Regex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="btn-menu" aria-label="เปิดสารบัญ">☰</button>
+  <a class="brand" href="../../index.html"><span class="brand-logo">IT</span><span>IT Tech Class</span></a>
+  <nav class="crumbs">› <a href="index.html">21901-2003</a> › <span>หน่วยที่ 3</span></nav>
+  <div class="top-actions">
+    <button class="icon-btn hide-sm" id="btn-present" title="โหมดนำเสนอ (ซ่อนสารบัญ)">🖥️ นำเสนอ</button>
+    <button class="icon-btn" id="btn-font" title="ปรับขนาดตัวอักษร">A±</button>
+    <button class="icon-btn" id="btn-theme" title="สลับธีมมืด/สว่าง">🌙</button>
+  </div>
+</header>
+
+<div class="layout">
+<aside class="toc">
+  <h4>หน่วยที่ 3</h4>
+  <nav id="toc-list"></nav>
+  <div class="unit-nav">
+    <h4>หน่วยอื่น</h4>
+    <a href="unit-0.html">0 ทบทวน HTML/CSS</a><a href="unit-1.html">1 โครงสร้างและส่วนติดต่อผู้ใช้</a><a href="unit-2.html">2 โมดูลฟังก์ชัน</a>
+    <a href="unit-4.html">4 ฐานข้อมูล</a><a href="unit-5.html">5 Cookies / Session / JWT</a><a href="unit-6.html">6 ทดสอบและเปิดใช้งานจริง</a>
+  </div>
+</aside>
+
+<main class="content">
+  <section class="hero" style="background:linear-gradient(135deg,#0f766e 0%,#2a62d6 100%)">
+    <div class="kicker">หน่วยที่ 3 · 21901-2003</div>
+    <h1>พัฒนาระบบฟอร์มรับข้อมูลและตรวจสอบความถูกต้อง</h1>
+    <p>ผลลัพธ์การเรียนรู้: สร้างฟอร์มรับข้อมูลพร้อมตรวจสอบความถูกต้องของข้อมูลผ่านช่องทางออนไลน์ได้อย่างปลอดภัย</p>
+    <div class="chips"><span class="chip">Form</span><span class="chip">GET / POST</span><span class="chip">$_POST</span><span class="chip">อัปโหลดไฟล์</span><span class="chip">HTML5 Validation</span><span class="chip">JavaScript</span><span class="chip">XSS</span><span class="chip">Regex</span></div>
+    <a class="dl-btn" href="docs/21901-2003-unit-3.pdf" download="เอกสารประกอบการเรียน-เว็บ-หน่วยที่3.pdf">📄 ดาวน์โหลดเอกสารประกอบการเรียน (PDF)</a>
+  </section>
+
+  <div class="unit-box">
+    <div class="card"><h4>🎯 หัวข้อหลักของหน่วย</h4><ol>
+      <li>ออกแบบและสร้างฟอร์มรับข้อมูลบนหน้าเว็บแอปพลิเคชัน</li>
+      <li>เขียนคำสั่งรับและส่งผ่านข้อมูลจากฟอร์ม</li>
+      <li>เขียนคำสั่งตรวจสอบความถูกต้องของข้อมูลจากฟอร์ม</li></ol></div>
+    <div class="card"><h4>🧩 ชิ้นงานประจำหน่วย</h4>
+      <p style="margin:0">ฟอร์มลงทะเบียนกิจกรรมพร้อมอัปโหลดรูปภาพ ตรวจสอบข้อมูลทั้งฝั่งผู้ใช้ (HTML5 + JavaScript) และฝั่งเซิร์ฟเวอร์ (PHP)</p>
+      <p class="meta" style="margin-top:8px">ดูรายละเอียดในหัวข้อ <a href="#lab">ใบงาน</a></p></div>
+  </div>
+
+  <!-- ===================================================== -->
+  <h2 id="s1">1. การออกแบบและสร้างฟอร์มรับข้อมูลบนหน้าเว็บแอปพลิเคชัน</h2>
+  <h3 id="s1-1">1.1 องค์ประกอบและโครงสร้างแท็กของฟอร์มรับข้อมูล</h3>
+  <h3 id="s1-1-1">1.1.1 การใช้งานแท็กและแอตทริบิวต์พื้นฐานของฟอร์มรับข้อมูล</h3>
+  <div class="table-wrap"><table>
+    <tr><th>แท็ก / แอตทริบิวต์</th><th>หน้าที่</th></tr>
+    <tr><td><code>&lt;form action="save.php" method="post"&gt;</code></td><td>กล่องฟอร์ม — <code>action</code> = ส่งไปไฟล์ไหน, <code>method</code> = วิธีส่ง (get/post)</td></tr>
+    <tr><td><code>enctype="multipart/form-data"</code></td><td>ต้องใส่เมื่อฟอร์มมีการอัปโหลดไฟล์</td></tr>
+    <tr><td><code>&lt;label for="email"&gt;</code></td><td>ป้ายชื่อช่องกรอก คลิกที่ป้ายแล้วเคอร์เซอร์ไปที่ช่อง (<code>for</code> ต้องตรงกับ <code>id</code>)</td></tr>
+    <tr><td><code>&lt;input name="email" id="email"&gt;</code></td><td>ช่องกรอก — <code>name</code> ใช้ส่งข้อมูลไปเซิร์ฟเวอร์, <code>id</code> ใช้ใน HTML/CSS/JS</td></tr>
+    <tr><td><code>&lt;select&gt;</code> / <code>&lt;option value="it"&gt;</code></td><td>รายการให้เลือก — ส่งค่าใน <code>value</code></td></tr>
+    <tr><td><code>&lt;textarea&gt;</code></td><td>ช่องกรอกข้อความหลายบรรทัด</td></tr>
+    <tr><td><code>&lt;fieldset&gt;</code> / <code>&lt;legend&gt;</code></td><td>จัดกลุ่มช่องกรอกที่เกี่ยวข้องกันพร้อมหัวข้อ</td></tr>
+    <tr><td><code>&lt;button type="submit"&gt;</code></td><td>ปุ่มส่งฟอร์ม</td></tr>
+  </table></div>
+
+  <h3 id="s1-1-2">1.1.2 การเลือกประเภทอินพุตให้เหมาะสมกับชนิดข้อมูลที่ต้องการ</h3>
+  <p>การเลือก <code>type</code> ที่ถูกต้องช่วยให้ <b>มือถือแสดงแป้นพิมพ์ที่เหมาะสม</b> (เช่น แป้นตัวเลข) และเบราว์เซอร์ตรวจรูปแบบให้เบื้องต้น ลองเปิดแต่ละช่องในห้องทดลองดู</p>
+  <div data-viz="playground" data-title="ประเภทของช่องกรอกข้อมูล (input type)" data-height="440"><textarea class="pg-src">
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<style>
+  body { font-family: sans-serif; padding: 10px; }
+  label { display: block; margin: 8px 0 2px; font-weight: bold; }
+  input, select, textarea { padding: 6px; font-size: 15px; }
+</style>
+</head>
+<body>
+<form action="register.php" method="post">
+  <label>ชื่อ-สกุล (text)</label>
+  <input type="text" name="fullname" placeholder="สมชาย ใจดี">
+
+  <label>อีเมล (email)</label>
+  <input type="email" name="email">
+
+  <label>รหัสผ่าน (password)</label>
+  <input type="password" name="password">
+
+  <label>อายุ (number)</label>
+  <input type="number" name="age" min="15" max="25">
+
+  <label>วันเกิด (date)</label>
+  <input type="date" name="birthday">
+
+  <label>เบอร์โทร (tel)</label>
+  <input type="tel" name="phone">
+
+  <label>ระดับชั้น (radio — เลือกได้ 1)</label>
+  <input type="radio" name="level" value="p1"> ปวช.1
+  <input type="radio" name="level" value="p2"> ปวช.2
+
+  <label>ความสนใจ (checkbox — เลือกได้หลายข้อ)</label>
+  <input type="checkbox" name="skills[]" value="web"> เว็บ
+  <input type="checkbox" name="skills[]" value="game"> เกม
+  <input type="checkbox" name="skills[]" value="ai"> AI
+
+  <label>รูปภาพ (file)</label>
+  <input type="file" name="photo" accept="image/*">
+
+  <input type="hidden" name="activity_id" value="5">
+  <br><br><button type="submit">ส่งข้อมูล</button>
+</form>
+</body>
+</html>
+</textarea></div>
+  <div class="callout key"><div class="ct">💡 ข้อสังเกต</div><ul style="margin:0"><li>radio ที่อยู่กลุ่มเดียวกันต้องมี <code>name</code> เหมือนกัน จึงเลือกได้ข้อเดียว</li><li>checkbox ที่เลือกได้หลายข้อ ให้ตั้งชื่อลงท้ายด้วย <code>[]</code> เช่น <code>skills[]</code> PHP จะได้รับเป็นอาร์เรย์</li><li><code>type="hidden"</code> ส่งค่าที่ผู้ใช้มองไม่เห็น <b>แต่แก้ไขได้ผ่าน DevTools</b> จึงห้ามใช้เก็บข้อมูลสำคัญ เช่น ราคา</li></ul></div>
+
+  <h3 id="s1-2">1.2 การตั้งค่าคุณลักษณะการส่งผ่านข้อมูลของฟอร์ม</h3>
+  <h3 id="s1-2-1">1.2.1 ความแตกต่างและการใช้งานวิธีการส่งข้อมูลผ่านระบบเก็ตและโพสต์</h3>
+  <div data-viz="formsubmit"></div>
+  <div class="table-wrap"><table>
+    <tr><th>หัวข้อ</th><th>GET</th><th>POST</th></tr>
+    <tr><td>ตำแหน่งข้อมูล</td><td>ต่อท้าย URL (<code>?name=ก้อง&amp;page=2</code>)</td><td>อยู่ในเนื้อหาของคำขอ (body)</td></tr>
+    <tr><td>มองเห็นข้อมูล</td><td>เห็นใน URL, ประวัติเบราว์เซอร์, log ของเซิร์ฟเวอร์</td><td>ไม่เห็นใน URL</td></tr>
+    <tr><td>ปริมาณข้อมูล</td><td>จำกัด (ประมาณ 2,000 ตัวอักษร)</td><td>มาก ส่งไฟล์ได้</td></tr>
+    <tr><td>บุ๊กมาร์ก/แชร์ลิงก์</td><td>ได้</td><td>ไม่ได้</td></tr>
+    <tr><td>ใช้กับ</td><td>ค้นหา, กรองข้อมูล, เปลี่ยนหน้า (อ่านข้อมูล)</td><td>สมัครสมาชิก, ล็อกอิน, บันทึก, แก้ไข, ลบ, อัปโหลด</td></tr>
+    <tr><td>อ่านค่าใน PHP</td><td><code>$_GET["name"]</code></td><td><code>$_POST["name"]</code></td></tr>
+  </table></div>
+
+  <h3 id="s1-2-2">1.2.2 การกำหนดชื่อแอตทริบิวต์และตัวแปรรับค่าให้อย่างเป็นระบบ</h3>
+  <ul>
+    <li>ตั้งค่า <code>name</code> เป็นภาษาอังกฤษตัวพิมพ์เล็ก ใช้ <code>_</code> คั่นคำ และ <b>ให้ตรงกับชื่อคอลัมน์ในฐานข้อมูล</b> เช่น <code>student_code</code>, <code>first_name</code></li>
+    <li>ใช้ชื่อตัวแปรใน PHP ให้ตรงกับชื่อช่อง เช่น <code>$firstName = $_POST["first_name"];</code> ทำให้ติดตามข้อมูลได้ง่าย</li>
+    <li>ใช้ <code>id</code> เดียวกับ <code>name</code> (ยกเว้น radio/checkbox) เพื่อผูกกับ <code>&lt;label for&gt;</code></li>
+  </ul>
+
+  <!-- ===================================================== -->
+  <h2 id="s2">2. การเขียนคำสั่งรับและส่งผ่านข้อมูลจากฟอร์ม</h2>
+  <h3 id="s2-1">2.1 การจัดการข้อมูลที่รับมาจากฟอร์มฝั่งเซิร์ฟเวอร์</h3>
+  <h3 id="s2-1-1">2.1.1 การใช้งานตัวแปรระดับโกลบอลเพื่อรับค่าตัวแปรเดี่ยวและอาร์เรย์</h3>
+  <p>PHP มี <b>ตัวแปรระดับโกลบอลพิเศษ (Superglobals)</b> ที่ใช้ได้ทุกที่โดยไม่ต้องประกาศ ข้อมูลจากฟอร์มจะถูกเก็บเป็น <b>อาร์เรย์แบบมีคีย์</b> โดยคีย์คือค่า <code>name</code> ของช่องกรอก</p>
+  <div class="table-wrap"><table>
+    <tr><th>ตัวแปร</th><th>เก็บอะไร</th></tr>
+    <tr><td><code>$_GET</code></td><td>ข้อมูลที่ส่งมากับ URL</td></tr>
+    <tr><td><code>$_POST</code></td><td>ข้อมูลที่ส่งด้วยวิธี POST</td></tr>
+    <tr><td><code>$_FILES</code></td><td>ไฟล์ที่อัปโหลด</td></tr>
+    <tr><td><code>$_SERVER</code></td><td>ข้อมูลของคำขอและเซิร์ฟเวอร์ เช่น <code>$_SERVER["REQUEST_METHOD"]</code></td></tr>
+    <tr><td><code>$_SESSION</code> / <code>$_COOKIE</code></td><td>ข้อมูลเซสชันและคุกกี้ (หน่วยที่ 5)</td></tr>
+  </table></div>
+  <textarea class="code-src" data-lang="php">
+<?php
+// register.php — รับข้อมูลจากฟอร์มในหน้าเดียวกัน
+$errors = [];
+$old = ["fullname" => "", "level" => "", "skills" => []];
+
+if ($_SERVER["REQUEST_METHOD"] === "POST") {         // ทำงานเมื่อกดส่งฟอร์มเท่านั้น
+    $fullname = trim($_POST["fullname"] ?? "");      // ค่าเดี่ยว (?? "" กันกรณีไม่มีคีย์นี้)
+    $level    = $_POST["level"] ?? "";
+    $skills   = $_POST["skills"] ?? [];              // อาร์เรย์จาก checkbox name="skills[]"
+
+    if ($fullname === "") {
+        $errors[] = "กรุณากรอกชื่อ-สกุล";
+    }
+    if (!in_array($level, ["p1", "p2", "p3"], true)) {
+        $errors[] = "กรุณาเลือกระดับชั้น";
+    }
+
+    if (count($errors) === 0) {
+        // (หน่วยที่ 4: บันทึกลงฐานข้อมูล)
+        header("Location: success.php");            // PRG: ส่งต่อไปหน้าใหม่ กันกดส่งซ้ำเมื่อรีเฟรช
+        exit;
+    }
+    $old = ["fullname" => $fullname, "level" => $level, "skills" => $skills];  // เก็บค่าเดิมไว้แสดงในฟอร์ม
+}
+?>
+<?php foreach ($errors as $err): ?>
+  <div class="alert alert-danger"><?= htmlspecialchars($err) ?></div>
+<?php endforeach; ?>
+<form method="post">
+  <input type="text" name="fullname" value="<?= htmlspecialchars($old["fullname"]) ?>">
+  <label><input type="checkbox" name="skills[]" value="web"
+         <?= in_array("web", $old["skills"]) ? "checked" : "" ?>> เว็บ</label>
+  <button type="submit">ส่ง</button>
+</form>
+</textarea>
+  <div class="callout tip"><div class="ct">💡 เทคนิคที่ผู้ใช้ชอบ</div><p>เมื่อกรอกผิด ให้ <b>แสดงค่าที่ผู้ใช้กรอกไว้แล้วกลับในฟอร์ม</b> (ใช้ <code>value="..."</code>) ผู้ใช้จะได้แก้เฉพาะช่องที่ผิด ไม่ต้องกรอกใหม่ทั้งหมด</p></div>
+
+  <h3 id="s2-1-2">2.1.2 กระบวนการรับและจัดการข้อมูลประเภทไฟล์ที่อัปโหลดผ่านฟอร์ม</h3>
+  <ol>
+    <li>ฟอร์มต้องมี <code>method="post"</code> และ <code>enctype="multipart/form-data"</code></li>
+    <li>PHP เก็บไฟล์ไว้ใน <b>โฟลเดอร์ชั่วคราว</b> ก่อน และให้ข้อมูลไฟล์ผ่าน <code>$_FILES["ชื่อช่อง"]</code></li>
+    <li>ตรวจสอบไฟล์ (หัวข้อ 2.2) แล้วใช้ <code>move_uploaded_file()</code> ย้ายไปเก็บถาวร — ถ้าไม่ย้าย ไฟล์จะถูกลบเมื่อสคริปต์ทำงานจบ</li>
+  </ol>
+  <div class="table-wrap"><table>
+    <tr><th>คีย์ใน <code>$_FILES["photo"]</code></th><th>ตัวอย่างค่า</th><th>ความหมาย</th></tr>
+    <tr><td><code>name</code></td><td>"cat.jpg"</td><td>ชื่อไฟล์เดิมจากเครื่องผู้ใช้ (เชื่อถือไม่ได้)</td></tr>
+    <tr><td><code>type</code></td><td>"image/jpeg"</td><td>ชนิดที่เบราว์เซอร์บอก (ปลอมได้)</td></tr>
+    <tr><td><code>tmp_name</code></td><td>"C:\xampp\tmp\php4A2.tmp"</td><td>ตำแหน่งไฟล์ชั่วคราวบนเซิร์ฟเวอร์</td></tr>
+    <tr><td><code>error</code></td><td>0</td><td>รหัสข้อผิดพลาด (0 = <code>UPLOAD_ERR_OK</code> สำเร็จ)</td></tr>
+    <tr><td><code>size</code></td><td>245760</td><td>ขนาดไฟล์ (ไบต์)</td></tr>
+  </table></div>
+
+  <h3 id="s2-2">2.2 การจัดการความปลอดภัยของไฟล์และข้อมูลที่อัปโหลด</h3>
+  <h3 id="s2-2-1">2.2.1 การตรวจสอบขนาด ประเภท และนามสกุลไฟล์ที่อนุญาตให้ใช้งาน</h3>
+  <p>การอัปโหลดไฟล์เป็น <b>ช่องโหว่ที่อันตรายที่สุด</b> อย่างหนึ่ง ถ้าแฮกเกอร์อัปโหลดไฟล์ <code>.php</code> ขึ้นไปได้ ก็สั่งงานเซิร์ฟเวอร์ได้ทั้งหมด จึงต้องตรวจหลายชั้น ลองอัปโหลดไฟล์ตัวอย่างแต่ละแบบดู</p>
+  <div data-viz="upload"></div>
+  <h3 id="s2-2-2">2.2.2 การสร้างชื่อไฟล์ใหม่เพื่อป้องกันการบันทึกทับข้อมูลเดิม</h3>
+  <p>ห้ามใช้ชื่อไฟล์ที่ผู้ใช้ส่งมาบันทึกโดยตรง เพราะ (1) ถ้าสองคนอัปโหลด <code>photo.jpg</code> ไฟล์แรกจะถูกทับ (2) ชื่อไฟล์อาจมีอักขระอันตราย เช่น <code>../../index.php</code> (3) ชื่อภาษาไทยหรือเว้นวรรคอาจเปิดไม่ได้บนเซิร์ฟเวอร์ Linux</p>
+  <textarea class="code-src" data-lang="php">
+<?php
+$ext = strtolower(pathinfo($_FILES["photo"]["name"], PATHINFO_EXTENSION));
+
+$name1 = uniqid("img_", true) . "." . $ext;        // img_65a1f3c2b9e1d4.12345678.jpg (อิงเวลา)
+$name2 = bin2hex(random_bytes(8)) . "." . $ext;    // 9f2c4e1a7b3d5f60.jpg (สุ่ม เดายากกว่า)
+$name3 = "student_" . $studentId . "_" . time() . "." . $ext;   // ผูกกับรหัสนักเรียน
+
+move_uploaded_file($_FILES["photo"]["tmp_name"], __DIR__ . "/uploads/" . $name2);
+// บันทึกชื่อไฟล์ใหม่ลงฐานข้อมูล (หน่วยที่ 4) และอาจเก็บชื่อเดิมไว้แสดงผลแยกต่างหาก
+</textarea>
+  <div class="callout warn"><div class="ct">🛡️ ป้องกันเพิ่มเติม</div><p>สร้างไฟล์ <code>uploads/.htaccess</code> ที่มีคำสั่ง <code>php_flag engine off</code> เพื่อสั่ง Apache <b>ไม่ให้รันไฟล์ PHP ใดๆ ในโฟลเดอร์อัปโหลด</b> แม้จะหลุดการตรวจสอบเข้าไปได้</p></div>
+
+  <!-- ===================================================== -->
+  <h2 id="s3">3. การเขียนคำสั่งตรวจสอบความถูกต้องของข้อมูลจากฟอร์ม</h2>
+  <div class="callout key"><div class="ct">🔐 กฎเหล็ก: ตรวจสอบ 2 ชั้นเสมอ</div><p><b>ฝั่งผู้ใช้ (Client-side)</b> — HTML5/JavaScript ตรวจทันทีขณะกรอก ช่วยให้ <b>ผู้ใช้สะดวก</b> แต่ <b>ปิดหรือข้ามได้</b> · <b>ฝั่งเซิร์ฟเวอร์ (Server-side)</b> — PHP ตรวจซ้ำทุกครั้ง เพื่อ <b>ความปลอดภัย</b> ข้ามไม่ได้ ห้ามละเว้นเด็ดขาด</p></div>
+  <h3 id="s3-1">3.1 การตรวจสอบข้อมูลเบื้องต้นฝั่งผู้ใช้งาน</h3>
+  <h3 id="s3-1-1">3.1.1 การใช้งานคุณลักษณะการตรวจสอบข้อมูลของภาษาเอชทีเอ็มแอล</h3>
+  <div class="table-wrap"><table>
+    <tr><th>แอตทริบิวต์</th><th>ความหมาย</th></tr>
+    <tr><td><code>required</code></td><td>บังคับกรอก</td></tr>
+    <tr><td><code>minlength="8"</code> / <code>maxlength="50"</code></td><td>ความยาวข้อความต่ำสุด / สูงสุด</td></tr>
+    <tr><td><code>min="15"</code> / <code>max="25"</code></td><td>ค่าต่ำสุด / สูงสุด (number, date)</td></tr>
+    <tr><td><code>pattern="0[689][0-9]{8}"</code></td><td>ต้องตรงรูปแบบ (Regular Expression)</td></tr>
+    <tr><td><code>type="email"</code></td><td>ตรวจรูปแบบอีเมลอัตโนมัติ</td></tr>
+    <tr><td><code>title="..."</code></td><td>ข้อความแนะนำเมื่อกรอกผิดรูปแบบ</td></tr>
+  </table></div>
+  <div data-viz="playground" data-title="ตรวจสอบข้อมูลด้วย HTML5 — ลองกดส่งโดยกรอกผิดหรือเว้นว่าง" data-height="300"><textarea class="pg-src">
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<style>
+  body { font-family: sans-serif; padding: 10px; }
+  input { display: block; margin: 4px 0 10px; padding: 6px; width: 260px; }
+  input:invalid { border: 2px solid #f59e0b; }
+  input:valid { border: 2px solid #16a34a; }
+</style>
+</head>
+<body>
+<form action="register.php" method="post">
+  ชื่อ (2–50 ตัวอักษร)
+  <input type="text" name="fullname" required minlength="2" maxlength="50">
+  อีเมล
+  <input type="email" name="email" required>
+  เบอร์มือถือ 10 หลัก
+  <input type="tel" name="phone" required pattern="0[689][0-9]{8}" title="ขึ้นต้นด้วย 06 08 หรือ 09 และมี 10 หลัก">
+  อายุ (15–25 ปี)
+  <input type="number" name="age" min="15" max="25" required>
+  <button type="submit">ลงทะเบียน</button>
+</form>
+</body>
+</html>
+</textarea></div>
+
+  <h3 id="s3-1-2">3.1.2 การเขียนสคริปต์ตรวจสอบความครบถ้วนของข้อมูลก่อนส่งฟอร์ม</h3>
+  <p><b>JavaScript</b> คือ ภาษาที่ทำงานบนเบราว์เซอร์ ใช้ทำให้หน้าเว็บโต้ตอบกับผู้ใช้ได้ ในวิชานี้เราใช้เพื่อ <b>ตรวจฟอร์มก่อนส่ง</b> และแสดงข้อความแจ้งเตือนที่ชัดเจนกว่า HTML5 สิ่งที่ต้องรู้มีเพียง 5 อย่าง:</p>
+  <div class="table-wrap"><table>
+    <tr><th>เรื่อง</th><th>JavaScript</th><th>เทียบกับ PHP</th></tr>
+    <tr><td>สร้างตัวแปร</td><td><code>const form = ...;</code> / <code>let ok = true;</code></td><td><code>$ok = true;</code></td></tr>
+    <tr><td>หาองค์ประกอบบนหน้าเว็บ</td><td><code>document.getElementById("email")</code></td><td>—</td></tr>
+    <tr><td>อ่านค่าที่กรอก</td><td><code>input.value.trim()</code></td><td><code>trim($_POST["email"])</code></td></tr>
+    <tr><td>รอเหตุการณ์ (เช่น กดส่ง)</td><td><code>form.addEventListener("submit", function (e) { ... })</code></td><td>—</td></tr>
+    <tr><td>ยกเลิกการส่งฟอร์ม</td><td><code>e.preventDefault();</code></td><td>—</td></tr>
+  </table></div>
+  <div data-viz="playground" data-title="ตรวจฟอร์มด้วย JavaScript ก่อนส่ง" data-height="420"><textarea class="pg-src">
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<style>
+  body { font-family: sans-serif; padding: 10px; }
+  input { display: block; margin: 4px 0; padding: 6px; width: 260px; }
+  .error { color: #c42b2b; font-size: 13px; min-height: 18px; }
+  .bad { border: 2px solid #c42b2b; }
+</style>
+</head>
+<body>
+<form id="regForm" action="register.php" method="post" novalidate>
+  ชื่อ-สกุล <input type="text" id="fullname" name="fullname">
+  <div class="error" id="err-name"></div>
+  รหัสผ่าน (อย่างน้อย 8 ตัว) <input type="password" id="pw" name="password">
+  <div class="error" id="err-pw"></div>
+  ยืนยันรหัสผ่าน <input type="password" id="pw2">
+  <div class="error" id="err-pw2"></div>
+  <button type="submit">ลงทะเบียน</button>
+</form>
+
+<script>
+const form = document.getElementById("regForm");
+
+form.addEventListener("submit", function (e) {
+  let ok = true;
+  const name = document.getElementById("fullname");
+  const pw = document.getElementById("pw");
+  const pw2 = document.getElementById("pw2");
+
+  // ล้างข้อความเดิมก่อนตรวจใหม่
+  document.querySelectorAll(".error").forEach(el => el.textContent = "");
+
+  if (name.value.trim() === "") {
+    document.getElementById("err-name").textContent = "กรุณากรอกชื่อ-สกุล";
+    ok = false;
+  }
+  if (pw.value.length < 8) {
+    document.getElementById("err-pw").textContent = "รหัสผ่านต้องมีอย่างน้อย 8 ตัวอักษร";
+    ok = false;
+  }
+  if (pw.value !== pw2.value) {
+    document.getElementById("err-pw2").textContent = "รหัสผ่านไม่ตรงกัน";
+    ok = false;
+  }
+
+  if (!ok) {
+    e.preventDefault();   // ข้อมูลไม่ถูกต้อง → ไม่ส่งฟอร์ม
+  }
+});
+</script>
+</body>
+</html>
+</textarea></div>
+  <div class="callout warn"><div class="ct">⚠️ JavaScript ข้ามได้!</div><p>ผู้ใช้สามารถปิด JavaScript หรือส่งข้อมูลตรงไปที่ <code>register.php</code> ด้วยโปรแกรมอื่นได้ การตรวจด้วย JavaScript จึงเป็นเพียง <b>ความสะดวก</b> ต้องตรวจซ้ำด้วย PHP ทุกครั้ง</p></div>
+
+  <h3 id="s3-2">3.2 การตรวจสอบและทำความสะอาดข้อมูลฝั่งเซิร์ฟเวอร์</h3>
+  <h3 id="s3-2-1">3.2.1 เทคนิคการทำความสะอาดข้อมูลเพื่อป้องกันการโจมตีระบบ</h3>
+  <p><b>"อย่าเชื่อข้อมูลจากผู้ใช้"</b> (Never trust user input) — ข้อมูลทุกอย่างที่มาจากฟอร์ม URL คุกกี้ หรือไฟล์ ต้องถูกตรวจและทำความสะอาดก่อนใช้ การโจมตีที่พบบ่อยคือ <b>XSS (Cross-Site Scripting)</b> ที่แฮกเกอร์ฝังโค้ด HTML/JavaScript ลงในข้อมูล เพื่อให้ไปทำงานในเครื่องของผู้ใช้คนอื่น</p>
+  <div data-viz="xss"></div>
+  <div class="table-wrap"><table>
+    <tr><th>ฟังก์ชัน</th><th>หน้าที่</th><th>ใช้เมื่อ</th></tr>
+    <tr><td><code>trim()</code></td><td>ตัดช่องว่างหัวท้าย</td><td>ทุกช่องข้อความ ก่อนตรวจว่าว่างหรือไม่</td></tr>
+    <tr><td><code>htmlspecialchars()</code></td><td>แปลง <code>&lt; &gt; " ' &amp;</code> เป็นรหัสที่แสดงผลเป็นตัวอักษร</td><td><b>ทุกครั้งที่แสดงผลข้อมูลจากผู้ใช้</b> (ป้องกัน XSS)</td></tr>
+    <tr><td><code>(int) $x</code> / <code>intval()</code></td><td>แปลงเป็นจำนวนเต็ม</td><td>รหัส id, จำนวน, หน้าที่</td></tr>
+    <tr><td><code>filter_var($x, FILTER_VALIDATE_EMAIL)</code></td><td>ตรวจรูปแบบอีเมล</td><td>ช่องอีเมล</td></tr>
+    <tr><td><code>in_array($x, [...], true)</code></td><td>ตรวจว่าค่าอยู่ในรายการที่อนุญาต (Whitelist)</td><td>select, radio</td></tr>
+    <tr><td>Prepared Statement</td><td>ป้องกัน SQL Injection</td><td>ทุกคำสั่ง SQL (หน่วยที่ 4)</td></tr>
+  </table></div>
+
+  <h3 id="s3-2-2">3.2.2 การใช้คลังคำสั่งตรวจสอบรูปแบบข้อมูลด้วยนิพจน์ทั่วไป</h3>
+  <p><b>นิพจน์ทั่วไป (Regular Expression หรือ Regex)</b> คือ ภาษาสำหรับบรรยาย "รูปแบบ" ของข้อความ เช่น เบอร์มือถือต้องขึ้นต้นด้วย 06/08/09 และมี 10 หลัก ใน PHP ใช้ฟังก์ชัน <code>preg_match()</code> ลองเลือกตัวอย่างและแก้ข้อมูลทดสอบดู</p>
+  <div data-viz="regex"></div>
+  <textarea class="code-src" data-lang="php">
+<?php
+// includes/validate.php — ฟังก์ชันตรวจสอบข้อมูลฝั่งเซิร์ฟเวอร์
+function validateRegistration(array $in): array {
+    $errors = [];
+    $name  = trim($in["fullname"] ?? "");
+    $email = trim($in["email"] ?? "");
+    $phone = trim($in["phone"] ?? "");
+    $code  = trim($in["student_code"] ?? "");
+
+    if (mb_strlen($name) < 2 || mb_strlen($name) > 50) {
+        $errors["fullname"] = "ชื่อต้องยาว 2–50 ตัวอักษร";
+    }
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        $errors["email"] = "รูปแบบอีเมลไม่ถูกต้อง";
+    }
+    if (!preg_match('/^0[689]\d{8}$/', $phone)) {
+        $errors["phone"] = "เบอร์มือถือต้องขึ้นต้นด้วย 06, 08, 09 และมี 10 หลัก";
+    }
+    if (!preg_match('/^\d{11}$/', $code)) {
+        $errors["student_code"] = "รหัสนักศึกษาต้องเป็นตัวเลข 11 หลัก";
+    }
+    return $errors;          // อาร์เรย์ว่าง = ข้อมูลถูกต้องทั้งหมด
+}
+</textarea>
+
+  <!-- ===================================================== -->
+  <h2 id="lab">ใบงานที่ 3: ฟอร์มลงทะเบียนกิจกรรม</h2>
+  <div class="lab">
+    <h4>🧩 คำสั่ง</h4>
+    <ol>
+      <li>สร้างหน้า <code>register.php</code> มีฟอร์ม: ชื่อ-สกุล, รหัสนักศึกษา, อีเมล, เบอร์มือถือ, ระดับชั้น (radio), แผนก (select), ความสนใจ (checkbox), รูปถ่าย (file) และเลือกกิจกรรม</li>
+      <li>ตรวจสอบฝั่งผู้ใช้ด้วย HTML5 และ JavaScript (อย่างน้อย 3 เงื่อนไข) พร้อมแสดงข้อความใต้ช่องที่ผิด</li>
+      <li>ตรวจสอบฝั่งเซิร์ฟเวอร์ด้วยฟังก์ชัน <code>validateRegistration()</code> ใช้ Regex อย่างน้อย 2 รูปแบบ และแสดงค่าเดิมกลับในฟอร์มเมื่อกรอกผิด</li>
+      <li>อัปโหลดรูปถ่ายอย่างปลอดภัย: ตรวจขนาด ≤ 2 MB, นามสกุล jpg/png, ชนิดไฟล์จริง และตั้งชื่อใหม่</li>
+      <li>เมื่อข้อมูลถูกต้อง แสดงหน้าสรุปข้อมูลที่ลงทะเบียน (ใช้ <code>htmlspecialchars</code> ทุกจุด)</li>
+    </ol>
+    <h4>📊 เกณฑ์การประเมิน (20 คะแนน)</h4>
+    <div class="table-wrap rubric"><table>
+      <tr><th>รายการ</th><th class="c">4</th><th class="c">3</th><th class="c">2</th><th class="c">1</th></tr>
+      <tr><td>ออกแบบฟอร์มและเลือกประเภทอินพุต</td><td>ครบ เหมาะสม มี label ทุกช่อง</td><td>ขาด 1–2 ช่อง</td><td>ประเภทไม่เหมาะสม</td><td>ไม่สมบูรณ์</td></tr>
+      <tr><td>ตรวจสอบฝั่งผู้ใช้ (HTML5 + JS)</td><td>ครบ แสดงข้อความชัดเจน</td><td>มีแต่ HTML5</td><td>ตรวจไม่ครบ</td><td>ไม่มี</td></tr>
+      <tr><td>ตรวจสอบฝั่งเซิร์ฟเวอร์ + Regex</td><td>ครบทุกช่อง คืนค่าเดิมในฟอร์ม</td><td>ไม่คืนค่าเดิม</td><td>ตรวจไม่ครบ</td><td>ไม่มี</td></tr>
+      <tr><td>อัปโหลดไฟล์อย่างปลอดภัย</td><td>ตรวจครบ 3 ชั้น ตั้งชื่อใหม่</td><td>ตรวจ 2 ชั้น</td><td>ตรวจ 1 ชั้น</td><td>ไม่ตรวจ</td></tr>
+      <tr><td>ป้องกัน XSS และความเรียบร้อย</td><td>htmlspecialchars ทุกจุด</td><td>ขาด 1–2 จุด</td><td>ขาดหลายจุด</td><td>ไม่ป้องกัน</td></tr>
+    </table></div>
+  </div>
+
+  <!-- ===================================================== -->
+  <h2 id="quiz">แบบทดสอบท้ายหน่วยที่ 3</h2>
+  <div class="quiz">
+    <div class="q" data-a="2"><p>แอตทริบิวต์ใดของ <code>&lt;form&gt;</code> กำหนดว่าจะส่งข้อมูลไปที่ไฟล์ใด</p><ol class="opts"><li>method</li><li>action</li><li>name</li><li>enctype</li></ol><div class="explain">action = ปลายทาง, method = วิธีส่ง</div></div>
+    <div class="q" data-a="4"><p>ฟอร์มที่มีการอัปโหลดไฟล์ ต้องกำหนดค่าใดเพิ่มเติม</p><ol class="opts"><li>method="get"</li><li>target="_blank"</li><li>autocomplete="off"</li><li>enctype="multipart/form-data"</li></ol><div class="explain">การส่งไฟล์ต้องใช้ POST และ enctype="multipart/form-data"</div></div>
+    <div class="q" data-a="1"><p>ฟอร์มเข้าสู่ระบบควรใช้วิธีส่งข้อมูลแบบใด</p><ol class="opts"><li>POST</li><li>GET</li><li>ใช้แบบใดก็ได้</li><li>ส่งผ่านลิงก์</li></ol><div class="explain">GET จะแสดงรหัสผ่านใน URL และประวัติเบราว์เซอร์</div></div>
+    <div class="q" data-a="3"><p>checkbox ที่เลือกได้หลายข้อ ควรตั้ง name อย่างไรเพื่อให้ PHP ได้รับเป็นอาร์เรย์</p><ol class="opts"><li>skills</li><li>skills{}</li><li>skills[]</li><li>$skills</li></ol><div class="explain">ชื่อที่ลงท้ายด้วย [] ทำให้ PHP รวบรวมค่าเป็นอาร์เรย์</div></div>
+    <div class="q" data-a="2"><p>คำสั่งใดใช้ตรวจว่าหน้าเว็บถูกเรียกจากการกดส่งฟอร์มแบบ POST</p><ol class="opts"><li>isset($_GET)</li><li>$_SERVER["REQUEST_METHOD"] === "POST"</li><li>$_FILES["post"]</li><li>header("POST")</li></ol><div class="explain">REQUEST_METHOD บอกวิธีที่ใช้ส่งคำขอ</div></div>
+    <div class="q" data-a="4"><p>ทำไมต้องตั้งชื่อไฟล์ที่อัปโหลดใหม่</p><ol class="opts"><li>เพื่อให้ไฟล์เล็กลง</li><li>เพื่อให้แสดงผลเร็วขึ้น</li><li>เพราะ PHP บังคับ</li><li>ป้องกันไฟล์ซ้ำทับกันและชื่อไฟล์อันตราย</li></ol><div class="explain">ชื่อไฟล์จากผู้ใช้อาจซ้ำหรือมีอักขระอันตราย</div></div>
+    <div class="q" data-a="1"><p>ข้อใดเป็นข้อเท็จจริงเกี่ยวกับการตรวจสอบด้วย JavaScript</p><ol class="opts"><li>ผู้ใช้ข้ามได้ จึงต้องตรวจซ้ำด้วย PHP</li><li>ปลอดภัยที่สุด ไม่ต้องตรวจซ้ำ</li><li>ทำงานบนเซิร์ฟเวอร์</li><li>ใช้แทน Prepared Statement ได้</li></ol><div class="explain">JavaScript ทำงานในเครื่องผู้ใช้ จึงปิดหรือข้ามได้</div></div>
+    <div class="q" data-a="3"><p>คำสั่ง JavaScript ใดใช้ยกเลิกการส่งฟอร์มเมื่อข้อมูลไม่ถูกต้อง</p><ol class="opts"><li>alert()</li><li>return true</li><li>e.preventDefault()</li><li>form.submit()</li></ol><div class="explain">preventDefault() ยกเลิกการทำงานปกติของเหตุการณ์ (การส่งฟอร์ม)</div></div>
+    <div class="q" data-a="2"><p>ฟังก์ชันใดใช้ป้องกันการโจมตีแบบ XSS เมื่อแสดงข้อมูลที่ผู้ใช้กรอก</p><ol class="opts"><li>trim()</li><li>htmlspecialchars()</li><li>strlen()</li><li>password_hash()</li></ol><div class="explain">htmlspecialchars แปลง &lt; &gt; ให้แสดงเป็นตัวอักษร ไม่ถูกตีความเป็นแท็ก</div></div>
+    <div class="q" data-a="4"><p>Regex <code>/^0[689]\d{8}$/</code> ตรงกับข้อมูลใด</p><ol class="opts"><li>021234567</li><li>081-234-5678</li><li>08123456789</li><li>0912345678</li></ol><div class="explain">ขึ้นต้น 0 ตามด้วย 6/8/9 และตัวเลขอีก 8 หลัก รวม 10 หลักพอดี</div></div>
+  </div>
+
+  <nav class="pager">
+    <a href="unit-2.html"><small>← ก่อนหน้า</small>หน่วยที่ 2 โมดูลฟังก์ชันและประมวลผลข้อมูล</a>
+    <a class="next" href="unit-4.html"><small>ถัดไป →</small>หน่วยที่ 4 ฐานข้อมูลและ CRUD</a>
+  </nav>
+</main>
+</div>
+<script src="../../assets/js/engine.js"></script>
+<script src="../../assets/js/web-langs.js"></script>
+<script src="../../assets/js/viz-web.js"></script>
+<script src="../../assets/js/viz-web-data.js"></script>
+<script src="../../assets/js/site.js"></script>
+</body>
+</html>

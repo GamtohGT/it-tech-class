@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IT Tech Class</title>
+<meta name="description" content="เว็บไซต์สื่อการสอนวิชาสาขาเทคโนโลยีสารสนเทศ ระดับ ปวช. พร้อมแอนิเมชันประกอบการเรียนรู้">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html"><span class="brand-logo">IT</span><span>IT Tech Class</span></a>
+  <div class="top-actions">
+    <button class="icon-btn" id="btn-font" title="ปรับขนาดตัวอักษร">A±</button>
+    <button class="icon-btn" id="btn-theme" title="สลับธีมมืด/สว่าง">🌙</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="kicker">สาขาวิชาเทคโนโลยีสารสนเทศ · ระดับ ปวช.</div>
+    <h1>ห้องเรียนออนไลน์ IT Tech Class</h1>
+    <p>สื่อการสอนที่เรียนรู้ผ่านการลงมือทำ เนื้อหาทุกหน่วยมีแอนิเมชันที่กดเล่นทีละขั้นได้ พร้อมโค้ดตัวอย่าง แบบฝึกหัด และแบบทดสอบท้ายหน่วย</p>
+    <div class="chips"><span class="chip">▶ แอนิเมชันทีละขั้น</span><span class="chip">🐍 โค้ด Python</span><span class="chip">📝 แบบทดสอบท้ายหน่วย</span><span class="chip">🧪 ใบงานพร้อมเกณฑ์ประเมิน</span></div>
+  </section>
+
+  <h2>รายวิชา</h2>
+  <div class="grid">
+    <a class="card" href="courses/21900-1002/index.html">
+      <div class="num">DS</div>
+      <div class="meta">รหัสวิชา 21900-1002 · 1-2-2</div>
+      <h3 style="margin:.2em 0 .4em">โครงสร้างข้อมูลและอัลกอริทึมเบื้องต้น</h3>
+      <p class="meta">Array, Linked List, Stack, Queue, Tree, Graph, Sorting, Searching และ Hashing</p>
+      <div class="work">ปูพื้นฐาน Python + 4 หน่วยการเรียนรู้ · แอนิเมชัน 30 ชิ้น</div>
+    </a>
+    <a class="card" href="courses/21901-2003/index.html">
+      <div class="num" style="background:#dff3ef;color:#0f766e">WEB</div>
+      <div class="meta">รหัสวิชา 21901-2003 · 1-4-3 · ปวช.2</div>
+      <h3 style="margin:.2em 0 .4em">การพัฒนาเว็บแอปพลิเคชัน</h3>
+      <p class="meta">PHP, MySQL, ฟอร์ม, CRUD, Cookies, Session, JWT และการทดสอบระบบเพื่อเปิดใช้งานจริง</p>
+      <div class="work">ทบทวน HTML/CSS + 6 หน่วยการเรียนรู้ · ห้องทดลองโค้ดและ SQL จริง</div>
+    </a>
+    <div class="card disabled">
+      <div class="num">+</div>
+      <div class="meta">เร็ว ๆ นี้</div>
+      <h3 style="margin:.2em 0 .4em">รายวิชาถัดไป</h3>
+      <p class="meta">พื้นที่สำหรับเพิ่มรายวิชาอื่นในสาขาเทคโนโลยีสารสนเทศ</p>
+    </div>
+  </div>
+
+  <h2>วิธีใช้เว็บไซต์นี้</h2>
+  <div class="grid">
+    <div class="card"><h3>👩‍🏫 สำหรับครู</h3><p>กดปุ่ม <b>🖥️ นำเสนอ</b> เพื่อซ่อนสารบัญเวลาฉายขึ้นจอ ปุ่ม <b>A±</b> ช่วยขยายตัวอักษรให้นักเรียนแถวหลังมองเห็น ส่วนแอนิเมชันสามารถกดทีละขั้น (◀ ▶) เพื่ออธิบายไปพร้อมกันได้</p></div>
+    <div class="card"><h3>🧑‍🎓 สำหรับนักเรียน</h3><p>อ่านเนื้อหาตามลำดับ ทดลองกดเล่นแอนิเมชันโดยเปลี่ยนค่าเองหลาย ๆ แบบ แล้วทำแบบทดสอบท้ายหน่วยเพื่อตรวจสอบความเข้าใจ</p></div>
+    <div class="card"><h3>💻 ทดลองเขียนโค้ด</h3><p>โค้ดตัวอย่างทั้งหมดเป็นภาษา Python กดปุ่ม <b>คัดลอก</b> แล้วนำไปรันใน VS Code, Thonny หรือ Google Colab ได้ทันที</p></div>
+  </div>
+</main>
+<footer class="foot">IT Tech Class · สื่อการสอนสาขาวิชาเทคโนโลยีสารสนเทศ</footer>
+<script src="assets/js/engine.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>หน่วยที่ 1 โครงสร้างข้อมูลเชิงเส้น</title>
+<meta name="description" content="หน่วยที่ 1 เขียนโปรแกรมจัดการโครงสร้างข้อมูลแบบเชิงเส้น: ADT, อาร์เรย์, ลิงก์ลิสต์, สแต็ก, คิว, Debugger และ Git">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="btn-menu" aria-label="เปิดสารบัญ">☰</button>
+  <a class="brand" href="../../index.html"><span class="brand-logo">IT</span><span>IT Tech Class</span></a>
+  <nav class="crumbs">› <a href="index.html">21900-1002</a> › <span>หน่วยที่ 1</span></nav>
+  <div class="top-actions">
+    <button class="icon-btn hide-sm" id="btn-present" title="โหมดนำเสนอ (ซ่อนสารบัญ)">🖥️ นำเสนอ</button>
+    <button class="icon-btn" id="btn-font" title="ปรับขนาดตัวอักษร">A±</button>
+    <button class="icon-btn" id="btn-theme" title="สลับธีมมืด/สว่าง">🌙</button>
+  </div>
+</header>
+
+<div class="layout">
+<aside class="toc">
+  <h4>หน่วยที่ 1</h4>
+  <nav id="toc-list"></nav>
+  <div class="unit-nav">
+    <h4>หน่วยอื่น</h4>
+    <a href="unit-0.html">หน่วยที่ 0 พื้นฐาน Python</a>
+    <a href="unit-2.html">หน่วยที่ 2 ไม่เชิงเส้น</a>
+    <a href="unit-3.html">หน่วยที่ 3 จัดเรียงและค้นหา</a>
+    <a href="unit-4.html">หน่วยที่ 4 โปรแกรมประยุกต์</a>
+  </div>
+</aside>
+
+<main class="content">
+  <section class="hero">
+    <div class="kicker">หน่วยที่ 1 · 21900-1002</div>
+    <h1>เขียนโปรแกรมจัดการโครงสร้างข้อมูลแบบเชิงเส้น</h1>
+    <p>ผลลัพธ์การเรียนรู้: ประยุกต์ใช้โครงสร้างข้อมูลแบบเชิงเส้นเพื่อพัฒนาโปรแกรมจัดการ เพิ่ม ลบ และค้นหาข้อมูลในงานอาชีพด้านคอมพิวเตอร์ได้อย่างมีประสิทธิภาพ</p>
+    <div class="chips"><span class="chip">ADT</span><span class="chip">Array</span><span class="chip">Linked List</span><span class="chip">Stack</span><span class="chip">Queue</span><span class="chip">Debugger</span><span class="chip">Git</span></div>
+    <a class="dl-btn" href="docs/21900-1002-unit-1.pdf" download="เอกสารประกอบการเรียน-หน่วยที่1.pdf">📄 ดาวน์โหลดเอกสารประกอบการเรียน (PDF)</a>
+  </section>
+
+  <div class="unit-box">
+    <div class="card"><h4>🎯 สมรรถนะประจำหน่วย</h4><ol>
+      <li>แสดงความรู้เกี่ยวกับหลักการจัดการโครงสร้างข้อมูลแบบเชิงเส้นและการนำไปใช้งาน</li>
+      <li>ออกแบบและเขียนโปรแกรมจัดการข้อมูลด้วยโครงสร้างแบบอาร์เรย์และลิงก์ลิสต์ตามคู่มือที่กำหนด</li>
+      <li>เขียนฟังก์ชันการทำงานพื้นฐานของสแต็กและคิวตามอัลกอริทึมที่กำหนด</li>
+      <li>ทดสอบและจัดการซอร์สโค้ดในระบบเวอร์ชันคอนโทรลตามมาตรฐานที่กำหนด</li>
+      <li>ประยุกต์ใช้โครงสร้างข้อมูลแบบเชิงเส้นเพื่อพัฒนาโปรแกรมจัดการข้อมูลในงานอาชีพตามสถานการณ์ที่กำหนด</li>
+    </ol></div>
+    <div class="card"><h4>🧩 ชิ้นงานประจำหน่วย</h4>
+      <p style="margin:0">โปรแกรมระบบจัดการข้อมูลเชิงเส้น (Stack / Queue / LinkedList) พร้อมจัดเก็บซอร์สโค้ดบน Git และทดสอบด้วย Debugger</p>
+      <p class="meta" style="margin-top:8px">ดูรายละเอียดในหัวข้อ <a href="#lab">ใบงาน</a></p>
+    </div>
+  </div>
+
+  <div class="callout tip no-print"><div class="ct">🐍 ยังไม่คล่อง Python?</div><p>ทบทวน <a href="unit-0.html">หน่วยที่ 0 พื้นฐาน Python</a> ได้ตลอด และกดปุ่ม <b>🇹🇭 แปลเป็นภาษาไทย</b> ที่บล็อกโค้ดหรือในแอนิเมชัน เพื่อดูความหมายของโค้ดทีละบรรทัด</p></div>
+
+  <!-- ===================================================== -->
+  <h2 id="s1">1. หลักการของโครงสร้างข้อมูลและข้อมูลแบบนามธรรม</h2>
+  <h3 id="s1-1">1.1 แนวคิดโครงสร้างข้อมูลและชนิดข้อมูลแบบนามธรรม</h3>
+  <p><b>โครงสร้างข้อมูล (Data Structure)</b> คือ วิธีการจัดระเบียบและจัดเก็บข้อมูลในหน่วยความจำของคอมพิวเตอร์ เพื่อให้เราสามารถ <b>เพิ่ม ลบ ค้นหา และแก้ไข</b> ข้อมูลได้สะดวกและรวดเร็ว ส่วน <b>อัลกอริทึม (Algorithm)</b> คือ ขั้นตอนวิธีที่ใช้ทำงานกับข้อมูลเหล่านั้น</p>
+  <div class="callout analogy"><div class="ct">🏠 เปรียบเทียบให้เห็นภาพ</div>
+    <p>ลองนึกถึงการเก็บของในบ้าน — หนังสือเราเรียงบน <b>ชั้นวาง</b> (หยิบเล่มที่ 5 ได้ทันที) จานเราวาง <b>ซ้อนกัน</b> (หยิบใบบนสุดก่อน) คนซื้ออาหารยืน <b>ต่อแถว</b> (มาก่อนได้ก่อน) ส่วนโฟลเดอร์ในคอมพิวเตอร์เก็บเป็น <b>ลำดับชั้น</b> เหมือนกิ่งไม้ — ของแต่ละแบบเหมาะกับวิธีเก็บที่ต่างกัน ข้อมูลในคอมพิวเตอร์ก็เช่นกัน</p>
+  </div>
+  <p>โครงสร้างข้อมูลแบ่งได้เป็น 2 กลุ่มใหญ่ ๆ</p>
+  <div class="table-wrap"><table>
+    <tr><th>ประเภท</th><th>ลักษณะ</th><th>ตัวอย่าง</th></tr>
+    <tr><td><b>เชิงเส้น (Linear)</b></td><td>ข้อมูลเรียงต่อกันเป็นแถว แต่ละตัวมีตัวก่อนหน้าและตัวถัดไปเพียงตัวเดียว</td><td>Array, Linked List, Stack, Queue</td></tr>
+    <tr><td><b>ไม่เชิงเส้น (Non-Linear)</b></td><td>ข้อมูลหนึ่งตัวเชื่อมกับข้อมูลอื่นได้หลายตัว เป็นลำดับชั้นหรือเครือข่าย</td><td>Tree, Graph (เรียนในหน่วยที่ 2)</td></tr>
+  </table></div>
+
+  <h3 id="s1-1-1">1.1.1 ความหมายและลักษณะของข้อมูลแบบนามธรรม (ADT)</h3>
+  <p><b>ชนิดข้อมูลแบบนามธรรม (Abstract Data Type: ADT)</b> คือ การนิยามชนิดข้อมูลโดยบอกเพียงว่า <b>"เก็บข้อมูลอะไร"</b> และ <b>"ทำอะไรกับข้อมูลได้บ้าง"</b> โดย <u>ไม่สนใจ</u> ว่าข้างในเขียนโปรแกรมไว้อย่างไร</p>
+  <div class="callout analogy"><div class="ct">📺 ADT ก็เหมือนรีโมตทีวี</div>
+    <p>เรารู้ว่ากดปุ่ม "เพิ่มเสียง" แล้วเสียงจะดังขึ้น โดยไม่จำเป็นต้องรู้ว่าวงจรไฟฟ้าข้างในทำงานอย่างไร — ADT คือ "ปุ่มบนรีโมต" ส่วนโค้ดที่เขียนจริงคือ "วงจรข้างใน"</p>
+  </div>
+  <p><b>ลักษณะสำคัญของ ADT</b></p>
+  <ul>
+    <li><b>มีข้อมูล (Data)</b> — ระบุว่าเก็บข้อมูลอะไร เช่น รายการตัวเลข รายชื่อนักเรียน</li>
+    <li><b>มีการดำเนินการ (Operations)</b> — ระบุคำสั่งที่ใช้ได้ เช่น เพิ่ม ลบ ค้นหา</li>
+    <li><b>ซ่อนรายละเอียด (Encapsulation / Information Hiding)</b> — ผู้ใช้เรียกผ่านคำสั่งเท่านั้น ไม่ต้องรู้โครงสร้างภายใน</li>
+    <li><b>เปลี่ยนวิธีสร้างได้</b> — Stack ADT เดียวกัน จะสร้างด้วยอาร์เรย์หรือลิงก์ลิสต์ก็ได้ ผู้ใช้ไม่ต้องแก้โค้ดของตัวเอง</li>
+  </ul>
+  <p>ตัวอย่างการนิยาม <b>Stack ADT</b></p>
+  <div class="table-wrap"><table>
+    <tr><th>การดำเนินการ</th><th>ความหมาย</th></tr>
+    <tr><td><code>push(item)</code></td><td>เพิ่มข้อมูลไว้บนสุด</td></tr>
+    <tr><td><code>pop()</code></td><td>นำข้อมูลบนสุดออกและคืนค่า</td></tr>
+    <tr><td><code>peek()</code></td><td>ดูข้อมูลบนสุดโดยไม่นำออก</td></tr>
+    <tr><td><code>is_empty()</code></td><td>ตรวจสอบว่าว่างหรือไม่</td></tr>
+    <tr><td><code>size()</code></td><td>คืนจำนวนข้อมูล</td></tr>
+  </table></div>
+  <p>ในภาษา Python เราสร้าง ADT ได้ด้วย <code>class</code> ผู้ใช้เรียกเพียงเมธอด โดยไม่ต้องรู้ว่าข้างในใช้ list เก็บข้อมูล</p>
+<pre class="code" data-lang="python"><code>class Stack:
+    def __init__(self):
+        self._items = []          # รายละเอียดภายใน (ผู้ใช้ไม่ต้องรู้)
+
+    def push(self, item):
+        self._items.append(item)
+
+    def pop(self):
+        return self._items.pop()
+
+    def peek(self):
+        return self._items[-1]
+
+    def is_empty(self):
+        return len(self._items) == 0
+
+# ผู้ใช้เรียกผ่านการดำเนินการของ ADT เท่านั้น
+s = Stack()
+s.push("A")
+s.push("B")
+print(s.pop())   # B</code></pre>
+
+  <h3 id="s1-1-2">1.1.2 ความแตกต่างระหว่าง Static และ Dynamic Memory Allocation</h3>
+  <p>เมื่อโปรแกรมต้องการเก็บข้อมูล จะต้อง <b>จองหน่วยความจำ (Memory Allocation)</b> ซึ่งมี 2 แบบ</p>
+  <div class="table-wrap"><table>
+    <tr><th>หัวข้อ</th><th>Static (จองแบบคงที่)</th><th>Dynamic (จองแบบพลวัต)</th></tr>
+    <tr><td>เวลาที่จอง</td><td>ตอนเริ่มโปรแกรม / ตอนประกาศตัวแปร</td><td>ขณะโปรแกรมทำงาน เมื่อต้องการใช้</td></tr>
+    <tr><td>ขนาด</td><td>คงที่ เปลี่ยนไม่ได้</td><td>เพิ่ม-ลดได้ตามจริง</td></tr>
+    <tr><td>ตำแหน่งในหน่วยความจำ</td><td>ติดกันเป็นแถว</td><td>กระจายอยู่ที่ไหนก็ได้ เชื่อมด้วยพอยน์เตอร์</td></tr>
+    <tr><td>ข้อดี</td><td>เข้าถึงเร็ว เขียนง่าย</td><td>ไม่เปลืองหน่วยความจำ ขยายได้ไม่จำกัด</td></tr>
+    <tr><td>ข้อเสีย</td><td>จองเกินก็เปลือง จองขาดก็ไม่พอ</td><td>ต้องเก็บพอยน์เตอร์เพิ่ม ต้องคืนหน่วยความจำ</td></tr>
+    <tr><td>ตัวอย่าง</td><td>อาร์เรย์ขนาดคงที่</td><td>ลิงก์ลิสต์ (โหนดสร้างใหม่ทีละตัว)</td></tr>
+  </table></div>
+  <div data-viz="memory"></div>
+  <div class="callout think"><div class="ct">🤔 ลองคิด</div>
+    <p>ถ้าร้านค้าต้องเก็บรายการสินค้าในตะกร้าของลูกค้า ซึ่งบางคนซื้อ 1 ชิ้น บางคนซื้อ 50 ชิ้น ควรใช้การจองหน่วยความจำแบบใด เพราะอะไร?</p>
+  </div>
+
+  <h3 id="s1-2">1.2 การเปรียบเทียบโครงสร้างข้อมูลเชิงเส้น</h3>
+  <h3 id="s1-2-1">1.2.1 ข้อดีและข้อจำกัดของอาร์เรย์เปรียบเทียบกับลิงก์ลิสต์</h3>
+  <div class="two-col">
+    <div class="card"><h4 style="margin-top:0">📦 อาร์เรย์ (Array)</h4>
+      <p>ช่องข้อมูลเรียงติดกัน เหมือน <b>ล็อกเกอร์ที่มีหมายเลข</b></p>
+      <p class="yes">✔ เข้าถึงช่องใดก็ได้ทันทีด้วย index — O(1)</p>
+      <p class="yes">✔ ใช้หน่วยความจำน้อย (ไม่มีพอยน์เตอร์)</p>
+      <p class="no">✘ แทรก/ลบตรงกลางต้องเลื่อนข้อมูล — O(n)</p>
+      <p class="no">✘ ขนาดคงที่ (แบบ Static)</p>
+    </div>
+    <div class="card"><h4 style="margin-top:0">🔗 ลิงก์ลิสต์ (Linked List)</h4>
+      <p>โหนดกระจายอยู่ เชื่อมด้วยพอยน์เตอร์ เหมือน <b>ขบวนรถไฟ</b> หรือ <b>เกมล่าสมบัติ</b></p>
+      <p class="yes">✔ แทรก/ลบได้โดยเปลี่ยนลูกศร ไม่ต้องเลื่อนข้อมูล</p>
+      <p class="yes">✔ ขยายขนาดได้ตามต้องการ</p>
+      <p class="no">✘ เข้าถึงตัวที่ n ต้องเดินจากหัว — O(n)</p>
+      <p class="no">✘ ใช้หน่วยความจำเพิ่มสำหรับพอยน์เตอร์</p>
+    </div>
+  </div>
+  <div class="table-wrap"><table>
+    <tr><th>การดำเนินการ</th><th class="c">อาร์เรย์</th><th class="c">ลิงก์ลิสต์</th></tr>
+    <tr><td>เข้าถึงตัวที่ i</td><td class="c yes">O(1)</td><td class="c no">O(n)</td></tr>
+    <tr><td>เพิ่ม/ลบที่ต้นรายการ</td><td class="c no">O(n)</td><td class="c yes">O(1)</td></tr>
+    <tr><td>เพิ่มต่อท้าย</td><td class="c yes">O(1) ถ้ายังไม่เต็ม</td><td class="c">O(n) / O(1) ถ้ามี tail</td></tr>
+    <tr><td>ค้นหาค่า</td><td class="c">O(n)</td><td class="c">O(n)</td></tr>
+  </table></div>
+  <p class="meta">* สัญลักษณ์ O(1), O(n) เรียกว่า Big-O ใช้บอกว่าเวลาทำงานเพิ่มขึ้นอย่างไรเมื่อข้อมูลมากขึ้น จะเรียนละเอียดในหน่วยที่ 3 — ตอนนี้จำง่าย ๆ ว่า O(1) = เร็วคงที่, O(n) = ช้าลงตามจำนวนข้อมูล</p>
+
+  <h3 id="s1-2-2">1.2.2 มาตรฐานความปลอดภัยในการจัดเก็บรหัสคำสั่งและข้อมูล</h3>
+  <p>นักพัฒนาซอฟต์แวร์มืออาชีพต้องเขียนโปรแกรมให้ <b>ปลอดภัย</b> ทั้งต่อข้อมูลและต่อซอร์สโค้ด ข้อปฏิบัติที่ควรทำเป็นนิสัยมีดังนี้</p>
+  <div class="table-wrap"><table>
+    <tr><th>เรื่อง</th><th>แนวปฏิบัติ</th></tr>
+    <tr><td>ตรวจสอบขอบเขต (Bounds Checking)</td><td>ตรวจ index ก่อนเข้าถึงอาร์เรย์เสมอ ป้องกัน <code>IndexError</code> และการเขียนข้อมูลทับหน่วยความจำส่วนอื่น</td></tr>
+    <tr><td>ตรวจสอบข้อมูลนำเข้า (Input Validation)</td><td>ตรวจชนิดและช่วงของข้อมูลที่ผู้ใช้กรอก ก่อนนำไปประมวลผล</td></tr>
+    <tr><td>ตรวจสอบสถานะก่อนทำงาน</td><td>ตรวจ Overflow ก่อน push, ตรวจ Underflow ก่อน pop, ตรวจ None ก่อนเข้าถึง <code>node.next</code></td></tr>
+    <tr><td>คืนหน่วยความจำ</td><td>ล้างค่าที่ไม่ใช้ (<code>= None</code> / <code>del</code>) ป้องกันหน่วยความจำรั่ว (Memory Leak)</td></tr>
+    <tr><td>ไม่ฝังรหัสผ่านในโค้ด</td><td>ห้ามเขียนรหัสผ่านหรือ API Key ลงในซอร์สโค้ด ให้เก็บในไฟล์ <code>.env</code> และใส่ใน <code>.gitignore</code></td></tr>
+    <tr><td>สำรองและควบคุมเวอร์ชัน</td><td>เก็บโค้ดใน Git และ push ขึ้น GitHub สม่ำเสมอ ตั้ง Repository เป็น Private ถ้าเป็นงานที่ยังไม่เผยแพร่</td></tr>
+    <tr><td>เขียนโค้ดให้อ่านง่าย</td><td>ตั้งชื่อตัวแปรสื่อความหมาย เขียนคอมเมนต์ ทำให้ผู้อื่นตรวจสอบหาจุดบกพร่องได้ง่าย</td></tr>
+  </table></div>
+<pre class="code" data-lang="python"><code>def get_item(arr, index):
+    # ตรวจสอบขอบเขตก่อนเข้าถึงข้อมูลทุกครั้ง
+    if not isinstance(index, int):
+        raise TypeError("index ต้องเป็นจำนวนเต็ม")
+    if index &lt; 0 or index &gt;= len(arr):
+        print("index อยู่นอกขอบเขตของอาร์เรย์")
+        return None
+    return arr[index]
+
+scores = [78, 85, 92]
+print(get_item(scores, 1))    # 85
+print(get_item(scores, 10))   # แจ้งเตือน แทนที่โปรแกรมจะหยุดทำงาน</code></pre>
+
+  <!-- ===================================================== -->
+  <h2 id="s2">2. การจัดการข้อมูลด้วยอาร์เรย์และลิงก์ลิสต์</h2>
+  <h3 id="s2-1">2.1 การเขียนโปรแกรมอาร์เรย์และลิงก์ลิสต์</h3>
+  <p><b>อาร์เรย์</b> เก็บข้อมูลชนิดเดียวกันในช่องที่เรียงติดกัน แต่ละช่องมีหมายเลข <b>index เริ่มที่ 0</b> ในภาษา Python เราใช้ <code>list</code> แทนอาร์เรย์ได้</p>
+<pre class="code" data-lang="python"><code>scores = [12, 25, 7, 40, 18]   # สร้างอาร์เรย์
+print(scores[0])               # 12  เข้าถึงตัวแรก
+print(scores[-1])              # 18  เข้าถึงตัวสุดท้าย
+scores[2] = 99                 # แก้ไขค่า
+scores.insert(1, 50)           # แทรก 50 ที่ index 1 (ข้อมูลด้านหลังเลื่อนไป)
+scores.pop(3)                  # ลบข้อมูลที่ index 3
+print(len(scores))             # จำนวนข้อมูล</code></pre>
+  <p>ลองดูว่าเกิดอะไรขึ้นภายในหน่วยความจำ เมื่อเราแทรกหรือลบข้อมูลในอาร์เรย์ — สังเกตว่าต้อง <b>เลื่อนข้อมูลทีละตัว</b></p>
+  <div data-viz="array"></div>
+
+  <h3 id="s2-1-1">2.1.1 ไวยากรณ์ภาษาสำหรับการสร้าง Pointer และ Node ใน Linked List</h3>
+  <p><b>โหนด (Node)</b> คือกล่องเก็บข้อมูล 1 ชิ้น ประกอบด้วย 2 ส่วน คือ <b>data</b> (ข้อมูล) และ <b>next</b> (พอยน์เตอร์ที่ชี้ไปยังโหนดถัดไป) ส่วน <b>head</b> คือพอยน์เตอร์ที่ชี้โหนดแรกของลิสต์</p>
+  <div class="callout key"><div class="ct">💡 Pointer ในภาษา Python</div>
+    <p>ภาษา C ใช้เครื่องหมาย <code>*</code> สร้างพอยน์เตอร์ แต่ใน Python <b>ตัวแปรทุกตัวเก็บ "การอ้างอิง (Reference)"</b> ไปยังวัตถุอยู่แล้ว ดังนั้น <code>node.next = other_node</code> ก็คือการให้พอยน์เตอร์ชี้ไปยังโหนดอื่นนั่นเอง และค่า <code>None</code> หมายถึง "ไม่ได้ชี้ไปที่ใด" (เทียบเท่า NULL ในภาษา C)</p>
+  </div>
+<pre class="code" data-lang="python"><code>class Node:
+    def __init__(self, data):
+        self.data = data      # ส่วนเก็บข้อมูล
+        self.next = None      # พอยน์เตอร์ชี้โหนดถัดไป (เริ่มต้นยังไม่ชี้ใคร)
+
+# สร้างโหนด 3 โหนด แล้วต่อกันเป็นลิสต์ 10 -> 20 -> 30
+head = Node(10)
+second = Node(20)
+third = Node(30)
+head.next = second
+second.next = third</code></pre>
+  <p><b>Doubly Linked List (ลิงก์ลิสต์สองทาง)</b> เพิ่มพอยน์เตอร์ <code>prev</code> ชี้กลับไปยังโหนดก่อนหน้า ทำให้เดินได้ทั้งไปข้างหน้าและย้อนกลับ (เช่น ปุ่ม Back/Forward ของเบราว์เซอร์ หรือเพลย์ลิสต์เพลง)</p>
+<pre class="code" data-lang="python"><code>class DNode:
+    def __init__(self, data):
+        self.prev = None      # ชี้โหนดก่อนหน้า
+        self.data = data
+        self.next = None      # ชี้โหนดถัดไป</code></pre>
+
+  <h3 id="s2-1-2">2.1.2 ขั้นตอนการท่องไปในลิงก์ลิสต์ (Traversal Algorithm)</h3>
+  <p><b>การท่องลิสต์ (Traversal)</b> คือการเดินผ่านทุกโหนดตั้งแต่ต้นจนจบ เพื่อแสดงผล นับจำนวน หรือค้นหาข้อมูล มีขั้นตอนดังนี้</p>
+  <ol>
+    <li>ให้พอยน์เตอร์ <code>cur</code> ชี้ที่ <code>head</code></li>
+    <li>ขณะที่ <code>cur</code> ไม่ใช่ <code>None</code> ให้ทำงานกับ <code>cur.data</code></li>
+    <li>เลื่อน <code>cur = cur.next</code> ไปโหนดถัดไป แล้วกลับไปข้อ 2</li>
+    <li>เมื่อ <code>cur</code> เป็น <code>None</code> แสดงว่าถึงท้ายลิสต์แล้ว</li>
+  </ol>
+  <div class="callout warn"><div class="ct">⚠️ ข้อควรระวัง</div><p>ห้ามใช้ <code>head</code> เดินเอง (เช่น <code>head = head.next</code>) เพราะจะทำให้ "ทำหัวลิสต์หาย" และเข้าถึงโหนดแรก ๆ ไม่ได้อีกเลย ให้สร้างตัวแปร <code>cur</code> ขึ้นมาเดินแทนเสมอ</p></div>
+  <p>ทดลองกดปุ่ม <b>ท่องลิสต์</b> และ <b>ค้นหา</b> ในแอนิเมชันด้านล่าง สังเกตการเลื่อนของพอยน์เตอร์ <code>cur</code></p>
+  <div data-viz="linkedlist"></div>
+
+  <h3 id="s2-2">2.2 งานเขียนโปรแกรมจัดการโหนด</h3>
+  <h3 id="s2-2-1">2.2.1 ขั้นตอนการแทรก (Insertion) และลบ (Deletion) โหนด</h3>
+  <div class="two-col">
+    <div class="card"><h4 style="margin-top:0">➕ แทรกโหนดหลังโหนด cur</h4>
+      <ol><li>สร้างโหนดใหม่ <code>new_node</code></li><li><code>new_node.next = cur.next</code></li><li><code>cur.next = new_node</code></li></ol>
+      <p class="meta">ต้องทำข้อ 2 ก่อนข้อ 3 เสมอ! ถ้าสลับลำดับ เราจะเสียการเชื่อมต่อกับโหนดที่เหลือ</p>
+    </div>
+    <div class="card"><h4 style="margin-top:0">➖ ลบโหนด cur (โดยมี prev อยู่ก่อนหน้า)</h4>
+      <ol><li>เดินหาโหนดที่จะลบ โดยจำโหนดก่อนหน้าไว้ใน <code>prev</code></li><li><code>prev.next = cur.next</code> (ข้ามโหนดที่จะลบ)</li><li>คืนหน่วยความจำ <code>del cur</code></li></ol>
+      <p class="meta">กรณีลบโหนดแรก ให้ย้าย <code>head = head.next</code></p>
+    </div>
+  </div>
+  <p>โค้ดลิงก์ลิสต์ทางเดียวแบบสมบูรณ์</p>
+<pre class="code" data-lang="python"><code>class Node:
+    def __init__(self, data):
+        self.data = data
+        self.next = None
+
+class LinkedList:
+    def __init__(self):
+        self.head = None
+
+    def insert_head(self, data):          # เพิ่มที่หัว O(1)
+        new_node = Node(data)
+        new_node.next = self.head
+        self.head = new_node
+
+    def insert_tail(self, data):          # เพิ่มที่ท้าย O(n)
+        new_node = Node(data)
+        if self.head is None:
+            self.head = new_node
+            return
+        cur = self.head
+        while cur.next is not None:
+            cur = cur.next
+        cur.next = new_node
+
+    def delete(self, key):                # ลบตามค่า
+        cur, prev = self.head, None
+        while cur is not None and cur.data != key:
+            prev, cur = cur, cur.next
+        if cur is None:
+            print("ไม่พบข้อมูล", key)
+            return
+        if prev is None:
+            self.head = cur.next
+        else:
+            prev.next = cur.next
+        del cur
+
+    def show(self):
+        cur = self.head
+        while cur is not None:
+            print(cur.data, end=" -> ")
+            cur = cur.next
+        print("None")
+
+lst = LinkedList()
+for x in [10, 20, 30]:
+    lst.insert_tail(x)
+lst.insert_head(5)
+lst.delete(20)
+lst.show()      # 5 -> 10 -> 30 -> None</code></pre>
+  <p>ลิงก์ลิสต์สองทาง (Doubly) ต้องปรับพอยน์เตอร์ทั้ง <code>next</code> และ <code>prev</code> ทุกครั้ง ลองสังเกตลูกศรล่างที่ชี้ย้อนกลับ</p>
+  <div data-viz="linkedlist" data-variant="double"></div>
+
+  <h3 id="s2-2-2">2.2.2 การเลือกใช้โครงสร้างข้อมูลให้เหมาะสมกับโจทย์</h3>
+  <div class="table-wrap"><table>
+    <tr><th>สถานการณ์</th><th>โครงสร้างที่เหมาะ</th><th>เหตุผล</th></tr>
+    <tr><td>เก็บคะแนนนักเรียน 40 คน แล้วดูคะแนนเลขที่ใดก็ได้</td><td>Array</td><td>จำนวนแน่นอน ต้องเข้าถึงด้วยเลขที่เร็ว ๆ</td></tr>
+    <tr><td>เพลย์ลิสต์เพลงที่เพิ่ม/ลบเพลงบ่อย และกดเพลงก่อนหน้า/ถัดไปได้</td><td>Doubly Linked List</td><td>แทรก/ลบง่าย เดินได้สองทาง</td></tr>
+    <tr><td>ปุ่ม Undo ในโปรแกรมพิมพ์งาน</td><td>Stack</td><td>ย้อนการกระทำล่าสุดก่อน (LIFO)</td></tr>
+    <tr><td>ระบบเรียกบัตรคิวที่ธนาคาร / คิวงานพิมพ์</td><td>Queue</td><td>มาก่อนได้ก่อน (FIFO)</td></tr>
+    <tr><td>ตรวจสอบวงเล็บ <code>( [ { } ] )</code> ในสูตรว่าเปิด-ปิดครบหรือไม่</td><td>Stack</td><td>วงเล็บที่เปิดล่าสุดต้องปิดก่อน</td></tr>
+  </table></div>
+
+  <!-- ===================================================== -->
+  <h2 id="s3">3. การจำลองการทำงานของสแต็กและคิว</h2>
+  <h3 id="s3-1">3.1 หลักการทำงานของสแต็กและคิว</h3>
+  <h3 id="s3-1-1">3.1.1 หลักการ LIFO ของสแต็กและการตรวจสอบ Stack Overflow</h3>
+  <p><b>สแต็ก (Stack)</b> ทำงานแบบ <b>LIFO (Last In, First Out)</b> — ข้อมูลที่เข้ามาหลังสุดจะถูกนำออกก่อน เพิ่มและนำออกได้ที่ <b>ด้านบน (top)</b> ด้านเดียวเท่านั้น</p>
+  <ul>
+    <li><b>Push</b> — เพิ่มข้อมูลไว้บนสุด</li>
+    <li><b>Pop</b> — นำข้อมูลบนสุดออก</li>
+    <li><b>Stack Overflow</b> — เกิดเมื่อ push ตอนที่สแต็กเต็ม (<code>top == MAX - 1</code>)</li>
+    <li><b>Stack Underflow</b> — เกิดเมื่อ pop ตอนที่สแต็กว่าง (<code>top == -1</code>)</li>
+  </ul>
+  <div data-viz="stack"></div>
+  <div class="callout analogy"><div class="ct">📚 สแต็กในชีวิตจริง</div><p>กองจานในร้านอาหาร, ปุ่ม Undo (Ctrl+Z), ปุ่ม Back ของเบราว์เซอร์, การเรียกฟังก์ชันซ้อนกันในโปรแกรม (Call Stack)</p></div>
+
+  <h3 id="s3-1-2">3.1.2 หลักการ FIFO ของคิวและการตรวจสอบ Queue Full</h3>
+  <p><b>คิว (Queue)</b> ทำงานแบบ <b>FIFO (First In, First Out)</b> — ข้อมูลที่เข้ามาก่อนจะถูกนำออกก่อน เพิ่มข้อมูลที่ <b>ท้ายคิว (rear)</b> และนำออกที่ <b>หัวคิว (front)</b></p>
+  <ul>
+    <li><b>Enqueue</b> — เพิ่มข้อมูลต่อท้ายคิว</li>
+    <li><b>Dequeue</b> — นำข้อมูลหัวคิวออก</li>
+    <li><b>Queue Full</b> — คิวเต็ม (<code>count == MAX</code>) ไม่สามารถ enqueue ได้</li>
+    <li><b>Queue Empty</b> — คิวว่าง (<code>count == 0</code>) ไม่สามารถ dequeue ได้</li>
+  </ul>
+  <p>แอนิเมชันนี้เป็น <b>คิววงกลม (Circular Queue)</b> ซึ่งนำช่องด้านหน้าที่ว่างแล้วกลับมาใช้ใหม่ด้วยการหารเอาเศษ <code>% MAX</code> ทำให้ไม่เปลืองพื้นที่</p>
+  <div data-viz="queue"></div>
+
+  <h3 id="s3-2">3.2 งานเขียนโปรแกรมฟังก์ชันสแต็กและคิว</h3>
+  <h3 id="s3-2-1">3.2.1 การสร้างฟังก์ชัน Push, Pop, Enqueue และ Dequeue</h3>
+<pre class="code" data-lang="python"><code>class ArrayStack:
+    def __init__(self, max_size=5):
+        self.MAX = max_size
+        self.data = [None] * max_size
+        self.top = -1
+
+    def is_full(self):
+        return self.top == self.MAX - 1
+
+    def is_empty(self):
+        return self.top == -1
+
+    def push(self, item):
+        if self.is_full():
+            print("Stack Overflow!")
+            return False
+        self.top += 1
+        self.data[self.top] = item
+        return True
+
+    def pop(self):
+        if self.is_empty():
+            print("Stack Underflow!")
+            return None
+        item = self.data[self.top]
+        self.data[self.top] = None     # คืนหน่วยความจำ
+        self.top -= 1
+        return item
+
+
+class CircularQueue:
+    def __init__(self, max_size=5):
+        self.MAX = max_size
+        self.data = [None] * max_size
+        self.front = 0
+        self.rear = -1
+        self.count = 0
+
+    def enqueue(self, item):
+        if self.count == self.MAX:
+            print("Queue Full!")
+            return False
+        self.rear = (self.rear + 1) % self.MAX
+        self.data[self.rear] = item
+        self.count += 1
+        return True
+
+    def dequeue(self):
+        if self.count == 0:
+            print("Queue Empty!")
+            return None
+        item = self.data[self.front]
+        self.data[self.front] = None   # คืนหน่วยความจำ
+        self.front = (self.front + 1) % self.MAX
+        self.count -= 1
+        return item
+
+
+s = ArrayStack(3)
+for x in ["A", "B", "C", "D"]:   # ตัวที่ 4 จะเกิด Overflow
+    s.push(x)
+print(s.pop(), s.pop())          # C B
+
+q = CircularQueue(3)
+for name in ["ก้อง", "แนน", "บอส"]:
+    q.enqueue(name)
+print(q.dequeue())               # ก้อง (มาก่อน ได้ก่อน)</code></pre>
+  <div class="callout tip"><div class="ct">✅ ใน Python มีของสำเร็จรูปให้ใช้</div><p>สแต็กใช้ <code>list</code> ด้วย <code>append()</code> และ <code>pop()</code> ได้เลย ส่วนคิวควรใช้ <code>collections.deque</code> ด้วย <code>append()</code> และ <code>popleft()</code> เพราะเร็วกว่า <code>list.pop(0)</code> มาก — แต่การเขียนเองช่วยให้เข้าใจหลักการทำงานภายในและการตรวจสอบ Overflow/Full</p></div>
+
+  <h3 id="s3-2-2">3.2.2 การจัดการหน่วยความจำหลังการดึงข้อมูล</h3>
+  <p>เมื่อ pop หรือ dequeue ข้อมูลออกแล้ว ควร <b>ล้างช่องเดิม</b> ให้เป็น <code>None</code> เพราะถ้าปล่อยค่าเดิมค้างไว้ ข้อมูลนั้นจะยังถูกอ้างอิงอยู่และไม่ถูกคืนหน่วยความจำ</p>
+  <ul>
+    <li><b>Python</b> มีระบบ <b>Garbage Collection</b> คืนหน่วยความจำให้อัตโนมัติ เมื่อไม่มีตัวแปรใดอ้างอิงถึงวัตถุนั้นแล้ว — การตั้งค่าเป็น <code>None</code> หรือใช้ <code>del</code> จึงช่วยให้ระบบเก็บกวาดได้</li>
+    <li><b>ภาษา C</b> ต้องคืนหน่วยความจำเองด้วย <code>free()</code> ถ้าลืมจะเกิด <b>Memory Leak</b> (หน่วยความจำรั่ว) โปรแกรมจะกินหน่วยความจำมากขึ้นเรื่อย ๆ</li>
+    <li>ข้อมูลที่เป็นความลับ (เช่น รหัสผ่าน) ควรล้างทิ้งทันทีหลังใช้งาน ไม่ปล่อยค้างไว้ในหน่วยความจำ</li>
+  </ul>
+
+  <!-- ===================================================== -->
+  <h2 id="s4">4. การตรวจสอบและบำรุงรักษาซอฟต์แวร์</h2>
+  <h3 id="s4-1">4.1 เครื่องมือและขั้นตอนการทดสอบระบบ</h3>
+  <h3 id="s4-1-1">4.1.1 การใช้ Debugger ตรวจติดตามค่า Pointer และ Index</h3>
+  <p><b>Debugger</b> คือเครื่องมือที่ช่วยให้เราหยุดโปรแกรมกลางทาง แล้วรันทีละบรรทัดพร้อมดูค่าตัวแปร — เหมือนกับปุ่ม ◀ ▶ ในแอนิเมชันของเรา ขั้นตอนการใช้ Debugger ใน VS Code</p>
+  <ol>
+    <li><b>ตั้ง Breakpoint</b> — คลิกด้านซ้ายของเลขบรรทัดให้เกิดจุดสีแดง โปรแกรมจะหยุดที่บรรทัดนั้น</li>
+    <li><b>เริ่ม Debug</b> — กด <kbd>F5</kbd> แล้วเลือก Python File</li>
+    <li><b>Step Over</b> (<kbd>F10</kbd>) — รันบรรทัดถัดไป, <b>Step Into</b> (<kbd>F11</kbd>) — เข้าไปในฟังก์ชัน, <b>Continue</b> (<kbd>F5</kbd>) — รันต่อจนถึง Breakpoint ถัดไป</li>
+    <li><b>ดูค่าตัวแปร</b> ที่แผง <b>Variables</b> หรือเพิ่มนิพจน์ที่ต้องการติดตามในแผง <b>Watch</b> เช่น <code>cur.data</code>, <code>top</code>, <code>front</code>, <code>rear</code></li>
+  </ol>
+  <p>ถ้าไม่มีคอมพิวเตอร์ เราสามารถติดตามค่าด้วยมือผ่าน <b>ตารางติดตามค่า (Trace Table)</b> ได้ ตัวอย่างการติดตามคิวขนาด 3 ช่อง</p>
+  <div class="table-wrap"><table>
+    <tr><th>คำสั่ง</th><th class="c">front</th><th class="c">rear</th><th class="c">count</th><th>queue</th></tr>
+    <tr><td>(เริ่มต้น)</td><td class="c">0</td><td class="c">-1</td><td class="c">0</td><td>[None, None, None]</td></tr>
+    <tr><td>enqueue("A")</td><td class="c">0</td><td class="c">0</td><td class="c">1</td><td>['A', None, None]</td></tr>
+    <tr><td>enqueue("B")</td><td class="c">0</td><td class="c">1</td><td class="c">2</td><td>['A', 'B', None]</td></tr>
+    <tr><td>dequeue() → 'A'</td><td class="c">1</td><td class="c">1</td><td class="c">1</td><td>[None, 'B', None]</td></tr>
+    <tr><td>enqueue("C")</td><td class="c">1</td><td class="c">2</td><td class="c">2</td><td>[None, 'B', 'C']</td></tr>
+    <tr><td>enqueue("D")</td><td class="c">1</td><td class="c">0</td><td class="c">3</td><td>['D', 'B', 'C'] ← วนกลับ</td></tr>
+  </table></div>
+  <div class="callout think"><div class="ct">🐞 ฝึกหาบั๊ก</div>
+    <p>โค้ดนี้ตั้งใจจะพิมพ์ข้อมูลทุกโหนด แต่โปรแกรมเกิดข้อผิดพลาด <code>AttributeError: 'NoneType' object has no attribute 'data'</code> — ลองใช้ Debugger ติดตามค่า <code>cur</code> ว่าผิดที่บรรทัดใด</p>
+<pre class="code" data-lang="python"><code>cur = head
+while cur.next is not None or cur is not None:
+    print(cur.data)
+    cur = cur.next</code></pre>
+    <p class="meta">คำใบ้: เมื่อ <code>cur</code> เป็น None แล้ว การเรียก <code>cur.next</code> จะเกิดอะไรขึ้น? ควรตรวจเงื่อนไขใดก่อน?</p>
+  </div>
+
+  <h3 id="s4-1-2">4.1.2 การใช้งานระบบควบคุมเวอร์ชัน (Git) และการบันทึกเอกสาร</h3>
+  <p><b>Git</b> คือระบบควบคุมเวอร์ชัน (Version Control System) ที่บันทึกประวัติการแก้ไขโค้ดทุกครั้ง ทำให้ย้อนกลับไปเวอร์ชันเก่าได้ และทำงานร่วมกับเพื่อนในทีมได้โดยไม่ทับงานกัน ส่วน <b>GitHub</b> คือเว็บไซต์สำหรับเก็บ Repository ของ Git บนอินเทอร์เน็ต</p>
+  <div data-viz="git"></div>
+  <div class="table-wrap"><table>
+    <tr><th>คำสั่ง</th><th>หน้าที่</th></tr>
+    <tr><td><code>git init</code></td><td>สร้าง Repository ใหม่ในโฟลเดอร์</td></tr>
+    <tr><td><code>git clone &lt;url&gt;</code></td><td>คัดลอก Repository จาก GitHub มาที่เครื่อง</td></tr>
+    <tr><td><code>git status</code></td><td>ดูสถานะไฟล์ที่ถูกแก้ไข</td></tr>
+    <tr><td><code>git add .</code></td><td>นำไฟล์ที่แก้ไขเข้าสู่ Staging Area</td></tr>
+    <tr><td><code>git commit -m "ข้อความ"</code></td><td>บันทึกเป็นเวอร์ชันใหม่พร้อมคำอธิบาย</td></tr>
+    <tr><td><code>git log --oneline</code></td><td>ดูประวัติการ commit</td></tr>
+    <tr><td><code>git push</code> / <code>git pull</code></td><td>ส่งงานขึ้น / ดึงงานล่าสุดลงจาก GitHub</td></tr>
+  </table></div>
+  <div class="callout tip"><div class="ct">✍️ การเขียน commit message และเอกสารที่ดี</div>
+    <ul>
+      <li>commit บ่อย ๆ ทีละเรื่อง และเขียนข้อความบอกว่า "ทำอะไร" เช่น <code>เพิ่มฟังก์ชัน pop ตรวจสอบ Underflow</code> ไม่ใช่ <code>แก้งาน</code></li>
+      <li>มีไฟล์ <code>README.md</code> อธิบายว่าโปรแกรมทำอะไร วิธีติดตั้ง และวิธีใช้งาน</li>
+      <li>เขียน <b>docstring</b> อธิบายฟังก์ชัน และคอมเมนต์ในจุดที่เข้าใจยาก</li>
+    </ul>
+  </div>
+<pre class="code" data-lang="python"><code>def push(self, item):
+    """เพิ่ม item ไว้บนสุดของสแต็ก
+    คืนค่า True ถ้าสำเร็จ หรือ False ถ้าสแต็กเต็ม (Overflow)
+    """
+    ...</code></pre>
+
+  <!-- ===================================================== -->
+  <h2 id="lab">ใบงานที่ 1: โปรแกรมระบบจัดการข้อมูลเชิงเส้น</h2>
+  <div class="lab">
+    <h4>🧩 สถานการณ์</h4>
+    <p>ร้านกาแฟของวิทยาลัยต้องการโปรแกรมช่วยงาน 3 ส่วน ให้นักเรียนเขียนโปรแกรม Python แบบเมนู (Menu-driven) ดังนี้</p>
+    <ol>
+      <li><b>รายการเมนูเครื่องดื่ม (Linked List)</b> — เพิ่มเมนูใหม่, ลบเมนู, ค้นหาเมนู, แสดงเมนูทั้งหมด</li>
+      <li><b>คิวลูกค้า (Queue)</b> — รับออร์เดอร์เข้าคิว (enqueue), เรียกลูกค้ารับเครื่องดื่ม (dequeue), แจ้งเตือนเมื่อคิวเต็ม (รับได้ 10 คิว)</li>
+      <li><b>ประวัติการยกเลิก (Stack)</b> — เมื่อเรียกลูกค้าผิด สามารถกด "ย้อนกลับ" เพื่อนำลูกค้ากลับเข้าคิวได้</li>
+    </ol>
+    <h4>📋 สิ่งที่ต้องส่ง</h4>
+    <ul>
+      <li>ซอร์สโค้ดบน GitHub อย่างน้อย 5 commit พร้อมไฟล์ README.md</li>
+      <li>ภาพหน้าจอการใช้ Debugger ติดตามค่า <code>front</code>, <code>rear</code> หรือ <code>cur</code> อย่างน้อย 1 ภาพ</li>
+      <li>ตารางทดสอบ (Test Case) อย่างน้อย 6 กรณี รวมกรณีคิวเต็ม คิวว่าง และลบเมนูที่ไม่มีอยู่</li>
+    </ul>
+<pre class="code" data-lang="python"><code># โค้ดเริ่มต้น (Starter Code)
+def main():
+    while True:
+        print("\n=== ระบบร้านกาแฟ ===")
+        print("1. จัดการเมนู  2. รับออร์เดอร์  3. เรียกคิว  4. ย้อนกลับ  0. ออก")
+        choice = input("เลือก: ")
+        if choice == "1":
+            pass   # TODO: เรียกใช้ LinkedList
+        elif choice == "2":
+            pass   # TODO: enqueue
+        elif choice == "3":
+            pass   # TODO: dequeue แล้ว push ลงสแต็กประวัติ
+        elif choice == "4":
+            pass   # TODO: pop จากสแต็ก แล้วนำกลับเข้าคิว
+        elif choice == "0":
+            break
+
+main()</code></pre>
+    <h4>📊 เกณฑ์การประเมิน (20 คะแนน)</h4>
+    <div class="table-wrap rubric"><table>
+      <tr><th>รายการ</th><th class="c">4</th><th class="c">3</th><th class="c">2</th><th class="c">1</th></tr>
+      <tr><td>การทำงานของ Linked List</td><td>ครบทุกฟังก์ชัน ถูกต้อง</td><td>ขาด 1 ฟังก์ชัน</td><td>ขาด 2 ฟังก์ชัน</td><td>ทำงานได้บางส่วน</td></tr>
+      <tr><td>การทำงานของ Stack / Queue</td><td>ถูกต้อง ตรวจ Full/Empty ครบ</td><td>ถูกต้อง ตรวจไม่ครบ</td><td>ผิดพลาดบางกรณี</td><td>ทำงานได้บางส่วน</td></tr>
+      <tr><td>การทดสอบและใช้ Debugger</td><td>Test Case ครบ มีหลักฐาน</td><td>Test Case ไม่ครบ</td><td>ไม่มีหลักฐาน Debugger</td><td>ทดสอบน้อยมาก</td></tr>
+      <tr><td>การใช้ Git และเอกสาร</td><td>≥5 commit, README ครบ</td><td>3–4 commit</td><td>1–2 commit</td><td>ไม่มี README</td></tr>
+      <tr><td>คุณภาพโค้ดและความรับผิดชอบ</td><td>อ่านง่าย มีคอมเมนต์ ส่งตรงเวลา</td><td>อ่านง่ายพอสมควร</td><td>อ่านยาก</td><td>ส่งช้า</td></tr>
+    </table></div>
+  </div>
+
+  <!-- ===================================================== -->
+  <h2 id="quiz">แบบทดสอบท้ายหน่วยที่ 1</h2>
+  <div class="quiz">
+    <div class="q" data-a="2"><p>ข้อใดอธิบายความหมายของ ADT ได้ถูกต้องที่สุด</p><ol class="opts">
+      <li>ชนิดข้อมูลที่เก็บได้เฉพาะตัวเลข</li>
+      <li>การนิยามข้อมูลและการดำเนินการ โดยซ่อนรายละเอียดการสร้างภายใน</li>
+      <li>ภาษาโปรแกรมสำหรับสร้างโครงสร้างข้อมูล</li>
+      <li>หน่วยความจำที่จองไว้ล่วงหน้า</li></ol>
+      <div class="explain">ADT บอกว่า "เก็บอะไร" และ "ทำอะไรได้" โดยไม่บอกว่าเขียนโปรแกรมข้างในอย่างไร</div></div>
+    <div class="q" data-a="3"><p>ข้อใดเป็นลักษณะของ Dynamic Memory Allocation</p><ol class="opts">
+      <li>กำหนดขนาดตายตัวตั้งแต่เริ่มโปรแกรม</li>
+      <li>ข้อมูลต้องอยู่ติดกันในหน่วยความจำเสมอ</li>
+      <li>จองหน่วยความจำขณะโปรแกรมทำงานตามที่ต้องการจริง</li>
+      <li>เข้าถึงข้อมูลด้วย index ได้ทันที</li></ol>
+      <div class="explain">Dynamic จองขณะโปรแกรมทำงาน (Run time) และขยายหรือลดขนาดได้ เช่น การสร้างโหนดของลิงก์ลิสต์</div></div>
+    <div class="q" data-a="1"><p>ถ้าต้องการแทรกข้อมูลที่ตำแหน่งแรกบ่อย ๆ ควรใช้โครงสร้างใด</p><ol class="opts">
+      <li>Linked List</li><li>Array</li><li>ทั้งสองแบบเร็วเท่ากัน</li><li>ใช้ไม่ได้ทั้งสองแบบ</li></ol>
+      <div class="explain">Linked List แทรกที่หัวได้ใน O(1) ด้วยการเปลี่ยนพอยน์เตอร์ ส่วน Array ต้องเลื่อนข้อมูลทั้งหมด O(n)</div></div>
+    <div class="q" data-a="4"><p>ในการแทรกโหนดใหม่หลังโหนด cur ขั้นตอนใดต้องทำก่อน</p><ol class="opts">
+      <li><code>cur.next = new_node</code></li><li><code>head = new_node</code></li><li><code>del cur</code></li><li><code>new_node.next = cur.next</code></li></ol>
+      <div class="explain">ต้องให้โหนดใหม่ชี้ไปยังโหนดถัดไปของ cur ก่อน ไม่อย่างนั้นจะเสียการเชื่อมต่อกับโหนดที่เหลือ</div></div>
+    <div class="q" data-a="2"><p>push A, push B, push C, pop, push D, pop — ข้อมูลที่เหลือในสแต็กจากล่างขึ้นบนคือข้อใด</p><ol class="opts">
+      <li>A, B, C</li><li>A, B</li><li>A, D</li><li>B, D</li></ol>
+      <div class="explain">หลัง push A,B,C → pop ได้ C → push D (A,B,D) → pop ได้ D → เหลือ A, B</div></div>
+    <div class="q" data-a="3"><p>Stack Overflow เกิดขึ้นเมื่อใด</p><ol class="opts">
+      <li>pop ขณะที่สแต็กว่าง</li><li>เปลี่ยนค่า top เป็นค่าลบ</li><li>push ขณะที่สแต็กเต็ม</li><li>peek ขณะที่สแต็กมีข้อมูล</li></ol>
+      <div class="explain">Overflow = ล้น เกิดเมื่อ push ตอน top == MAX - 1 ส่วนการ pop ตอนว่างเรียกว่า Underflow</div></div>
+    <div class="q" data-a="1"><p>enqueue 1, enqueue 2, enqueue 3, dequeue — ค่าที่ได้จาก dequeue คือข้อใด</p><ol class="opts">
+      <li>1</li><li>2</li><li>3</li><li>None</li></ol>
+      <div class="explain">คิวเป็น FIFO ข้อมูลที่เข้าก่อน (1) ออกก่อน</div></div>
+    <div class="q" data-a="2"><p>คิววงกลมขนาด MAX = 5 ถ้า rear = 4 เมื่อ enqueue ค่า rear ใหม่คือข้อใด</p><ol class="opts">
+      <li>5</li><li>0</li><li>4</li><li>-1</li></ol>
+      <div class="explain">rear = (4 + 1) % 5 = 0 วนกลับไปช่องแรก</div></div>
+    <div class="q" data-a="4"><p>ทำไมหลัง pop จึงควรตั้งค่า <code>stack[top] = None</code></p><ol class="opts">
+      <li>เพื่อให้โปรแกรมทำงานเร็วขึ้น 2 เท่า</li><li>เพื่อเพิ่มขนาดของสแต็ก</li><li>เพราะ Python บังคับ</li><li>เพื่อยกเลิกการอ้างอิง ให้ระบบคืนหน่วยความจำได้</li></ol>
+      <div class="explain">ถ้ายังมีการอ้างอิงค้างอยู่ Garbage Collector จะคืนหน่วยความจำไม่ได้</div></div>
+    <div class="q" data-a="3"><p>คำสั่ง Git ใดใช้บันทึกไฟล์ใน Staging Area เป็นเวอร์ชันใหม่</p><ol class="opts">
+      <li><code>git add</code></li><li><code>git push</code></li><li><code>git commit</code></li><li><code>git status</code></li></ol>
+      <div class="explain"><code>git add</code> นำไฟล์เข้า Staging, <code>git commit</code> บันทึกเป็นเวอร์ชัน, <code>git push</code> ส่งขึ้น GitHub</div></div>
+  </div>
+
+  <nav class="pager">
+    <a href="unit-0.html"><small>← ก่อนหน้า</small>หน่วยที่ 0 พื้นฐาน Python</a>
+    <a class="next" href="unit-2.html"><small>ถัดไป →</small>หน่วยที่ 2 โครงสร้างข้อมูลแบบไม่เชิงเส้น</a>
+  </nav>
+</main>
+</div>
+<script src="../../assets/js/engine.js"></script>
+<script src="../../assets/js/viz-linear.js"></script>
+<script src="../../assets/js/site.js"></script>
+</body>
+</html>

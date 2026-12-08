@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>หน่วยที่ 3 จัดเรียงและค้นหา</title>
+<meta name="description" content="หน่วยที่ 3 พัฒนาโปรแกรมอัลกอริทึมการจัดเรียงและค้นหาข้อมูล: Sorting, Big-O, Binary Search, Hashing">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="btn-menu" aria-label="เปิดสารบัญ">☰</button>
+  <a class="brand" href="../../index.html"><span class="brand-logo">IT</span><span>IT Tech Class</span></a>
+  <nav class="crumbs">› <a href="index.html">21900-1002</a> › <span>หน่วยที่ 3</span></nav>
+  <div class="top-actions">
+    <button class="icon-btn hide-sm" id="btn-present" title="โหมดนำเสนอ (ซ่อนสารบัญ)">🖥️ นำเสนอ</button>
+    <button class="icon-btn" id="btn-font" title="ปรับขนาดตัวอักษร">A±</button>
+    <button class="icon-btn" id="btn-theme" title="สลับธีมมืด/สว่าง">🌙</button>
+  </div>
+</header>
+
+<div class="layout">
+<aside class="toc">
+  <h4>หน่วยที่ 3</h4>
+  <nav id="toc-list"></nav>
+  <div class="unit-nav">
+    <h4>หน่วยอื่น</h4>
+    <a href="unit-0.html">หน่วยที่ 0 พื้นฐาน Python</a>
+    <a href="unit-1.html">หน่วยที่ 1 เชิงเส้น</a>
+    <a href="unit-2.html">หน่วยที่ 2 ไม่เชิงเส้น</a>
+    <a href="unit-4.html">หน่วยที่ 4 โปรแกรมประยุกต์</a>
+  </div>
+</aside>
+
+<main class="content">
+  <section class="hero">
+    <div class="kicker">หน่วยที่ 3 · 21900-1002</div>
+    <h1>พัฒนาโปรแกรมอัลกอริทึมการจัดเรียงและค้นหาข้อมูล</h1>
+    <p>ผลลัพธ์การเรียนรู้: เลือกใช้อัลกอริทึมการจัดเรียงและค้นหาข้อมูลที่มีประสิทธิภาพสูงในการพัฒนาระบบประมวลผลข้อมูลขนาดใหญ่เพื่อลดเวลาการทำงาน</p>
+    <div class="chips"><span class="chip">Bubble</span><span class="chip">Selection</span><span class="chip">Insertion</span><span class="chip">Quick</span><span class="chip">Merge</span><span class="chip">Big-O</span><span class="chip">Binary Search</span><span class="chip">Hashing</span></div>
+    <a class="dl-btn" href="docs/21900-1002-unit-3.pdf" download="เอกสารประกอบการเรียน-หน่วยที่3.pdf">📄 ดาวน์โหลดเอกสารประกอบการเรียน (PDF)</a>
+  </section>
+
+  <div class="unit-box">
+    <div class="card"><h4>🎯 สมรรถนะประจำหน่วย</h4><ol>
+      <li>แสดงความรู้เกี่ยวกับหลักการจัดเรียงและการค้นหาข้อมูลด้วยอัลกอริทึมต่าง ๆ</li>
+      <li>พัฒนาโปรแกรมการค้นหาข้อมูลโดยใช้อัลกอริทึม Linear และ Binary Search ตามขั้นตอนที่กำหนด</li>
+      <li>จัดทำรายงานเปรียบเทียบประสิทธิภาพซอฟต์แวร์และบำรุงรักษาซอร์สโค้ดตามมาตรฐาน</li>
+      <li>เลือกใช้อัลกอริทึมการจัดเรียงและค้นหาข้อมูลเพื่อประมวลผลข้อมูลขนาดใหญ่ตามเงื่อนไขที่กำหนด</li>
+    </ol></div>
+    <div class="card"><h4>🧩 ชิ้นงานประจำหน่วย</h4>
+      <p style="margin:0">โปรแกรมทดสอบและเปรียบเทียบประสิทธิภาพอัลกอริทึมการจัดเรียงและค้นหา พร้อมรายงานผลการทดสอบ</p>
+      <p class="meta" style="margin-top:8px">ดูรายละเอียดในหัวข้อ <a href="#lab">ใบงาน</a></p>
+    </div>
+  </div>
+
+  <div class="callout tip no-print"><div class="ct">🐍 ยังไม่คล่อง Python?</div><p>ทบทวน <a href="unit-0.html">หน่วยที่ 0 พื้นฐาน Python</a> ได้ตลอด และกดปุ่ม <b>🇹🇭 แปลเป็นภาษาไทย</b> ที่บล็อกโค้ดหรือในแอนิเมชัน เพื่อดูความหมายของโค้ดทีละบรรทัด</p></div>
+
+  <!-- ===================================================== -->
+  <h2 id="s1">1. อัลกอริทึมการจัดเรียงข้อมูล</h2>
+  <p><b>การจัดเรียงข้อมูล (Sorting)</b> คือ การนำข้อมูลมาเรียงตามลำดับ จากน้อยไปมาก (Ascending) หรือจากมากไปน้อย (Descending) ข้อมูลที่เรียงแล้วจะค้นหาได้เร็วขึ้นมาก (เช่น สมุดโทรศัพท์ พจนานุกรม รายชื่อนักเรียนตามเลขที่) และเป็นเงื่อนไขของ Binary Search</p>
+
+  <h3 id="s1-1">1.1 หลักการจัดเรียงข้อมูลพื้นฐาน</h3>
+  <h3 id="s1-1-1">1.1.1 การทำงานของ Bubble, Selection และ Insertion Sort</h3>
+
+  <h4>🫧 Bubble Sort (การเรียงแบบฟองสบู่)</h4>
+  <p>เปรียบเทียบข้อมูล <b>ทีละคู่ที่อยู่ติดกัน</b> ถ้าตัวหน้ามากกว่าตัวหลังให้สลับ ทำซ้ำไปเรื่อย ๆ ค่าที่มากที่สุดจะค่อย ๆ "ลอย" ไปอยู่ท้ายสุดเหมือนฟองอากาศที่ลอยขึ้นผิวน้ำ จบแต่ละรอบจะได้ค่ามากสุดไปอยู่ท้ายเพิ่มอีก 1 ตัว</p>
+  <div data-viz="sort" data-algo="bubble"></div>
+
+  <h4>🎯 Selection Sort (การเรียงแบบเลือก)</h4>
+  <p>แต่ละรอบ <b>ค้นหาค่าที่น้อยที่สุด</b> ในส่วนที่ยังไม่ได้เรียง แล้ว <b>สลับ</b> มาไว้ตำแหน่งแรกของส่วนนั้น เหมือนการเลือกนักเรียนที่เตี้ยที่สุดออกมายืนหน้าแถวทีละคน</p>
+  <div data-viz="sort" data-algo="selection"></div>
+
+  <h4>🃏 Insertion Sort (การเรียงแบบแทรก)</h4>
+  <p>หยิบข้อมูลทีละตัว (key) แล้ว <b>แทรก</b> เข้าไปในตำแหน่งที่ถูกต้องของส่วนที่เรียงแล้วด้านซ้าย เหมือนการ <b>เรียงไพ่ในมือ</b> — หยิบไพ่ใบใหม่แล้วเสียบเข้าตำแหน่งที่ถูกต้อง ทำงานได้เร็วมากเมื่อข้อมูลเกือบเรียงแล้ว</p>
+  <div data-viz="sort" data-algo="insertion"></div>
+
+  <h3 id="s1-1-2">1.1.2 การทำงานของ Quick Sort และ Merge Sort (Divide and Conquer)</h3>
+  <p><b>Divide and Conquer (แบ่งแยกและเอาชนะ)</b> คือ แนวคิดการแก้ปัญหาใหญ่ด้วยการ <b>แบ่ง</b> เป็นปัญหาย่อย → <b>แก้</b> ปัญหาย่อยด้วยวิธีเดิม (มักใช้ Recursion) → <b>รวม</b> ผลลัพธ์ อัลกอริทึมกลุ่มนี้เร็วกว่ากลุ่มแรกมากเมื่อข้อมูลมีจำนวนมาก</p>
+
+  <h4>⚡ Quick Sort</h4>
+  <p>เลือกข้อมูล 1 ตัวเป็น <b>Pivot (ตัวหลัก)</b> แล้วจัดข้อมูลให้ <b>ค่าที่น้อยกว่า Pivot อยู่ทางซ้าย</b> และ <b>ค่าที่มากกว่าอยู่ทางขวา</b> (เรียกว่า Partition) จากนั้นทำแบบเดียวกันกับฝั่งซ้ายและขวา จนแต่ละส่วนเหลือข้อมูลตัวเดียว</p>
+  <div data-viz="sort" data-algo="quick"></div>
+
+  <h4>🔀 Merge Sort</h4>
+  <p><b>แบ่งครึ่ง</b> ข้อมูลไปเรื่อย ๆ จนเหลือส่วนละ 1 ตัว (ข้อมูลตัวเดียวถือว่าเรียงแล้ว) จากนั้น <b>รวม (Merge)</b> ส่วนที่เรียงแล้วสองส่วนเข้าด้วยกันโดยหยิบค่าที่น้อยกว่าจากหัวของแต่ละส่วน — ได้ O(n log n) เสมอ แต่ต้องใช้หน่วยความจำเพิ่มสำหรับ temp</p>
+  <div data-viz="sort" data-algo="merge"></div>
+
+  <p>หรือเลือกอัลกอริทึมใดก็ได้ แล้วใช้ข้อมูลชุดเดียวกันเปรียบเทียบจำนวนครั้งที่เปรียบเทียบและสลับ</p>
+  <div data-viz="sort" data-title="ทดลองเปรียบเทียบอัลกอริทึมการจัดเรียงด้วยข้อมูลชุดเดียวกัน"></div>
+
+<pre class="code" data-lang="python"><code>def bubble_sort(a):
+    n = len(a)
+    for i in range(n - 1):
+        swapped = False
+        for j in range(n - 1 - i):
+            if a[j] &gt; a[j + 1]:
+                a[j], a[j + 1] = a[j + 1], a[j]
+                swapped = True
+        if not swapped:          # ไม่มีการสลับเลย แสดงว่าเรียงแล้ว
+            break
+
+def quick_sort(a):
+    if len(a) &lt;= 1:
+        return a
+    pivot = a[len(a) // 2]
+    left  = [x for x in a if x &lt; pivot]
+    mid   = [x for x in a if x == pivot]
+    right = [x for x in a if x &gt; pivot]
+    return quick_sort(left) + mid + quick_sort(right)
+
+def merge_sort(a):
+    if len(a) &lt;= 1:
+        return a
+    mid = len(a) // 2
+    left, right = merge_sort(a[:mid]), merge_sort(a[mid:])
+    result, i, j = [], 0, 0
+    while i &lt; len(left) and j &lt; len(right):
+        if left[i] &lt;= right[j]:
+            result.append(left[i]); i += 1
+        else:
+            result.append(right[j]); j += 1
+    return result + left[i:] + right[j:]
+
+data = [38, 27, 43, 3, 9, 82, 10]
+print(quick_sort(data))     # [3, 9, 10, 27, 38, 43, 82]
+print(merge_sort(data))</code></pre>
+
+  <h3 id="s1-2">1.2 การวัดประสิทธิภาพอัลกอริทึม</h3>
+  <h3 id="s1-2-1">1.2.1 สัญลักษณ์ Big-O Notation สำหรับระบุประสิทธิภาพ</h3>
+  <p><b>Big-O Notation</b> บอกว่าเมื่อข้อมูลมีขนาด n จำนวนขั้นตอนของอัลกอริทึม <b>เพิ่มขึ้นในอัตราใด</b> โดยดูกรณีที่แย่ที่สุด (Worst Case) และตัดค่าคงที่ทิ้ง เช่น 3n² + 5n + 2 เขียนเป็น O(n²)</p>
+  <div class="callout analogy"><div class="ct">📦 เปรียบเทียบให้เห็นภาพ: ส่งไฟล์ให้เพื่อน</div>
+    <p>ส่งไฟล์ผ่านอินเทอร์เน็ต — ไฟล์ใหญ่ขึ้นก็ใช้เวลานานขึ้นตาม = <b>O(n)</b> · ขับรถเอาฮาร์ดดิสก์ไปให้ — จะมีไฟล์ 1 GB หรือ 1,000 GB ก็ใช้เวลาเท่าเดิม = <b>O(1)</b></p>
+  </div>
+  <p>วิธีประเมิน Big-O จากโค้ดแบบง่าย: <b>ดูจำนวนชั้นของลูปที่วนตามขนาดข้อมูล</b></p>
+<pre class="code" data-lang="python"><code>x = a[0]                       # O(1)  ทำครั้งเดียว ไม่ขึ้นกับ n
+
+for i in range(n):             # O(n)  ลูปชั้นเดียว
+    print(a[i])
+
+for i in range(n):             # O(n²) ลูปซ้อน 2 ชั้น
+    for j in range(n):
+        print(a[i], a[j])
+
+while n &gt; 1:                   # O(log n) ข้อมูลลดลงครึ่งหนึ่งทุกรอบ
+    n = n // 2</code></pre>
+  <div data-viz="bigo"></div>
+  <div class="table-wrap"><table>
+    <tr><th>อัลกอริทึม</th><th class="c">ดีสุด</th><th class="c">เฉลี่ย</th><th class="c">แย่สุด</th><th class="c">หน่วยความจำเพิ่ม</th><th>ข้อสังเกต</th></tr>
+    <tr><td>Bubble Sort</td><td class="c">O(n)</td><td class="c">O(n²)</td><td class="c">O(n²)</td><td class="c">O(1)</td><td>เข้าใจง่าย แต่ช้า</td></tr>
+    <tr><td>Selection Sort</td><td class="c">O(n²)</td><td class="c">O(n²)</td><td class="c">O(n²)</td><td class="c">O(1)</td><td>สลับน้อยครั้ง</td></tr>
+    <tr><td>Insertion Sort</td><td class="c">O(n)</td><td class="c">O(n²)</td><td class="c">O(n²)</td><td class="c">O(1)</td><td>ดีมากกับข้อมูลน้อย/เกือบเรียง</td></tr>
+    <tr><td>Quick Sort</td><td class="c">O(n log n)</td><td class="c">O(n log n)</td><td class="c">O(n²)</td><td class="c">O(log n)</td><td>เร็วที่สุดในทางปฏิบัติ</td></tr>
+    <tr><td>Merge Sort</td><td class="c">O(n log n)</td><td class="c">O(n log n)</td><td class="c">O(n log n)</td><td class="c">O(n)</td><td>เร็วคงที่ทุกกรณี</td></tr>
+  </table></div>
+  <div class="callout tip"><div class="ct">🐍 Python ใช้อะไร?</div><p>คำสั่ง <code>sorted()</code> และ <code>list.sort()</code> ของ Python ใช้อัลกอริทึม <b>Timsort</b> ซึ่งผสมระหว่าง Merge Sort กับ Insertion Sort ได้ O(n log n) — ในงานจริงควรใช้คำสั่งสำเร็จรูป แต่การเขียนเองช่วยให้เข้าใจหลักการและเลือกใช้ได้ถูกต้อง</p></div>
+
+  <h3 id="s1-2-2">1.2.2 การวัดระยะเวลาการทำงาน (Execution Time Measurement)</h3>
+  <p>นอกจากการประเมินด้วย Big-O แล้ว เรายังวัด <b>เวลาจริง</b> ได้ด้วยการจับเวลาก่อนและหลังการทำงาน ใน Python ใช้ <code>time.perf_counter()</code> ซึ่งแม่นยำสูง</p>
+<pre class="code" data-lang="python"><code>import random, time
+
+def measure(sort_func, data):
+    arr = data.copy()                  # ใช้ข้อมูลชุดเดียวกันทุกอัลกอริทึม
+    start = time.perf_counter()
+    sort_func(arr)
+    end = time.perf_counter()
+    return (end - start) * 1000        # แปลงเป็นมิลลิวินาที
+
+for n in [1000, 2000, 4000]:
+    data = [random.randint(1, 100000) for _ in range(n)]
+    t1 = measure(bubble_sort, data)
+    t2 = measure(sorted, data)
+    print(f"n={n:5d}  Bubble = {t1:8.2f} ms   sorted() = {t2:6.3f} ms")</code></pre>
+  <div class="callout warn"><div class="ct">⚠️ วัดให้ยุติธรรม</div><ul style="margin:0"><li>ใช้ข้อมูล <b>ชุดเดียวกัน</b> กับทุกอัลกอริทึม (ใช้ <code>.copy()</code>)</li><li>วัด <b>หลายครั้งแล้วหาค่าเฉลี่ย</b> เพราะคอมพิวเตอร์อาจทำงานอื่นแทรก</li><li>ทดสอบหลายขนาดข้อมูล เพื่อดู <b>แนวโน้ม</b> ไม่ใช่ดูตัวเลขเดียว</li><li>บันทึกสเปกเครื่องที่ใช้ทดสอบไว้ในรายงาน</li></ul></div>
+  <p>ลองกดปุ่มด้านล่างเพื่อวัดเวลาจริงบนเครื่องของนักเรียนเอง (ใช้ JavaScript ในเบราว์เซอร์ ตัวเลขจะเร็วกว่า Python แต่แนวโน้มเหมือนกัน)</p>
+  <div data-viz="bench"></div>
+
+  <!-- ===================================================== -->
+  <h2 id="s2">2. อัลกอริทึมการค้นหาข้อมูล</h2>
+  <h3 id="s2-1">2.1 หลักการค้นหาข้อมูล</h3>
+  <h3 id="s2-1-1">2.1.1 การค้นหาแบบ Sequential Search และ Binary Search</h3>
+  <div class="two-col">
+    <div class="card"><h4 style="margin-top:0">🔍 Sequential Search (Linear Search)</h4>
+      <p>ตรวจทีละตัว <b>ตั้งแต่ตัวแรกจนถึงตัวสุดท้าย</b> จนกว่าจะพบ เหมือนการหาเพื่อนในห้องโดยเดินดูทีละโต๊ะ</p>
+      <p class="yes">✔ ใช้กับข้อมูลที่ไม่เรียงก็ได้ เขียนง่าย</p>
+      <p class="no">✘ ช้า O(n) — ข้อมูล 1 ล้านตัว อาจต้องตรวจ 1 ล้านครั้ง</p></div>
+    <div class="card"><h4 style="margin-top:0">✂️ Binary Search</h4>
+      <p>ดู <b>ตัวตรงกลาง</b> ถ้ายังไม่ใช่ ให้ตัดครึ่งที่ไม่มีทางเป็นคำตอบทิ้ง แล้วทำซ้ำ เหมือนการ <b>เปิดพจนานุกรม</b> หรือเกมทายตัวเลข "มากไป/น้อยไป"</p>
+      <p class="yes">✔ เร็วมาก O(log n) — ข้อมูล 1 ล้านตัว ตรวจไม่เกิน 20 ครั้ง</p>
+      <p class="no">✘ ข้อมูลต้องเรียงลำดับแล้วเท่านั้น</p></div>
+  </div>
+  <div data-viz="search" data-algo="seq"></div>
+  <div data-viz="search" data-algo="binary"></div>
+<pre class="code" data-lang="python"><code>def sequential_search(a, target):
+    for i in range(len(a)):
+        if a[i] == target:
+            return i
+    return -1
+
+def binary_search(a, target):
+    low, high = 0, len(a) - 1
+    while low &lt;= high:
+        mid = (low + high) // 2
+        if a[mid] == target:
+            return mid
+        elif a[mid] &lt; target:
+            low = mid + 1
+        else:
+            high = mid - 1
+    return -1
+
+scores = [5, 12, 19, 23, 37, 41, 56, 68, 74, 89]
+print(binary_search(scores, 41))   # 5
+print(binary_search(scores, 40))   # -1</code></pre>
+
+  <h3 id="s2-1-2">2.1.2 เงื่อนไขการเตรียมข้อมูลก่อนทำ Binary Search</h3>
+  <ol>
+    <li><b>ข้อมูลต้องเรียงลำดับแล้ว</b> — ถ้าข้อมูลไม่เรียง Binary Search จะตัดครึ่งผิดฝั่งและให้ผลลัพธ์ผิด จึงต้องเรียงก่อนด้วย <code>sorted()</code> หรืออัลกอริทึมในหัวข้อที่ 1</li>
+    <li><b>เข้าถึงข้อมูลด้วย index ได้ทันที</b> — ต้องเก็บในอาร์เรย์/ลิสต์ (ใช้กับลิงก์ลิสต์ไม่ได้ผล เพราะเข้าถึงตัวกลางต้องเดินทีละโหนด)</li>
+    <li><b>ข้อมูลไม่เปลี่ยนบ่อย</b> — ถ้าเพิ่ม/ลบบ่อยมาก ต้องเรียงใหม่ทุกครั้งซึ่งเสียเวลา อาจใช้ BST หรือ Hash Table แทน</li>
+  </ol>
+  <div class="callout think"><div class="ct">🤔 ลองคิด: คุ้มไหมที่ต้องเรียงก่อน?</div><p>การเรียงใช้เวลา O(n log n) ซึ่งช้ากว่าค้นหาแบบ Sequential เพียงครั้งเดียว O(n) — แต่ถ้าเรียงครั้งเดียวแล้วค้นหา <b>หลายพันครั้ง</b> ล่ะ? แบบไหนรวมแล้วเร็วกว่า</p></div>
+
+  <h3 id="s2-2">2.2 งานประยุกต์ใช้ Hashing</h3>
+  <h3 id="s2-2-1">2.2.1 การใช้ Hash Table สำหรับการค้นหาความเร็วสูง</h3>
+  <p><b>Hash Table (ตารางแฮช)</b> คือ โครงสร้างข้อมูลที่ใช้ <b>ฟังก์ชันแฮช (Hash Function)</b> แปลงคีย์ให้เป็นตำแหน่ง (index) ในตาราง ทำให้เพิ่มและค้นหาข้อมูลได้เร็วมาก <b>O(1) โดยเฉลี่ย</b> ไม่ต้องไล่ดูทีละตัว และไม่ต้องเรียงลำดับ</p>
+  <div class="callout analogy"><div class="ct">🔐 เปรียบเหมือนตู้ล็อกเกอร์</div><p>ถ้ากฎคือ "เลขท้ายของรหัสนักศึกษา = หมายเลขล็อกเกอร์" นักเรียนรหัส 66123 จะไปที่ล็อกเกอร์ 3 ได้ทันทีโดยไม่ต้องเปิดดูทุกตู้ — กฎนี้ก็คือฟังก์ชันแฮช <code>h(key) = key % 10</code></p></div>
+  <p>ฟังก์ชันแฮชที่ดีควร <b>คำนวณเร็ว</b>, <b>ให้ผลเหมือนเดิมเสมอสำหรับคีย์เดียวกัน</b> และ <b>กระจายคีย์ไปทั่วตาราง</b> ส่วน <code>dict</code> และ <code>set</code> ของ Python ก็คือ Hash Table นั่นเอง</p>
+<pre class="code" data-lang="python"><code># dict ของ Python คือ Hash Table — ค้นหาด้วยคีย์ได้ทันที O(1)
+students = {
+    "66001": "สมชาย",
+    "66002": "สมหญิง",
+    "66003": "มานะ",
+}
+print(students["66002"])          # สมหญิง
+print("66009" in students)        # False
+
+# ฟังก์ชันแฮชสำหรับข้อความแบบง่าย: รวมรหัสตัวอักษรแล้วหารเอาเศษ
+def hash_str(text, size):
+    return sum(ord(ch) for ch in text) % size
+
+print(hash_str("cat", 7))</code></pre>
+
+  <h3 id="s2-2-2">2.2.2 การจัดการปัญหาการชนกันของคีย์ (Hash Collision)</h3>
+  <p><b>การชนกัน (Collision)</b> เกิดเมื่อคีย์ต่างกันแต่ฟังก์ชันแฮชให้ตำแหน่งเดียวกัน เช่น 15 % 7 = 1 และ 22 % 7 = 1 วิธีแก้ที่นิยมมี 2 วิธี</p>
+  <div class="two-col">
+    <div class="card"><h4 style="margin-top:0">🔗 Separate Chaining</h4><p>แต่ละช่องในตารางเก็บเป็น <b>ลิสต์</b> คีย์ที่ชนกันก็ต่อท้ายลิสต์ในช่องนั้นไปเรื่อย ๆ</p><p class="meta">ข้อดี: เก็บได้ไม่จำกัด · ข้อเสีย: ถ้าชนบ่อย ลิสต์ยาว ค้นหาช้าลง</p></div>
+    <div class="card"><h4 style="margin-top:0">➡️ Open Addressing (Linear Probing)</h4><p>ถ้าช่องที่คำนวณได้ไม่ว่าง ให้ <b>ขยับไปช่องถัดไป</b> <code>(idx + 1) % SIZE</code> จนกว่าจะเจอช่องว่าง</p><p class="meta">ข้อดี: ไม่ต้องใช้ลิสต์ · ข้อเสีย: เก็บได้ไม่เกินขนาดตาราง และข้อมูลมักจับกลุ่มกัน</p></div>
+  </div>
+  <div data-viz="hash"></div>
+  <div class="callout tip"><div class="ct">💡 ลดการชนกัน</div><p>ใช้ขนาดตารางเป็น <b>จำนวนเฉพาะ</b> (เช่น 7, 11, 101) และไม่ให้ตารางแน่นเกินไป — เมื่อข้อมูลเกิน 70% ของตาราง (Load Factor &gt; 0.7) ควรขยายตารางแล้วแฮชใหม่ (Rehashing)</p></div>
+
+  <!-- ===================================================== -->
+  <h2 id="s3">3. การสรุปผลและรายงานประสิทธิภาพ</h2>
+  <h3 id="s3-1">3.1 การประเมินผลและการบำรุงรักษา</h3>
+  <h3 id="s3-1-1">3.1.1 รูปแบบการเขียนรายงานผลการทดสอบประสิทธิภาพ</h3>
+  <p>รายงานผลการทดสอบประสิทธิภาพ (Performance Test Report) ควรมีหัวข้อดังนี้</p>
+  <div class="table-wrap"><table>
+    <tr><th>หัวข้อ</th><th>รายละเอียดที่ต้องเขียน</th></tr>
+    <tr><td>1. วัตถุประสงค์</td><td>ต้องการเปรียบเทียบอะไร เช่น "เปรียบเทียบเวลาการเรียงข้อมูลของ 5 อัลกอริทึม"</td></tr>
+    <tr><td>2. สภาพแวดล้อมการทดสอบ</td><td>สเปกเครื่อง (CPU, RAM), ระบบปฏิบัติการ, เวอร์ชัน Python</td></tr>
+    <tr><td>3. วิธีการทดสอบ</td><td>ขนาดข้อมูลที่ทดสอบ, ลักษณะข้อมูล (สุ่ม/เรียงแล้ว/กลับด้าน), จำนวนรอบที่วัดซ้ำ</td></tr>
+    <tr><td>4. ผลการทดสอบ</td><td>ตารางผลลัพธ์ และกราฟเปรียบเทียบ</td></tr>
+    <tr><td>5. วิเคราะห์ผล</td><td>อธิบายแนวโน้มโดยเชื่อมกับ Big-O เช่น "ข้อมูลเพิ่ม 2 เท่า Bubble Sort ใช้เวลาเพิ่มประมาณ 4 เท่า สอดคล้องกับ O(n²)"</td></tr>
+    <tr><td>6. สรุปและข้อเสนอแนะ</td><td>ควรเลือกอัลกอริทึมใดสำหรับงานแบบใด</td></tr>
+  </table></div>
+  <p><b>ตัวอย่างตารางผลการทดสอบ</b> (หน่วย: มิลลิวินาที, เฉลี่ยจาก 5 รอบ)</p>
+  <div class="table-wrap"><table>
+    <tr><th>อัลกอริทึม</th><th class="num">n = 1,000</th><th class="num">n = 2,000</th><th class="num">n = 4,000</th><th class="num">เพิ่มขึ้นเมื่อ n ×2</th></tr>
+    <tr><td>Bubble Sort</td><td class="num">62.4</td><td class="num">251.8</td><td class="num">1,009.5</td><td class="num">≈ ×4</td></tr>
+    <tr><td>Insertion Sort</td><td class="num">28.1</td><td class="num">113.0</td><td class="num">455.2</td><td class="num">≈ ×4</td></tr>
+    <tr><td>Merge Sort</td><td class="num">2.3</td><td class="num">4.9</td><td class="num">10.4</td><td class="num">≈ ×2.1</td></tr>
+  </table></div>
+  <p class="meta">* ตัวเลขเป็นตัวอย่างประกอบการเขียนรายงานเท่านั้น ผลจริงขึ้นกับเครื่องที่ใช้ทดสอบ</p>
+
+  <h3 id="s3-1-2">3.1.2 การจัดทำกราฟเปรียบเทียบแนวโน้มประสิทธิภาพ</h3>
+  <p>กราฟเส้น (Line Chart) เหมาะที่สุดสำหรับแสดงแนวโน้มประสิทธิภาพ โดยให้ <b>แกน X = ขนาดข้อมูล (n)</b> และ <b>แกน Y = เวลาที่ใช้</b> แต่ละอัลกอริทึมเป็นเส้นหนึ่งเส้น มีคำอธิบายสัญลักษณ์ (Legend) และชื่อแกนครบถ้วน สร้างได้ด้วย Excel / Google Sheets หรือไลบรารี <code>matplotlib</code> ของ Python</p>
+<pre class="code" data-lang="python"><code>import matplotlib.pyplot as plt
+
+sizes = [1000, 2000, 4000]
+bubble = [62.4, 251.8, 1009.5]
+merge = [2.3, 4.9, 10.4]
+
+plt.plot(sizes, bubble, marker="o", label="Bubble Sort O(n²)")
+plt.plot(sizes, merge, marker="o", label="Merge Sort O(n log n)")
+plt.xlabel("ขนาดข้อมูล (n)")
+plt.ylabel("เวลา (มิลลิวินาที)")
+plt.title("เปรียบเทียบประสิทธิภาพการจัดเรียงข้อมูล")
+plt.legend()
+plt.grid(True)
+plt.savefig("performance.png")
+plt.show()</code></pre>
+  <div class="callout warn"><div class="ct">⚠️ หมายเหตุ</div><p>ถ้ากราฟแสดงภาษาไทยเป็นสี่เหลี่ยม ให้ตั้งค่าฟอนต์ภาษาไทยก่อน เช่น <code>plt.rcParams["font.family"] = "Tahoma"</code></p></div>
+  <div class="callout tip"><div class="ct">🧹 บำรุงรักษาซอร์สโค้ด</div><p>แยกอัลกอริทึมแต่ละตัวเป็นฟังก์ชันในไฟล์ <code>sorting.py</code> และ <code>searching.py</code> เขียน docstring บอก Big-O ของแต่ละฟังก์ชัน เขียนชุดทดสอบตรวจว่าผลลัพธ์ถูกต้อง (<code>assert my_sort(data) == sorted(data)</code>) และ commit ลง Git ทุกครั้งที่แก้ไข</p></div>
+
+  <!-- ===================================================== -->
+  <h2 id="lab">ใบงานที่ 3: โปรแกรมทดสอบและเปรียบเทียบประสิทธิภาพ</h2>
+  <div class="lab">
+    <h4>🧩 สถานการณ์</h4>
+    <p>บริษัทขนส่งมีข้อมูลพัสดุจำนวนมาก ต้องการทราบว่าควรใช้อัลกอริทึมใดเรียงและค้นหาเลขพัสดุ ให้นักเรียนพัฒนาโปรแกรมทดสอบประสิทธิภาพและเขียนรายงานเสนอ</p>
+    <ol>
+      <li>เขียนฟังก์ชันการจัดเรียงทั้ง 5 แบบ และการค้นหา 2 แบบ ด้วยตนเอง</li>
+      <li>ทดสอบความถูกต้องด้วย <code>assert</code> เทียบกับ <code>sorted()</code></li>
+      <li>วัดเวลาการจัดเรียงกับข้อมูลอย่างน้อย 4 ขนาด และ 2 ลักษณะ (สุ่ม, เรียงกลับด้าน)</li>
+      <li>วัดเวลาการค้นหา Sequential กับ Binary Search 1,000 ครั้ง กับข้อมูลขนาด 10,000 / 100,000 / 1,000,000</li>
+      <li>เพิ่มระบบค้นหาข้อมูลพัสดุด้วย <code>dict</code> (Hash Table) แล้วเปรียบเทียบความเร็ว</li>
+    </ol>
+    <h4>📋 สิ่งที่ต้องส่ง</h4>
+    <ul><li>ซอร์สโค้ดบน GitHub (แยกไฟล์ sorting.py, searching.py, benchmark.py)</li><li>รายงานผลการทดสอบตามรูปแบบในหัวข้อ 3.1.1 พร้อมกราฟเปรียบเทียบอย่างน้อย 2 กราฟ</li></ul>
+    <h4>📊 เกณฑ์การประเมิน (20 คะแนน)</h4>
+    <div class="table-wrap rubric"><table>
+      <tr><th>รายการ</th><th class="c">4</th><th class="c">3</th><th class="c">2</th><th class="c">1</th></tr>
+      <tr><td>อัลกอริทึมการจัดเรียง</td><td>ครบ 5 แบบ ถูกต้อง</td><td>4 แบบ</td><td>3 แบบ</td><td>1–2 แบบ</td></tr>
+      <tr><td>อัลกอริทึมการค้นหาและ Hashing</td><td>ครบทั้ง 3 แบบ</td><td>2 แบบ</td><td>1 แบบ</td><td>ไม่ถูกต้อง</td></tr>
+      <tr><td>วิธีการวัดประสิทธิภาพ</td><td>ยุติธรรม วัดซ้ำหาค่าเฉลี่ย</td><td>วัดครั้งเดียว</td><td>ขนาดข้อมูลไม่พอ</td><td>ไม่ถูกต้อง</td></tr>
+      <tr><td>รายงานและกราฟ</td><td>ครบทุกหัวข้อ วิเคราะห์เชื่อม Big-O</td><td>ครบแต่วิเคราะห์น้อย</td><td>ขาดบางหัวข้อ</td><td>ไม่สมบูรณ์</td></tr>
+      <tr><td>การบำรุงรักษาโค้ด</td><td>แยกไฟล์ มี docstring/test, Git</td><td>มีบางส่วน</td><td>ไม่แยกไฟล์</td><td>อ่านยาก</td></tr>
+    </table></div>
+  </div>
+
+  <!-- ===================================================== -->
+  <h2 id="quiz">แบบทดสอบท้ายหน่วยที่ 3</h2>
+  <div class="quiz">
+    <div class="q" data-a="2"><p>อัลกอริทึมใดเปรียบเทียบและสลับข้อมูลที่อยู่ติดกันทีละคู่</p><ol class="opts"><li>Selection Sort</li><li>Bubble Sort</li><li>Merge Sort</li><li>Binary Search</li></ol>
+      <div class="explain">Bubble Sort เปรียบเทียบคู่ที่อยู่ติดกัน ถ้าลำดับผิดก็สลับ</div></div>
+    <div class="q" data-a="3"><p>ข้อมูล [5, 2, 4, 1] หลังจาก Selection Sort ทำงาน 1 รอบ ได้ผลลัพธ์อย่างไร</p><ol class="opts"><li>[2, 5, 4, 1]</li><li>[2, 4, 1, 5]</li><li>[1, 2, 4, 5]</li><li>[1, 5, 4, 2]</li></ol>
+      <div class="explain">รอบแรกหาค่าน้อยสุด (1) แล้วสลับกับตัวแรก (5) ได้ [1, 2, 4, 5] — บังเอิญเรียงครบพอดี</div></div>
+    <div class="q" data-a="1"><p>อัลกอริทึมใดเหมาะที่สุดกับข้อมูลที่ "เกือบเรียงแล้ว"</p><ol class="opts"><li>Insertion Sort</li><li>Selection Sort</li><li>Bubble Sort แบบไม่หยุดก่อน</li><li>Sequential Search</li></ol>
+      <div class="explain">Insertion Sort ทำงานใกล้ O(n) เมื่อข้อมูลเกือบเรียง เพราะแทบไม่ต้องเลื่อนข้อมูล</div></div>
+    <div class="q" data-a="4"><p>Quick Sort และ Merge Sort ใช้แนวคิดใดในการแก้ปัญหา</p><ol class="opts"><li>Brute Force</li><li>Greedy</li><li>Hashing</li><li>Divide and Conquer</li></ol>
+      <div class="explain">ทั้งสองแบ่งปัญหาเป็นส่วนย่อย แก้ แล้วรวมผล (Divide and Conquer)</div></div>
+    <div class="q" data-a="2"><p>โค้ดที่มีลูป for ซ้อนกัน 2 ชั้น โดยแต่ละชั้นวน n รอบ มี Big-O เท่าใด</p><ol class="opts"><li>O(n)</li><li>O(n²)</li><li>O(log n)</li><li>O(2n)</li></ol>
+      <div class="explain">n × n = n² ครั้ง</div></div>
+    <div class="q" data-a="3"><p>Binary Search ค้นหาในข้อมูล 1,024 ตัว ใช้การเปรียบเทียบมากที่สุดประมาณกี่ครั้ง</p><ol class="opts"><li>1,024</li><li>512</li><li>11</li><li>100</li></ol>
+      <div class="explain">log₂(1024) = 10 จึงใช้ประมาณ 10–11 ครั้ง เพราะตัดข้อมูลทิ้งครึ่งหนึ่งทุกครั้ง</div></div>
+    <div class="q" data-a="1"><p>เงื่อนไขสำคัญที่สุดของ Binary Search คือข้อใด</p><ol class="opts"><li>ข้อมูลต้องเรียงลำดับแล้ว</li><li>ข้อมูลต้องเป็นจำนวนคู่</li><li>ต้องเก็บในลิงก์ลิสต์</li><li>ข้อมูลต้องไม่เกิน 100 ตัว</li></ol>
+      <div class="explain">ถ้าข้อมูลไม่เรียง การตัดครึ่งจะผิดพลาด</div></div>
+    <div class="q" data-a="4"><p>Hash Table ขนาด 7 ใช้ h(key) = key % 7 คีย์ใดชนกับคีย์ 10</p><ol class="opts"><li>11</li><li>14</li><li>20</li><li>24</li></ol>
+      <div class="explain">10 % 7 = 3 และ 24 % 7 = 3 จึงชนกัน</div></div>
+    <div class="q" data-a="2"><p>วิธี Linear Probing แก้ปัญหาการชนกันอย่างไร</p><ol class="opts"><li>ต่อคีย์ไว้ในลิสต์ของช่องเดิม</li><li>ขยับไปหาช่องถัดไปที่ว่าง</li><li>ลบคีย์เดิมทิ้ง</li><li>เพิ่มขนาดตารางทุกครั้ง</li></ol>
+      <div class="explain">Linear Probing ตรวจ (idx + 1) % SIZE ไปเรื่อย ๆ จนเจอช่องว่าง ส่วนการต่อลิสต์คือ Chaining</div></div>
+    <div class="q" data-a="3"><p>กราฟชนิดใดเหมาะที่สุดสำหรับแสดงแนวโน้มเวลาทำงานเมื่อขนาดข้อมูลเพิ่มขึ้น</p><ol class="opts"><li>กราฟวงกลม</li><li>แผนภาพต้นไม้</li><li>กราฟเส้น</li><li>ตารางคะแนน</li></ol>
+      <div class="explain">กราฟเส้นแสดงการเปลี่ยนแปลงต่อเนื่องตามขนาดข้อมูล (แกน X) ได้ชัดเจน</div></div>
+  </div>
+
+  <nav class="pager">
+    <a href="unit-2.html"><small>← ก่อนหน้า</small>หน่วยที่ 2 โครงสร้างข้อมูลแบบไม่เชิงเส้น</a>
+    <a class="next" href="unit-4.html"><small>ถัดไป →</small>หน่วยที่ 4 โปรแกรมประยุกต์แบบทีม</a>
+  </nav>
+</main>
+</div>
+<script src="../../assets/js/engine.js"></script>
+<script src="../../assets/js/viz-nonlinear.js"></script>
+<script src="../../assets/js/viz-sortsearch.js"></script>
+<script src="../../assets/js/site.js"></script>
+</body>
+</html>
