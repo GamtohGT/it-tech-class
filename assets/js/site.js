@@ -16,6 +16,153 @@
   const fs = store.get('itc-fs');
   if (fs) root.classList.add(fs);
 
+  /* ---------------------------------------------------------
+     ตั้งค่าการส่งคะแนนแบบทดสอบ
+     ใส่ URL ของ Google Apps Script Web App (ดูวิธีใน tools/quiz-to-sheet.gs)
+     --------------------------------------------------------- */
+  const QUIZ_ENDPOINT = '';
+
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+
+  function sendQuiz(rec) {
+    if (!QUIZ_ENDPOINT) return Promise.reject(new Error('no-endpoint'));
+    // text/plain = simple request ไม่ต้องผ่าน CORS preflight; no-cors อ่านผลตอบกลับไม่ได้ แต่ข้อมูลถึงปลายทาง
+    return fetch(QUIZ_ENDPOINT, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(rec) });
+  }
+
+  function initQuiz(quiz) {
+    const qs = [...quiz.querySelectorAll('.q')];
+    const m = location.pathname.match(/courses\/([^/]+)\/(unit-[^/.]+)/);
+    const course = m ? decodeURIComponent(m[1]) : '';
+    const unitId = m ? m[2] : location.pathname.split('/').pop().replace('.html', '');
+    const unitTitle = ((document.querySelector('.hero h1') || document.querySelector('h1') || {}).textContent || document.title).trim();
+    const KEY = 'itc-quiz:' + course + '/' + unitId;
+    let saved = null;
+    try { saved = JSON.parse(store.get(KEY)); } catch (e) { saved = null; }
+    let who = {};
+    try { who = JSON.parse(store.get('itc-student')) || {}; } catch (e) { who = {}; }
+
+    // ----- ฟอร์มข้อมูลผู้ทำแบบทดสอบ -----
+    const idBox = el('div', 'quiz-id no-print');
+    idBox.innerHTML = `<h4>📝 กรอกข้อมูลก่อนเริ่มทำแบบทดสอบ</h4>
+      <div class="quiz-id-grid">
+        <label>ชื่อ-นามสกุล<input type="text" name="name" autocomplete="name" placeholder="เช่น สมชาย ใจดี"></label>
+        <label>เลขที่ หรือ รหัส 3 ตัวท้าย<input type="text" name="no" inputmode="numeric" maxlength="3" placeholder="เช่น 7 หรือ 045"></label>
+        <label>ชั้นเรียน<input type="text" name="cls" placeholder="เช่น ปวช.3/1 ทสท."></label>
+      </div>
+      <p class="quiz-err" role="alert"></p>
+      <button type="button" class="btn primary quiz-start">▶ เริ่มทำแบบทดสอบ</button>
+      <p class="quiz-note">⚠️ ทำแบบทดสอบได้ <b>ครั้งเดียว</b> เมื่อกดส่งคำตอบแล้วจะแก้ไขหรือทำใหม่ไม่ได้ ผลคะแนนจะส่งถึงอาจารย์โดยอัตโนมัติ</p>`;
+    quiz.prepend(idBox);
+    const inp = n => idBox.querySelector(`[name=${n}]`);
+    inp('name').value = who.name || ''; inp('no').value = who.no || ''; inp('cls').value = who.cls || '';
+    const err = idBox.querySelector('.quiz-err');
+
+    // ----- ตัวเลือกของแต่ละข้อ (เลือกได้ เปลี่ยนได้จนกว่าจะส่ง) -----
+    qs.forEach(q => {
+      [...q.querySelectorAll('ol.opts > li')].forEach((li, i) => {
+        const b = el('button', 'opt', `<span class="k">${'กขคง'[i] || i + 1}.</span><span>${li.innerHTML}</span>`);
+        b.type = 'button';
+        li.innerHTML = ''; li.append(b);
+        b.addEventListener('click', () => {
+          if (quiz.classList.contains('locked') || quiz.classList.contains('done')) return;
+          q.querySelectorAll('.opt').forEach(o => o.classList.remove('sel'));
+          b.classList.add('sel'); q.dataset.pick = i + 1;
+          update();
+        });
+      });
+    });
+
+    const bar = el('div', 'quiz-score no-print');
+    const txt = el('span');
+    const submit = el('button', 'btn primary', '📨 ส่งคำตอบ');
+    submit.type = 'button';
+    bar.append(txt, submit);
+    quiz.append(bar);
+    const status = el('div', 'quiz-status no-print');
+    quiz.append(status);
+
+    function update() {
+      if (quiz.classList.contains('done')) return;
+      const n = qs.filter(q => q.dataset.pick).length;
+      txt.textContent = quiz.classList.contains('locked') ? 'กรอกข้อมูลด้านบนแล้วกด "เริ่มทำแบบทดสอบ"' : `ตอบแล้ว ${n} / ${qs.length} ข้อ`;
+      submit.disabled = quiz.classList.contains('locked') || n < qs.length;
+    }
+
+    function setStatus(rec) {
+      status.className = 'quiz-status no-print ' + (rec.sent ? 'ok' : 'wait');
+      status.textContent = rec.sent ? '✅ ส่งผลคะแนนถึงอาจารย์แล้ว'
+        : QUIZ_ENDPOINT ? '⏳ ยังส่งผลคะแนนไม่สำเร็จ (อินเทอร์เน็ตขัดข้อง) — ระบบจะส่งให้อีกครั้งเมื่อเปิดหน้านี้ขณะออนไลน์'
+          : '⏳ บันทึกผลไว้ในเครื่องแล้ว — รอระบบส่งคะแนนของอาจารย์ (จะส่งให้อัตโนมัติเมื่อเปิดหน้านี้อีกครั้ง)';
+    }
+
+    function showResult(rec) {
+      quiz.classList.remove('locked'); quiz.classList.add('done');
+      idBox.innerHTML = `<h4>👤 ผู้ทำแบบทดสอบ</h4><p class="quiz-who"><b>${esc(rec.name)}</b> · เลขที่ ${esc(rec.no)} · ${esc(rec.cls)}<br><small>ส่งเมื่อ ${esc(new Date(rec.time).toLocaleString('th-TH'))}</small></p>`;
+      qs.forEach((q, k) => {
+        const ans = +q.dataset.a, pick = rec.answers[k];
+        q.classList.add('answered');
+        q.querySelectorAll('.opt').forEach((o, i) => {
+          o.disabled = true; o.classList.remove('sel');
+          if (i + 1 === ans) o.classList.add('right');
+          else if (i + 1 === pick) o.classList.add('wrong');
+        });
+      });
+      const r = rec.score, t = rec.total;
+      txt.textContent = `ได้ ${r} / ${t} คะแนน ${r === t ? '🏆 ยอดเยี่ยม!' : r >= t * 0.7 ? '👍 ดีมาก' : '📖 ทบทวนเนื้อหาอีกครั้งนะ'}`;
+      submit.remove();
+      setStatus(rec);
+    }
+
+    function deliver(rec) {
+      if (rec.sent) return;
+      sendQuiz(rec).then(() => { rec.sent = true; store.set(KEY, JSON.stringify(rec)); setStatus(rec); })
+        .catch(() => setStatus(rec));
+    }
+
+    idBox.querySelector('.quiz-start').addEventListener('click', () => {
+      const name = inp('name').value.trim().replace(/\s+/g, ' ');
+      const no = inp('no').value.trim();
+      const cls = inp('cls').value.trim().replace(/\s+/g, ' ');
+      const bad = [];
+      if (name.split(' ').length < 2) bad.push('ชื่อและนามสกุล (เว้นวรรคระหว่างชื่อกับนามสกุล)');
+      if (!/^\d{1,3}$/.test(no)) bad.push('เลขที่หรือรหัส 3 ตัวท้าย (ตัวเลข 1–3 หลัก)');
+      if (cls.length < 3) bad.push('ชั้นเรียน');
+      if (bad.length) { err.textContent = 'กรุณากรอก ' + bad.join(', '); return; }
+      err.textContent = '';
+      who = { name, no, cls };
+      store.set('itc-student', JSON.stringify(who));
+      idBox.querySelectorAll('input').forEach(i => { i.disabled = true; });
+      idBox.querySelector('.quiz-start').remove();
+      quiz.classList.remove('locked');
+      update();
+      qs[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+
+    submit.addEventListener('click', () => {
+      if (!confirm('ยืนยันการส่งคำตอบ?\nเมื่อส่งแล้วจะแก้ไขหรือทำใหม่ไม่ได้')) return;
+      const answers = qs.map(q => +q.dataset.pick || 0);
+      const score = qs.filter((q, k) => answers[k] === +q.dataset.a).length;
+      const rec = {
+        course, unit: unitId, unitTitle, name: who.name, no: who.no, cls: who.cls,
+        score, total: qs.length, answers, answerText: answers.map(a => 'กขคง'[a - 1] || '-').join(''),
+        page: location.href.split('#')[0], time: new Date().toISOString(), sent: false
+      };
+      store.set(KEY, JSON.stringify(rec));
+      showResult(rec);
+      deliver(rec);
+    });
+
+    if (saved && Array.isArray(saved.answers)) {   // เคยส่งแล้ว: แสดงผลเดิม ห้ามทำซ้ำ
+      showResult(saved);
+      deliver(saved);
+    } else {
+      quiz.classList.add('locked');
+      update();
+    }
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     // ---------- ปุ่มบนแถบด้านบน ----------
     const $ = s => document.querySelector(s);
@@ -128,50 +275,8 @@
       ta.remove();
     }
 
-    // ---------- แบบทดสอบ ----------
-    document.querySelectorAll('.quiz').forEach(quiz => {
-      const qs = [...quiz.querySelectorAll('.q')];
-      const score = document.createElement('div');
-      score.className = 'quiz-score';
-      const txt = document.createElement('span');
-      const reset = document.createElement('button');
-      reset.className = 'btn'; reset.type = 'button'; reset.textContent = 'ทำใหม่';
-      score.append(txt, reset);
-      quiz.append(score);
-      const update = () => {
-        const answered = qs.filter(q => q.classList.contains('answered')).length;
-        const right = qs.filter(q => q.dataset.result === '1').length;
-        txt.textContent = answered === qs.length
-          ? `ทำครบแล้ว! ได้ ${right} / ${qs.length} คะแนน ${right === qs.length ? '🏆 ยอดเยี่ยม!' : right >= qs.length * 0.7 ? '👍 ดีมาก' : '📖 ลองทบทวนอีกครั้งนะ'}`
-          : `ตอบแล้ว ${answered} / ${qs.length} ข้อ — ถูก ${right} ข้อ`;
-      };
-      qs.forEach(q => {
-        const ans = +q.dataset.a;
-        const items = [...q.querySelectorAll('ol.opts > li')];
-        items.forEach((li, i) => {
-          const b = document.createElement('button');
-          b.type = 'button'; b.className = 'opt';
-          b.innerHTML = `<span class="k">${'กขคง'[i] || i + 1}.</span><span>${li.innerHTML}</span>`;
-          li.innerHTML = ''; li.append(b);
-          b.addEventListener('click', () => {
-            if (q.classList.contains('answered')) return;
-            q.classList.add('answered');
-            q.dataset.result = i + 1 === ans ? '1' : '0';
-            q.querySelectorAll('.opt').forEach((o, k) => { o.disabled = true; if (k + 1 === ans) o.classList.add('right'); });
-            if (i + 1 !== ans) b.classList.add('wrong');
-            update();
-          });
-        });
-      });
-      reset.addEventListener('click', () => {
-        qs.forEach(q => {
-          q.classList.remove('answered'); delete q.dataset.result;
-          q.querySelectorAll('.opt').forEach(o => { o.disabled = false; o.classList.remove('right', 'wrong'); });
-        });
-        update();
-      });
-      update();
-    });
+    // ---------- แบบทดสอบ (ส่งคะแนนให้อาจารย์ ทำได้ครั้งเดียว) ----------
+    document.querySelectorAll('.quiz').forEach(quiz => initQuiz(quiz));
 
     // ---------- เริ่มแอนิเมชันทั้งหมดในหน้า ----------
     if (window.DSA) DSA.initAll();
